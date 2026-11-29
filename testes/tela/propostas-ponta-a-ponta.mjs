@@ -190,6 +190,11 @@ try {
   await pub.goto(link1.replace(/^https?:\/\/[^/]+/, 'https://app.test'));
   await pub.waitForSelector('#pub-pdf img', {timeout: 20000});
   ok(await pub.evaluate(() => document.querySelector('.app').hidden && !document.querySelector('#publico-root').hidden), 'link abre a página pública, sem o sistema');
+  // a página pública cabe na tela do celular, mesmo com fonte larga (DejaVu Sans, comum em Android/Linux)
+  const largura = async () => pub.evaluate(() => document.documentElement.scrollWidth);
+  ok(await largura() <= 390, `página pública cabe na tela do celular (${await largura()} px)`);
+  await pub.addStyleTag({content: '*{font-family:"DejaVu Sans",sans-serif !important}'});
+  ok(await largura() <= 390, `com fonte larga também cabe (${await largura()} px)`);
   await pub.screenshot({path: `${OUT}/6-pub-proprietario.png`, fullPage: true});
   await pub.click('#pub-assinar');
   ok(await pub.evaluate(() => !document.querySelector('#ass-passos')), 'exige nome e CPF antes de assinar');

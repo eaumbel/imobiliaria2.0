@@ -354,6 +354,8 @@ table.t.vis td{white-space:nowrap}
 .pw{position:relative}
 .pw .input{padding-right:78px}
 .us-senha-acoes{gap:8px;margin-top:2px}.us-senha-acoes .btn svg{width:15px;height:15px}
+/* página pública da proposta: as duas respostas dividem a largura e quebram linha (não estouram a tela do celular) */
+.seg.pub-resp{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.pub-resp button{white-space:normal;line-height:1.25;padding:8px 10px}
 .pw button{position:absolute;right:6px;top:5px;height:32px;border:0;background:transparent;font-weight:700;font-size:12.5px;color:var(--accent);cursor:pointer;padding:0 10px;border-radius:8px}
 .check{display:flex;gap:9px;align-items:center;font-size:13.5px;font-weight:600;cursor:pointer}
 .check input{width:17px;height:17px;accent-color:var(--accent)}
@@ -5806,7 +5808,7 @@ function pubRender() {
     </div></section>
     <section class="card"><div class="card-h"><h3>Documento</h3></div><div class="card-b"><div class="ct-pdf" id="pub-pdf"><div class="empty">Carregando o documento…</div></div></div></section>
     <section class="card"><div class="card-h"><h3>${prop ? 'Sua resposta' : 'Aceite da contra-proposta'}</h3></div><div class="card-b stack">
-      ${prop ? `<div class="seg" role="group" aria-label="Resposta"><button type="button" data-pub-acao="aceite" aria-pressed="${!contra}">Aceitar a proposta</button><button type="button" data-pub-acao="contraproposta" aria-pressed="${contra}">Fazer contra-proposta</button></div>` : ''}
+      ${prop ? `<div class="seg pub-resp" role="group" aria-label="Resposta"><button type="button" data-pub-acao="aceite" aria-pressed="${!contra}">Aceitar a proposta</button><button type="button" data-pub-acao="contraproposta" aria-pressed="${contra}">Fazer contra-proposta</button></div>` : ''}
       ${!prop ? `<div class="pp-contra-resumo"><div><b>Valor total:</b> ${esc(ct.valor_total_2 || '—')}</div><div><b>Condições de pagamento:</b> ${esc(ct.condicoes_de_pagamento_2 || '—')}</div><div><b>Condições gerais:</b> ${esc(ct.condicoes_gerais_2 || '—')}</div></div>` : ''}
       <div class="ct-grid">
         <div class="field"><label for="pub-nome">Seu nome completo *</label><input class="input" id="pub-nome" data-pessoa="nome" maxlength="120" autocomplete="name" value="${esc(P.pessoa.nome)}"></div>
