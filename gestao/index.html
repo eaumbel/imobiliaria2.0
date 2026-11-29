@@ -3132,7 +3132,7 @@ async function emailCarregar() {
 function emailHTML() {
   const E = state.email, abas = `<div class="tabs-top">${cfgAbas()}</div>`;
   if (!E.ok) return abas + `<div class="card"><div class="empty">Carregando…</div></div>`;
-  if (!EMAIL_OK) return abas + `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura de e-mail. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261121100000_email.sql</b> e publique a função <b>enviar-email</b>.</span></div>`;
+  if (!EMAIL_OK) return abas + `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura de e-mail. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261121110000_email.sql</b> e publique a função <b>enviar-email</b>.</span></div>`;
   const g = E.gw || {provedor: 'gmail', ...EMAIL_PROV.gmail, usuario: '', remetente_nome: 'Imobiliária 2.0', remetente_email: '', responder_para: '', ativo: true, tem_senha: false};
   const status = !E.gw || !g.tem_senha ? '<span class="pill neutral">Não configurado</span>' : g.ativo ? '<span class="pill ok">Envio ligado</span>' : '<span class="pill warn">Envio desligado</span>';
   const origem = {tela: 'Tela', teste: 'Teste', rotina: 'Rotina automática'};

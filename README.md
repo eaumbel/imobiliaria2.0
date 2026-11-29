@@ -192,7 +192,7 @@ Em **Configurações → E-mail** (só o Master):
 **Segurança:** a senha fica só no banco e só a função `enviar-email` a lê. Nem a tela do Master recebe a senha de volta.
 
 **Publicar:**
-1. Supabase → SQL Editor: rodar `supabase/migrations/20261121100000_email.sql`.
+1. Supabase → SQL Editor: rodar `supabase/migrations/20261121110000_email.sql`.
 2. Supabase → Edge Functions → **Deploy a new function** → nome `enviar-email` → colar `supabase/functions/enviar-email/index.ts` → Deploy, com **Verify JWT desligado** (a função confere quem chama).
 
 **Rotinas automáticas:** chamam `POST /functions/v1/enviar-email` com `Authorization: Bearer <service_role>` e o corpo `{"acao": "enviar", "para": "...", "template": "chave", "dados": {...}}`.
@@ -245,3 +245,24 @@ No card do Kanban (novo ou existente) há a seção **Anexos**:
 - Os arquivos ficam no armazenamento privado `kanban` do Supabase; só quem pode ver o card consegue abri-los. Excluir o card apaga os arquivos.
 
 **Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261124100000_kanban_anexos.sql`.
+
+## Testes automáticos (CI)
+
+A pasta `testes/` tem **32 suítes e cerca de 730 verificações**, em quatro áreas:
+- **Código:** a tela e as funções do servidor compilam sem avisos; nenhuma chave de API no repositório; migrações com números de versão únicos.
+- **Banco de dados:** todas as migrações rodam duas vezes seguidas num Postgres de teste (PGlite) e as regras são conferidas como cada tipo de usuário. Isso inclui permissões, segurança (RLS), Kanban, anexos, angariações, e-mail, SMS e Diretor.
+- **Funções do servidor:** `diario-ia` (com IA simulada), `enviar-email` (contra um servidor de e-mail de verdade, local), `enviar-sms` (Twilio simulado) e `admin-usuarios`.
+- **Telas:** o sistema abre num navegador (Chromium) com dados fictícios e um Supabase simulado. Os testes clicam e conferem cada rotina, inclusive o fluxo completo da Proposta de Compra e o celular.
+
+**No GitHub:** o fluxo `.github/workflows/testes.yml` roda tudo a cada envio e em cada pull request. O resultado aparece na aba **Actions**; o relatório completo e as capturas de tela ficam em *Artifacts → relatorio-testes*.
+
+**Na sua máquina:**
+```
+cd testes
+npm ci
+npx playwright install chromium
+npm test
+```
+O relatório sai em `testes/saida/relatorio.md`. Para rodar só uma área: `node rodar.mjs banco` (ou `estatico`, `funcoes`, `tela`).
+
+Os testes não acessam serviços reais (Supabase, Gmail, Twilio, OpenAI ou Gemini): tudo é simulado ou local.

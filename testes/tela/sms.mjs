@@ -1,0 +1,53 @@
+// Teste de Configurações → SMS (Twilio)
+import {abrir, ir} from './capturar.mjs';
+import {ANA} from './dados-ficticios.mjs';
+const OUT = process.argv[2];
+const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) process.exitCode = 1; };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let {browser, page, erros} = await abrir({escala: 1});
+const chamadas = []; let respFn = () => ({ok: true, ms: 640, conta: 'Imobiliária', tipo: 'Trial'});
+await page.route('**/functions/v1/enviar-sms', async r => { const b = JSON.parse(r.request().postData()); chamadas.push(b); const x = respFn(b); r.fulfill({status: x.__status || 200, contentType: 'application/json', body: JSON.stringify(x)}); });
+await page.evaluate(() => { window.__rpc = async (n, a) => {
+  if (n === 'sms_gateway_salvar') { const p = a.p; window.__tokRecebido = p.auth_token; const g = {id: 'principal', account_sid: p.account_sid, remetente: p.remetente.replace(/[\s().-]/g, ''), ativo: p.ativo, tem_token: !!p.auth_token || !!(window.__T.sms_gateway?.[0]?.tem_token && !p.remover_token)}; window.__T.sms_gateway = [g]; return {data: g, error: null}; }
+  return {data: null, error: null}; }; });
+const toastTxt = () => page.$$eval('#toasts .toast', t => t.map(x => x.textContent).join(' | '));
+await ir(page, 'configuracoes'); await page.click('[data-act="cfg-tab"][data-v="sms"]'); await espera(500);
+let txt = await page.$eval('#view', e => e.innerText);
+ok(/Conta do Twilio/.test(txt) && /Não configurado/.test(txt) && /Templates de SMS/.test(txt) && /Últimos envios/.test(txt) && /Geo permissions/.test(txt), 'aba SMS: conta, templates, envios e instruções do Twilio');
+ok(await page.$eval('[data-act="sm-testar"]', e => e.disabled), 'testar bloqueado sem token');
+await page.fill('#sm-sid', 'AC' + 'a'.repeat(32)); await page.fill('#sm-rem', '+1 555 123 4567');
+await page.click('[data-act="sm-salvar"]'); await espera(200);
+ok(/Auth Token/.test(await toastTxt()), 'token obrigatório no primeiro cadastro');
+await page.fill('#sm-tok', 'b'.repeat(32)); await page.click('[data-act="sm-salvar"]'); await espera(400);
+txt = await page.$eval('#view', e => e.innerText);
+ok(/Envio ligado/.test(txt) && await page.$eval('#sm-tok', e => e.value === '' && /cadastrado/.test(e.placeholder)) && !(await page.evaluate(() => JSON.stringify(state.sms.gw))).includes('bbbb'), 'salvo: o token não volta para a tela nem fica na memória');
+await page.click('[data-act="sm-testar"]'); await espera(400);
+ok(/Conta OK.*trial/s.test(await page.$eval('#sm-res', e => e.innerText)), 'testar conta: OK, avisa que é trial');
+respFn = b => b.acao === 'enviar' ? {ok: true, enviados: 1, partes: 1} : {ok: true, atualizados: 1};
+await page.fill('#sm-teste-para', '(43) 99999-0000'); await page.click('[data-act="sm-teste"]'); await espera(400);
+ok(chamadas.at(-1).acao === 'enviar' && chamadas.at(-1).para === '(43) 99999-0000' && chamadas.at(-1).teste === true, 'enviar SMS de teste');
+await page.click('[data-act="sm-status"]'); await espera(400); ok(chamadas.at(-1).acao === 'status' && /status atualizado/.test(await toastTxt()), 'atualizar status');
+await page.screenshot({path: OUT + '/sms-conta.png', fullPage: true});
+// template
+await page.click('[data-act="sm-tpl-novo"]'); await espera(300);
+await page.selectOption('#st-modelo', 'lembrete'); await espera(200);
+let prev = await page.$eval('#st-prev', e => e.textContent);
+ok(/^Ola, Maria! Lembrete da visita ao imovel Apto Gleba Palhano/.test(prev) && /Imobiliaria 2\.0$/.test(prev), 'pré-visualização sem acentos com dados de exemplo → ' + prev.slice(0, 60));
+ok(/1 SMS/.test(await page.$eval('#st-conta', e => e.innerText)), 'contador: 1 SMS');
+await page.uncheck('#st-acento'); await espera(100);
+ok(/2 SMS/.test(await page.$eval('#st-conta', e => e.innerText)) && /70 caracteres/.test(await page.$eval('#st-conta', e => e.innerText)), 'com acentos: avisa que vira 2 SMS');
+await page.check('#st-acento');
+await page.screenshot({path: OUT + '/sms-template.png'});
+await page.evaluate(() => window.__log.splice(0));
+await page.click('#st-salvar'); await espera(300);
+const up = await page.evaluate(() => window.__log.find(x => x[0] === 'upsert' && x[1] === 'sms_templates'));
+ok(up && up[2].data.chave === 'lembrete-visita' && up[2].data.semAcentos === true, 'template salvo');
+ok(/Lembrete de visita/.test(await page.$eval('#view', e => e.innerText)) && /1 SMS/.test(await page.$eval('#view', e => e.innerText)), 'aparece na lista com o tamanho');
+ok(!erros.length, 'sem erros de JavaScript ' + JSON.stringify(erros));
+await browser.close();
+({browser, page, erros} = await abrir({escala: 2, largura: 390, altura: 844, movel: true}));
+await ir(page, 'configuracoes'); await page.click('[data-act="cfg-tab"][data-v="sms"]'); await espera(400);
+ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'celular sem rolagem lateral');
+await page.screenshot({path: OUT + '/sms-celular.png', fullPage: true});
+await browser.close();
+console.log(process.exitCode ? 'HÁ FALHAS' : 'TUDO OK');
