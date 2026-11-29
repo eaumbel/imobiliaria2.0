@@ -27,7 +27,8 @@ function rodar(s) {
       const avisos = linhas.filter(l => /^AVISO /.test(l)).map(l => l.slice(6).trim());
       const falhas = casos.filter(c => !c.ok);
       const quebrou = estourou || (code !== 0 && !falhas.length);
-      const detalhe = estourou ? `Passou do limite de ${LIMITE / 1000} s e foi interrompida.` : quebrou ? (err.trim().split('\n').filter(Boolean).slice(-8).join('\n') || `Saiu com código ${code}.`) : '';
+      const ultimas = t => t.trim().split('\n').filter(Boolean).slice(-25).join('\n');
+      const detalhe = estourou ? `Passou do limite de ${LIMITE / 1000} s e foi interrompida.\n${ultimas(err) || ultimas(out)}` : quebrou ? (ultimas(err) || ultimas(out) || `Saiu com código ${code}.`) : '';
       ok({...s, ms: Date.now() - t0, casos, falhas, avisos, quebrou, detalhe, status: quebrou ? 'erro' : falhas.length ? 'falhou' : 'passou'});
     });
   });
@@ -40,6 +41,9 @@ await Promise.all(Array.from({length: PARALELO}, async () => {
     const s = fila.shift(), r = await rodar(s); resultados.push(r);
     const sinal = r.status === 'passou' ? 'ok ' : r.status === 'falhou' ? 'X  ' : '!! ';
     console.log(`${sinal} ${r.cat}/${r.arq}  ${r.casos.length - r.falhas.length}/${r.casos.length} (${(r.ms / 1000).toFixed(1)} s)${r.quebrou ? '  ERRO DE EXECUÇÃO' : ''}`);
+    // no log da execução (GitHub Actions) já aparece o motivo, sem precisar baixar o relatório
+    r.falhas.forEach(f => console.log(`     ❌ ${f.nome}`));
+    if (r.quebrou) console.log(r.detalhe.split('\n').map(l => '     | ' + l).join('\n'));
   }
 }));
 resultados.sort((a, b) => Object.keys(CATEGORIAS).indexOf(a.cat) - Object.keys(CATEGORIAS).indexOf(b.cat) || a.arq.localeCompare(b.arq));
