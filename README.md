@@ -258,6 +258,22 @@ Menu **Clientes** (grupo CRM, logo depois do Painel): lista com pesquisa por nom
 
 **Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261220100000_clientes.sql`.
 
+## Imóveis (CRM)
+
+Menu **Imóveis** (grupo CRM, depois de Clientes): estoque em cards com capa, preço, situação e selo de exclusividade. A pesquisa aceita código, título, rua, bairro, cidade ou proprietário, e há filtros por negócio, tipo, situação e corretor.
+
+- **Obrigatórios:** finalidade (venda, aluguel, venda e aluguel ou lançamento), tipo, endereço completo (CEP com preenchimento automático, rua, número ou S/N, bairro, cidade e UF), valor (venda, aluguel ou "a partir de" conforme a finalidade), condomínio (ou "não tem condomínio"), título e representação com ou sem exclusividade. Com exclusividade, também o prazo em dias; a tela mostra o vencimento.
+- **Campos de portal (padrão Chaves na Mão):** áreas, quartos, suítes, banheiros, vagas, IPTU, mobília, aceita financiamento/FGTS/permuta, o que inclui no imóvel e no condomínio, diferenciais, vídeo e tour 360°.
+- **Fotos:** até 15 por imóvel, otimizadas no navegador (JPG até 1920 px). A primeira é a capa; dá para reordenar e trocar a capa.
+- **Andar e apartamento:** o título e a descrição não podem citar o número do andar nem do apartamento. A tela avisa enquanto se digita e, ao salvar, mostra um alerta com os trechos encontrados. O banco faz a mesma conferência.
+- **SEO, Meta Ads e Google Analytics:**
+  - gera o título otimizado (tipo + negócio + destaque + bairro + cidade, até 60 caracteres), a descrição base, a meta descrição, a URL amigável e as palavras-chave;
+  - dá a nota do anúncio com a lista de melhorias e mostra como ele aparece no Google e ao compartilhar nas redes;
+  - sugere textos para o Meta Ads e monta os links com UTM por canal para o GA4.
+- **Informações internas** (tabela `imoveis_interno`, separada do anúncio): proprietários (clientes; um cliente pode ter vários imóveis), nº do apartamento, andar, bloco, representação/exclusividade, comissão, valor mínimo, matrícula, chaves e instruções de visita. Só o corretor responsável e a gestão veem. A ficha do cliente lista os imóveis dele e tem o botão "Cadastrar imóvel deste cliente".
+
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261221100000_imoveis.sql` (depois da de clientes).
+
 ## Testes automáticos (CI)
 
 A pasta `testes/` tem **32 suítes e cerca de 730 verificações**, em quatro áreas:

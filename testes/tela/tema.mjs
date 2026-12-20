@@ -10,7 +10,7 @@ ok(c[0].includes('tema-crm') && c[1] === 'rgb(245, 242, 236)', 'padrão: Tema CR
 ok(await page.$eval('#crm-top', e => !e.hidden && getComputedStyle(e).display === 'flex') && await page.$eval('#side', e => getComputedStyle(e).display === 'none'), 'menu no alto, menu lateral escondido');
 ok(await page.$eval('#bell-wrap', e => e.parentNode.id) === 'crm-acts', 'sininho na barra do alto, à direita');
 const itens = await page.$$eval('.dock-it', a => a.map(x => x.getAttribute('aria-label')));
-ok(itens.length === 16 && itens.includes('Clientes') && itens.includes('Kanban') && itens.includes('Configurações'), 'dock com os 16 itens do menu ' + itens.length);
+ok(itens.length === 17 && itens.includes('Clientes') && itens.includes('Imóveis') && itens.includes('Kanban') && itens.includes('Configurações'), 'dock com os 17 itens do menu ' + itens.length);
 ok(await page.$eval('.dock-it[aria-current="page"]', e => e.getAttribute('aria-label')) === 'Kanban', 'item da tela atual em destaque');
 const w0 = await page.$eval('.dock-it[href="#diario"]', e => e.getBoundingClientRect().width);
 await page.hover('.dock-it[href="#diario"]'); await page.waitForTimeout(350);

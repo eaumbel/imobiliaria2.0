@@ -512,6 +512,53 @@ select.input.rel-per{width:170px;flex:none}
 .ang-filtros{align-items:flex-end;flex-wrap:wrap;gap:12px}.ang-filtros .field{margin:0;min-width:170px}
 .di-analisado{display:flex;gap:8px;align-items:flex-start;line-height:1.45}.di-analisado svg{width:16px;height:16px;flex:none;color:var(--ok);margin-top:2px}
 .ang-exc{gap:22px}.ang-exc .check{font-weight:700}
+.help > svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.imv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.imv-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.imv-capa{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:4/3;background:var(--surface-2)}.imv-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.imv-capa:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.imv-semfoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px}.imv-semfoto svg{width:28px;height:28px}
+.imv-tags{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap}.imv-tags .pill{background:var(--surface)}
+.imv-exc{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
+.imv-nfotos{position:absolute;right:8px;bottom:8px;display:inline-flex;gap:4px;align-items:center;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:2px 7px;font-size:12px}.imv-nfotos svg{width:13px;height:13px}
+.imv-cb{padding:12px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.imv-l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.imv-cod{font-weight:800;font-size:12.5px;letter-spacing:.03em}
+.imv-tit{all:unset;cursor:pointer;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.imv-tit:hover{text-decoration:underline}
+.imv-preco{font-weight:800;font-size:17px}
+.imv-specs{display:flex;gap:4px 12px;flex-wrap:wrap;color:var(--muted)}
+.imv-pe{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.imv-fin{flex-wrap:wrap}.imv-g4{grid-template-columns:repeat(4,1fr)}
+.imv-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px}
+.imv-chips{display:flex;flex-wrap:wrap;gap:8px}.imv-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.imv-chip svg{width:14px;height:14px;flex:none}.imv-chip button{all:unset;cursor:pointer;display:inline-flex;padding:3px;border-radius:50%}.imv-chip button:hover{background:var(--line)}
+.imv-sug{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px}
+.imv-fotos-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.imv-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.imv-foto{margin:0;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.imv-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.imv-foto figcaption{display:flex;align-items:center;gap:2px;padding:4px}.imv-foto figcaption .btn{height:30px}
+.imv-capa-tag,.imv-baixa{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px}.imv-baixa{left:auto;right:6px;background:var(--warn)}
+.imv-lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.imv-lab label{flex:1}.imv-cont{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.imv-cont.bad{color:var(--bad);font-weight:700}
+.imv-alerta{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bad-soft);border:1px solid var(--bad);font-size:13.5px}.imv-alerta svg{width:18px;height:18px;color:var(--bad);flex:none}
+.imv-alerta mark,.imv-achados mark{background:var(--bad);color:#fff;border-radius:3px;padding:0 3px}
+.imv-achados{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:14px;overflow-wrap:anywhere}
+.imv-seo{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.imv-nota{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;padding:14px;text-align:center;font-size:13px;align-self:start}.imv-nota b{font-size:38px;line-height:1}
+.imv-nota.ok{background:var(--ok-soft);color:var(--ok)}.imv-nota.warn{background:var(--warn-soft);color:var(--warn)}.imv-nota.bad{background:var(--bad-soft);color:var(--bad)}
+.imv-ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.imv-ck-i{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:1.35;padding:2px 0;color:var(--bad)}.imv-ck-i.ok{color:var(--ink)}.imv-ck-i svg{width:15px;height:15px;flex:none;margin-top:1px}.imv-ck-i.ok svg{color:var(--ok)}
+.imv-prev{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;min-width:0}.imv-prev-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+.imv-g{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#202124;font-family:Arial,sans-serif;max-width:640px}
+.imv-g-url{font-size:12px;color:#4d5156;overflow-wrap:anywhere}.imv-g-t{font-size:19px;color:#1a0dab;line-height:1.3}.imv-g-d{font-size:13.5px;color:#4d5156;line-height:1.5}
+.imv-s{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:520px;background:#f0f2f5;color:#050505;font-family:Arial,sans-serif}
+.imv-s img,.imv-s .imv-semfoto{width:150px;min-height:110px;object-fit:cover;position:relative;flex:none;background:#ddd}.imv-s > div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;min-width:0;font-size:14px}
+.imv-ads{display:grid;grid-template-columns:1fr 2fr;gap:10px}.imv-ads > div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;align-items:flex-start}
+.imv-utm{display:flex;flex-direction:column;gap:6px}.imv-utm > div{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;font-size:13px}
+.imv-utm code{font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;overflow-wrap:anywhere;min-width:0}
+.imv-interno > .cli-sec{border:1px dashed var(--line-strong)}.imv-interno h2 svg{width:17px;height:17px;vertical-align:-2px;margin-right:6px}
+.imv-exc-op{gap:18px}
+@media (max-width: 900px){.imv-g4{grid-template-columns:1fr 1fr}.imv-seo{grid-template-columns:1fr}.imv-ads{grid-template-columns:1fr}.imv-utm > div{grid-template-columns:1fr auto}.imv-utm > div > span{grid-column:1/-1}}
+@media (max-width: 620px){.imv-g4{grid-template-columns:1fr 1fr}.imv-checks{grid-template-columns:1fr 1fr;font-size:13.5px}.imv-fotos{grid-template-columns:1fr 1fr}.imv-s img,.imv-s .imv-semfoto{width:100px}.imv-fin button{flex:1 1 45%}}
 .cli-filtros{align-items:flex-end}.cli-filtros .cli-busca{flex:1 1 320px}
 .cli-q{position:relative}.cli-q svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}.cli-q .input{padding-left:36px;width:100%}
 .cli-nome{all:unset;cursor:pointer;overflow-wrap:anywhere}.cli-nome:hover b{text-decoration:underline}.cli-nome:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
@@ -1038,6 +1085,7 @@ const ICON = {
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>',
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
+  building: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4M9 9h1M14 9h1M9 13h1M14 13h1"/>',
   idcard: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -1101,7 +1149,7 @@ const ic = (n, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentC
 /* =========================================================
    Camada de dados — Supabase (banco, login e tempo real)
    ========================================================= */
-const COLS = ['corretores', 'metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario', 'contratos', 'propostas', 'angariacoes', 'kanban', 'notificacoes', 'clientes'];
+const COLS = ['corretores', 'metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario', 'contratos', 'propostas', 'angariacoes', 'kanban', 'notificacoes', 'clientes', 'imoveis', 'imoveisInt'];
 const TABELAS = ['metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario'];
 const S = {}; COLS.forEach(c => S[c] = new Map());
 let MODE = 'loading', CORR_READY = false;
@@ -1184,6 +1232,16 @@ async function loadTable(c) {
     const {data, error} = await sb.from(c).select('id,data');
     ANGARIACOES_OK = !error; S.angariacoes = new Map((data || []).map(r => [r.id, {...(r.data || {}), id: r.id}])); return;
   }
+  if (c === 'imoveis') {
+    // Tolerante: se a migração de imóveis ainda não rodou, o resto do sistema continua funcionando.
+    const {data, error} = await sb.from('imoveis').select('id,data');
+    IMOVEIS_OK = !error; S.imoveis = new Map((data || []).map(r => [r.id, {...(r.data || {}), id: r.id}])); return;
+  }
+  if (c === 'imoveisInt') {
+    // só volta o que o usuário pode ver (responsável e gestão)
+    const {data} = await sb.from('imoveis_interno').select('id,data');
+    S.imoveisInt = new Map((data || []).map(r => [r.id, {...(r.data || {}), id: r.id}])); return;
+  }
   if (c === 'clientes') {
     // Tolerante: se a migração de clientes ainda não rodou, o resto do sistema continua funcionando.
     const {data, error} = await sb.from('clientes').select('id,data');
@@ -1224,13 +1282,13 @@ async function loadAll() {
   catch (e) { clearTimeout(timer); setSync('stale'); toast('Não foi possível carregar os dados. Verifique a internet e recarregue a página.', 'bad'); }
   if (!canal) {
     canal = sb.channel('mudancas');
-    const chave = {perfis: 'corretores', kanban_cards: 'kanban'};
-    ['perfis', ...TABELAS, ...(CONTRATOS_OK ? ['contratos'] : []), ...(PROPOSTAS_OK ? ['propostas'] : []), ...(ANGARIACOES_OK ? ['angariacoes'] : []), ...(CLIENTES_OK ? ['clientes'] : []), ...(KANBAN_OK ? ['kanban_cards'] : []), ...(NOTIF_OK ? ['notificacoes'] : [])]
+    const chave = {perfis: 'corretores', kanban_cards: 'kanban', imoveis_interno: 'imoveisInt'};
+    ['perfis', ...TABELAS, ...(CONTRATOS_OK ? ['contratos'] : []), ...(PROPOSTAS_OK ? ['propostas'] : []), ...(ANGARIACOES_OK ? ['angariacoes'] : []), ...(CLIENTES_OK ? ['clientes'] : []), ...(IMOVEIS_OK ? ['imoveis', 'imoveis_interno'] : []), ...(KANBAN_OK ? ['kanban_cards'] : []), ...(NOTIF_OK ? ['notificacoes'] : [])]
       .forEach(t => canal.on('postgres_changes', {event: '*', schema: 'public', table: t}, () => scheduleReload(chave[t] || t)));
     canal.subscribe();
   }
 }
-function clearData() { COLS.forEach(c => S[c] = new Map()); CORR_READY = false; state.cli = {modo: 'lista', busca: '', tipo: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false}; NOTIF_INICIO = true; state.email = {ok: false, gw: null, tpls: [], envios: []}; state.sms = {ok: false, gw: null, tpls: [], envios: []}; state.kanCfg = null; state.kanCfgSujo = false; KAN_ABERTO = null; if (canal) { sb.removeChannel(canal); canal = null; } }
+function clearData() { COLS.forEach(c => S[c] = new Map()); CORR_READY = false; state.imv = {modo: 'lista', busca: '', fin: 'all', tipo: 'all', status: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false}; state.cli = {modo: 'lista', busca: '', tipo: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false}; NOTIF_INICIO = true; state.email = {ok: false, gw: null, tpls: [], envios: []}; state.sms = {ok: false, gw: null, tpls: [], envios: []}; state.kanCfg = null; state.kanCfgSujo = false; KAN_ABERTO = null; if (canal) { sb.removeChannel(canal); canal = null; } }
 const api = (acao, payload = {}) => fnCall('admin-usuarios', {acao, ...payload});
 async function fnCall(nome, payload = {}) {
   const {data: {session}} = await sb.auth.getSession();
@@ -1297,7 +1355,7 @@ const corretor = id => S.corretores.get(id);
    ========================================================= */
 const PERFIS = {master: 'Master · Gestor de Vendas', diretor: 'Diretor', coordenador: 'Coordenador', corretor: 'Corretor'};
 const PERFIL_CURTO = {master: 'Master', diretor: 'Diretor', coordenador: 'Coordenador', corretor: 'Corretor'};
-const MENUS_ON = {clientes: 1, diario: 1, relatorios: 1, agenda: 1, kanban: 1, conhecimento: 1, treinamentos: 1, ponto: 1, vendas: 1, angariacoes: 1, contratos: 1};
+const MENUS_ON = {clientes: 1, imoveis: 1, diario: 1, relatorios: 1, agenda: 1, kanban: 1, conhecimento: 1, treinamentos: 1, ponto: 1, vendas: 1, angariacoes: 1, contratos: 1};
 const PERMS = {
   master:      {...MENUS_ON, equipe: 1, metas: 1, metasEdit: 1, usuarios: 1, conteudo: 1, operacaoTodos: 1, kanbanTodos: 1, comunicacao: 1},
   coordenador: {...MENUS_ON, equipe: 1, metas: 1, metasEdit: 0, usuarios: 0, conteudo: 1, operacaoTodos: 1, kanbanTodos: 1, comunicacao: 1},
@@ -1305,6 +1363,7 @@ const PERMS = {
 };
 PERMS.diretor = {...PERMS.coordenador}; // Diretor: mesmos acessos do Coordenador
 const PERM_DEFS = [
+  {k: 'imoveis', g: 'Menus que aparecem', l: 'Imóveis', d: 'Estoque de imóveis com anúncio, fotos e SEO. Todos veem os anúncios; proprietário, unidade e representação só o responsável e a gestão.'},
   {k: 'clientes', g: 'Menus que aparecem', l: 'Clientes', d: 'Cadastro de clientes (pessoa física e jurídica) com documentos. Cada um vê os clientes de que é responsável; quem vê a equipe vê todos.'},
   {k: 'diario', g: 'Menus que aparecem', l: 'Diário de bordo', d: 'Cada um escreve e vê o próprio diário. Ver o da equipe depende de "Ver números de toda a equipe".'},
   {k: 'relatorios', g: 'Menus que aparecem', l: 'Relatórios'},
@@ -1337,12 +1396,12 @@ const can = p => { if (!ME) return false; const pf = perfilOf(ME); if (pf === 'm
   const ov = ME.permissoes?.[p]; if (ov === true || ov === false) return ov; return perfilPode(pf, p); };
 const participa = c => c.participa != null ? c.participa !== false : perfilOf(c) !== 'master';
 const vendedores = () => corretores(true).filter(participa);
-const VIEW_PERM = {clientes: 'clientes', diario: 'diario', metas: 'metas', usuarios: 'usuarios', relatorios: 'relatorios', agenda: 'agenda', conhecimento: 'conhecimento', treinamentos: 'treinamentos', ponto: 'ponto', vendas: 'vendas', angariacoes: 'angariacoes', contratos: 'contratos', kanban: 'kanban'};
+const VIEW_PERM = {clientes: 'clientes', imoveis: 'imoveis', diario: 'diario', metas: 'metas', usuarios: 'usuarios', relatorios: 'relatorios', agenda: 'agenda', conhecimento: 'conhecimento', treinamentos: 'treinamentos', ponto: 'ponto', vendas: 'vendas', angariacoes: 'angariacoes', contratos: 'contratos', kanban: 'kanban'};
 const canView = v => v === 'meusdados' ? !!ME && !ME.virtual : v === 'configuracoes' ? isMaster() : (!VIEW_PERM[v] || can(VIEW_PERM[v]));
 const isMine = id => !!ME && id === ME.id;
 const canOp = corretorId => can('operacaoTodos') || isMine(corretorId);
 const ACT_PERM = {'ct-abrir': 'contratos', 'ct-assinar': 'contratos', 'pp-assinar': 'contratos', 'pp-editar': 'contratos', 'kb-new': 'conteudo', 'kb-edit': 'conteudo', 'kb-del': 'conteudo', 'tr-new': 'conteudo', 'tr-edit': 'conteudo', 'tr-del': 'conteudo',
-  'pt-ordem': 'operacaoTodos', 'mt-copy': 'metasEdit', 'mt-split': 'metasEdit', 'ang-new': 'angariacoes', 'cli-novo': 'clientes', 'kan-novo': 'kanban', 'com-enviar': 'comunicacao', 'us-novo': 'usuarios', 'us-lista': 'usuarios', 'us-edit': 'usuarios', 'us-limpar': 'usuarios'};
+  'pt-ordem': 'operacaoTodos', 'mt-copy': 'metasEdit', 'mt-split': 'metasEdit', 'ang-new': 'angariacoes', 'cli-novo': 'clientes', 'imv-novo': 'imoveis', 'imv-novo-cli': 'imoveis', 'kan-novo': 'kanban', 'com-enviar': 'comunicacao', 'us-novo': 'usuarios', 'us-lista': 'usuarios', 'us-edit': 'usuarios', 'us-limpar': 'usuarios'};
 const denied = () => toast('Seu perfil de acesso não permite esta ação.', 'warn');
 const mastersAtivos = (exceptId) => list('corretores').filter(u => u.id !== exceptId && perfilOf(u) === 'master' && u.ativo !== false && u.senhaHash);
 
@@ -1486,6 +1545,7 @@ const state = {
   kbBusca: '',
   diario: {tab: 'meu', data: today(), dia: today(), cor: 'all'},
   vendas: {mes: monthKey(today()), corretor: 'all', busca: ''},
+  imv: {modo: 'lista', busca: '', fin: 'all', tipo: 'all', status: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false},
   cli: {modo: 'lista', busca: '', tipo: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false},
   ang: {de: monthKey(today()) + '-01', ate: '', corretor: 'all', angariador: 'all'},
   kan: {busca: '', pessoa: 'all', prio: 'all', etq: 'all', arquivados: false},
@@ -1505,6 +1565,7 @@ function scheduleRender(fromData) {
 const NAV = [
   {id: 'inicio', grp: 'CRM', label: 'Painel', icon: 'chart', sub: 'Indicadores comerciais da equipe'},
   {id: 'clientes', grp: 'CRM', label: 'Clientes', icon: 'idcard', sub: 'Cadastro de clientes pessoa física e jurídica, com documentos e certidões'},
+  {id: 'imoveis', grp: 'CRM', label: 'Imóveis', icon: 'building', sub: 'Estoque de imóveis: anúncio, fotos, SEO e informações internas'},
   {id: 'diario', grp: 'Gestão', label: 'Diário de bordo', icon: 'book', sub: 'O dia de cada corretor, com análise e plano de ação'},
   {id: 'relatorios', grp: 'Gestão', label: 'Relatórios', icon: 'report', sub: 'Relatórios em PDF para imprimir e compartilhar'},
   {id: 'agenda', grp: 'Gestão', label: 'Agenda', icon: 'cal', sub: 'Compromissos da equipe'},
@@ -3932,7 +3993,7 @@ function cliFormHTML() {
   }
   const pe = `<div class="cli-pe">${d.id && cliApaga(S.clientes.get(d.id) || d) ? `<button type="button" class="btn danger" data-act="cli-del" data-id="${esc(d.id)}">${ic('trash')}Excluir</button>` : ''}<span class="grow"></span>
       <button type="button" class="btn" data-act="cli-voltar">${ro ? 'Voltar' : 'Cancelar'}</button>${ro ? '' : `<button type="button" class="btn primary" id="cli-salvar" data-act="cli-salvar">${ic('check')}${d.id ? 'Salvar alterações' : 'Cadastrar cliente'}</button>`}</div>`;
-  return `<form id="cli-form" class="cli-form" data-ref="${state.cli.ref}" onsubmit="return false" autocomplete="off">${topo}${corpo}${docs}${obs}${pe}</form>`;
+  return `<form id="cli-form" class="cli-form" data-ref="${state.cli.ref}" onsubmit="return false" autocomplete="off">${topo}${corpo}${docs}${d.id ? cliImoveisHTML(d.id) : ''}${obs}${pe}</form>`;
 }
 function cliFormMount() {
   const form = $('#cli-form'); if (!form) return;
@@ -3978,15 +4039,15 @@ async function cliDupChecar(el) {
   if (dup && el.isConnected && el.value === v) { el.classList.add('err'); cliDupBox(cliDupTexto(dup, v)); }
 }
 // CEP: ViaCEP (consulta pública e gratuita)
-async function cliCep(silencioso) {
-  const el = $('#cli-endereco-cep'); if (!el) return; const cep = soDig(el.value);
+async function cliCep(silencioso, pre = 'cli') {
+  const el = $(`#${pre}-endereco-cep`); if (!el) return; const cep = soDig(el.value);
   if (cep.length !== 8) { if (!silencioso) { el.classList.add('err'); el.focus(); toast('Digite o CEP com 8 números.', 'warn'); } return; }
   try {
     const r = await comCarregando(() => fetch(`https://viacep.com.br/ws/${cep}/json/`).then(x => x.json()));
     if (r.erro) { el.classList.add('err'); return toast('CEP não encontrado. Confira os números ou preencha o endereço manualmente.', 'warn'); }
-    const set = (k, v) => { const i = $('#cli-endereco-' + k); if (i && v) i.value = v; };
-    set('logradouro', r.logradouro); set('bairro', r.bairro); set('cidade', r.localidade); set('uf', r.uf); if (r.complemento && !val('cli-endereco-complemento')) set('complemento', r.complemento);
-    state.dirty = true; const n = $('#cli-endereco-numero'); if (n) n.focus();
+    const set = (k, v) => { const i = $(`#${pre}-endereco-` + k); if (i && v) i.value = v; };
+    set('logradouro', r.logradouro); set('bairro', r.bairro); set('cidade', r.localidade); set('uf', r.uf); if (r.complemento && !val(pre + '-endereco-complemento')) set('complemento', r.complemento);
+    state.dirty = true; const n = $(`#${pre}-endereco-numero`); if (n) n.focus();
   } catch (e) { if (!silencioso) toast('Não foi possível consultar o CEP agora. Preencha o endereço manualmente.', 'warn'); }
 }
 // Cartão CNPJ: BrasilAPI (dados públicos da Receita Federal)
@@ -4131,6 +4192,620 @@ function cliExcluir(id) {
     if (arqs.length) await sb.storage.from('clientes').remove(arqs).catch(() => {});
     toast('Cliente excluído.');
   });
+}
+
+/* =========================================================
+   Imóveis (CRM): anúncio compatível com portais (ex.: Chaves na Mão) + informações internas
+   O anúncio fica em "imoveis"; o que nunca vai para o anúncio fica em "imoveis_interno"
+   (tabela separada: a página externa não tem acesso). Fotos: armazenamento público "imoveis", até 15.
+   ========================================================= */
+let IMOVEIS_OK = true;
+const IMV_FIN = {venda: 'Venda', aluguel: 'Aluguel', venda_aluguel: 'Venda e aluguel', lancamento: 'Lançamento'};
+const IMV_FIN_TXT = {venda: 'à venda', aluguel: 'para alugar', venda_aluguel: 'à venda ou para alugar', lancamento: 'lançamento'};
+const IMV_TIPOS = ['Apartamento', 'Cobertura', 'Casa', 'Casa de condomínio', 'Sobrado', 'Kitnet / Studio', 'Flat', 'Loft', 'Terreno', 'Lote em condomínio', 'Chácara', 'Sítio', 'Fazenda',
+  'Sala comercial', 'Loja', 'Galpão / depósito', 'Prédio comercial', 'Ponto comercial', 'Garagem'];
+const IMV_SEM_QUARTOS = new Set(['Terreno', 'Lote em condomínio', 'Sala comercial', 'Loja', 'Galpão / depósito', 'Prédio comercial', 'Ponto comercial', 'Garagem']);
+const IMV_STATUS = {disponivel: 'Disponível', reservado: 'Reservado', vendido: 'Vendido', alugado: 'Alugado', suspenso: 'Suspenso'};
+const IMV_ST_COR = {disponivel: 'ok', reservado: 'warn', vendido: 'info', alugado: 'info', suspenso: 'neutral'};
+const IMV_CAR = ['Ar-condicionado', 'Armários embutidos', 'Armários na cozinha', 'Área de serviço', 'Banheira / hidromassagem', 'Churrasqueira privativa', 'Closet', 'Cozinha americana',
+  'Dependência de empregada', 'Escritório', 'Lareira', 'Lavabo', 'Piscina privativa', 'Quintal', 'Jardim', 'Sacada / varanda', 'Varanda gourmet', 'Vista panorâmica', 'Aquecimento a gás',
+  'Aquecimento solar', 'Energia solar', 'Gás encanado', 'Piso porcelanato', 'Piso laminado / vinílico', 'Despensa', 'Edícula', 'Portão eletrônico', 'Cerca elétrica', 'Interfone', 'Box de vidro'];
+const IMV_COND = ['Academia', 'Piscina', 'Piscina aquecida', 'Salão de festas', 'Salão de jogos', 'Espaço gourmet', 'Churrasqueira', 'Playground', 'Brinquedoteca', 'Quadra poliesportiva',
+  'Quadra de tênis', 'Sauna', 'Spa', 'Portaria 24h', 'Segurança 24h', 'Câmeras de segurança', 'Elevador', 'Elevador de serviço', 'Gerador', 'Bicicletário', 'Pet place', 'Coworking',
+  'Lavanderia coletiva', 'Mercado autônomo', 'Vagas para visitantes', 'Acessibilidade', 'Pista de caminhada', 'Cinema', 'Espaço kids', 'Área verde'];
+const IMV_DIF = ['Sol da manhã', 'Andar alto', 'Vista definitiva', 'Reformado', 'Pronto para morar', 'Aceita pet', 'Ventilação cruzada', 'Silencioso', 'Próximo a escolas', 'Próximo ao shopping', 'Perto do comércio', 'Alto padrão'];
+const IMV_EXIBIR = [['completo', 'Endereço completo'], ['rua', 'Só a rua, sem o número'], ['bairro', 'Só bairro e cidade']];
+const IMV_CHAVES = ['Na imobiliária', 'Com o proprietário', 'Na portaria', 'Com o corretor responsável', 'Outro'];
+const IMV_FOTOS_MAX = 15;
+const imvPode = i => can('imoveis') && (can('operacaoTodos') || isMine(i.corretorId) || isMine(i.criadoPor));
+const imvApaga = i => can('operacaoTodos') || (can('imoveis') && isMine(i.criadoPor));
+const imvVeInt = i => cliVeTodos() || !i.id || isMine(i.corretorId) || isMine(i.criadoPor);
+const imvUrl = path => { try { return sb.storage.from('imoveis').getPublicUrl(path).data.publicUrl || ''; } catch (e) { return ''; } };
+const brl0 = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', {maximumFractionDigits: 0});
+const fmtNum = n => Number(n).toLocaleString('pt-BR', {maximumFractionDigits: 2});
+const imvTipoTxt = t => t ? t.replace(' / ', '/') : 'Imóvel';
+const imvLocal = i => [i.endereco?.bairro, [i.endereco?.cidade, i.endereco?.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ');
+function imvPrecoHTML(i) {
+  const v = [];
+  if (i.finalidade === 'lancamento') v.push(`<span class="small muted">a partir de</span> ${brl0(i.valorVenda)}`);
+  else { if (i.valorVenda && i.finalidade !== 'aluguel') v.push(brl0(i.valorVenda)); if (i.valorAluguel && i.finalidade !== 'venda') v.push(`${brl0(i.valorAluguel)}<span class="small muted">/mês</span>`); }
+  return v.join('<span class="muted"> · </span>');
+}
+const imvProps = id => (S.imoveisInt.get(id)?.proprietarios || []).map(c => S.clientes.get(c)).filter(Boolean);
+const imvDoCliente = cid => list('imoveis').filter(i => (S.imoveisInt.get(i.id)?.proprietarios || []).includes(cid));
+
+/* ---------- Número do andar / do apartamento no anúncio (o servidor confere igual) ---------- */
+const IMV_UNID_RE = [
+  /(?<![\p{L}\p{N}])(apto|apt|ap|apartamento|unidade|unid)\.?[\s:-]*(n[º°o]\.?\s*)?\d+(?!\d|\s*(quartos?|dormit|dorms?|su[ií]tes?|banheiros?|vagas?|m2|m²|metros|andares|pavimentos))/giu,
+  /\d+\s*(º|°|ª|o)?\s*andar(?!es)/giu,
+  /(?<![\p{L}\p{N}])andar[\s:-]*(n[º°o]\.?\s*)?\d/giu,
+  /(?<![\p{L}\p{N}])(primeiro|segundo|terceiro|quarto|quinto|sexto|s[eé]timo|oitavo|nono|d[eé]cimo|vig[eé]simo|trig[eé]simo)\s+andar(?!es)/giu];
+function imvUnidades(t) {
+  const out = []; t = String(t || '');
+  IMV_UNID_RE.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(t))) { out.push({i: m.index, f: m.index + m[0].length, txt: m[0]}); if (!m[0].length) re.lastIndex++; } });
+  return out.sort((a, b) => a.i - b.i).filter((x, n, a) => !n || x.i >= a[n - 1].f);
+}
+const imvTrecho = (t, a) => `${a.i > 30 ? '…' : ''}${esc(t.slice(Math.max(0, a.i - 30), a.i))}<mark>${esc(a.txt)}</mark>${esc(t.slice(a.f, a.f + 30))}${a.f + 30 < t.length ? '…' : ''}`;
+const IMV_CONTATO_RE = /(\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4})|([^\s@]+@[^\s@]+\.[a-z]{2,})|(https?:\/\/|www\.)/i;
+
+/* ---------- SEO (Google), Meta Ads e Google Analytics ---------- */
+function imvTituloSugerido(d) {
+  const tipo = imvTipoTxt(d.tipo), b = d.endereco?.bairro || '', c = d.endereco?.cidade || '';
+  const q = +d.quartos || 0, s = +d.suites || 0, a = +d.areaUtil || +d.areaTotal || 0;
+  const ini = d.finalidade === 'lancamento' ? `Lançamento: ${tipo}` : `${tipo} ${IMV_FIN_TXT[d.finalidade] || ''}`.trim();
+  const qt = q && !IMV_SEM_QUARTOS.has(d.tipo) ? `${q} quarto${q > 1 ? 's' : ''}` : '';
+  const qs = qt && s ? qt + (s > 1 ? ` e ${s} suítes` : ' e suíte') : qt;
+  const area = a ? `${fmtNum(a)} m²` : '';
+  const locC = b && c ? `em ${b}, ${c}` : b ? `em ${b}` : c ? `em ${c}` : '', locB = b ? `em ${b}` : locC;
+  const mk = (fs, loc) => [ini, fs.filter(Boolean).length ? 'com ' + fs.filter(Boolean).join(', ') : '', loc].filter(Boolean).join(' ');
+  const cands = [mk([qs, area], locC), mk([qs], locC), mk([qt, area], locC), mk([qt], locC), mk([area], locC), mk([], locC), mk([qt], locB), mk([], locB)];
+  return cands.find(t => t.length <= 60) || cands[cands.length - 1];
+}
+function imvCorta(t, n) { t = t.replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ') > n * .6 ? c.lastIndexOf(' ') : c.length).replace(/[,.;:\s]+$/, '') + '…'; }
+function imvSpecs(d) {
+  const q = +d.quartos || 0, s = +d.suites || 0, v = +d.vagas || 0, a = +d.areaUtil || +d.areaTotal || 0;
+  return [a && `${fmtNum(a)} m²`, q && !IMV_SEM_QUARTOS.has(d.tipo) && `${q} quarto${q > 1 ? 's' : ''}${s ? ` (${s} suíte${s > 1 ? 's' : ''})` : ''}`, v && `${v} vaga${v > 1 ? 's' : ''}`].filter(Boolean);
+}
+const imvPrecoTxt = d => d.finalidade === 'lancamento' ? (d.valorVenda ? `A partir de ${brl0(d.valorVenda)}` : '')
+  : [d.finalidade !== 'aluguel' && d.valorVenda ? brl0(d.valorVenda) : '', d.finalidade !== 'venda' && d.valorAluguel ? brl0(d.valorAluguel) + '/mês' : ''].filter(Boolean).join(' ou ');
+function imvMetaDesc(d) {
+  const e = d.endereco || {}, loc = [e.bairro, [e.cidade, e.uf].filter(Boolean).join('/')].filter(Boolean).join(', ');
+  const p = [`${imvTipoTxt(d.tipo)} ${IMV_FIN_TXT[d.finalidade] || ''}${loc ? ' em ' + loc : ''}`.replace(/\s+/g, ' ').trim()];
+  const sp = imvSpecs(d); if (sp.length) p[0] += ': ' + sp.join(', ');
+  const dif = (d.diferenciais || []).slice(0, 2); if (dif.length) p.push(dif.join(', '));
+  const pr = imvPrecoTxt(d); if (pr) p.push(pr);
+  p.push('Agende sua visita!');
+  return imvCorta(p.join('. ').replace(/\.\./g, '.'), 155);
+}
+function imvPalavras(d) {
+  const t = imvTipoTxt(d.tipo).toLowerCase(), e = d.endereco || {}, b = (e.bairro || '').toLowerCase(), c = (e.cidade || '').toLowerCase();
+  const tr = {venda: 'à venda', aluguel: 'para alugar', venda_aluguel: 'à venda', lancamento: 'lançamento'}[d.finalidade] || '';
+  const q = +d.quartos && !IMV_SEM_QUARTOS.has(d.tipo) ? `${t} ${d.quartos} quartos` : '';
+  return [...new Set([b && `${t} ${tr} ${b}`, c && `${t} ${tr} ${c}`, d.finalidade === 'venda_aluguel' && c && `${t} para alugar ${c}`, q && c && `${q} ${c}`, b && c && `imóveis ${b} ${c}`,
+    c && `imobiliária ${c}`, ...(d.diferenciais || []).slice(0, 2).map(x => c && `${t} ${x.toLowerCase()} ${c}`)].filter(Boolean).map(x => x.replace(/\s+/g, ' ').trim()))].join(', ');
+}
+const imvSlug = d => slugify([d.tipo, {venda: 'venda', aluguel: 'aluguel', venda_aluguel: 'venda-aluguel', lancamento: 'lancamento'}[d.finalidade], +d.quartos && !IMV_SEM_QUARTOS.has(d.tipo) ? `${d.quartos}-quartos` : '',
+  d.endereco?.bairro, d.endereco?.cidade, d.codigo].filter(Boolean).join(' ')).slice(0, 90).replace(/-+$/, '');
+function imvAds(d) {
+  const t = imvTipoTxt(d.tipo), b = d.endereco?.bairro || d.endereco?.cidade || '', q = +d.quartos && !IMV_SEM_QUARTOS.has(d.tipo) ? `${d.quartos} quartos` : '';
+  const hs = [`${t} ${q} em ${b}`, `${t} em ${b}`, `${t} ${IMV_FIN_TXT[d.finalidade] || ''}`].map(x => x.replace(/\s+/g, ' ').trim());
+  const head = hs.find(x => x.length <= 40) || imvCorta(hs[hs.length - 1], 40);
+  const txt = imvCorta([`${t} ${IMV_FIN_TXT[d.finalidade] || ''} em ${[d.endereco?.bairro, d.endereco?.cidade].filter(Boolean).join(', ')}`.replace(/\s+/g, ' ') + (imvSpecs(d).length ? ': ' + imvSpecs(d).join(', ') : ''),
+    imvPrecoTxt(d), 'Agende sua visita'].filter(Boolean).join('. ') + '.', 125);
+  return {head, txt};
+}
+// Links rastreáveis no Google Analytics 4 (UTM em minúsculas, campanha = código do imóvel)
+const IMV_UTM = [['Instagram (bio, stories e posts)', 'instagram', 'social'], ['Facebook (página e grupos)', 'facebook', 'social'],
+  ['Meta Ads (anúncio pago)', 'facebook', 'paid_social', '&utm_content={{ad.name}}&utm_term={{adset.name}}'], ['Google Perfil da Empresa', 'google_business', 'organic'],
+  ['WhatsApp', 'whatsapp', 'social'], ['E-mail marketing', 'email', 'email'], ['Portais imobiliários', 'portal', 'referral']];
+function imvUtm(d) {
+  const base = String(d.seo?.url || '').trim(); if (!/^https?:\/\/\S+\.\S+/i.test(base)) return [];
+  const camp = 'imovel_' + slugify(d.codigo || 'novo').replace(/-/g, '_'), cont = slugify(`${d.finalidade || ''} ${d.tipo || ''}`).replace(/-/g, '_');
+  return IMV_UTM.map(([nome, src, med, extra]) => [nome, `${base}${base.includes('?') ? '&' : '?'}utm_source=${src}&utm_medium=${med}&utm_campaign=${camp}${extra || '&utm_content=' + cont}`]);
+}
+function imvSeoChecks(d) {
+  const t = d.titulo || '', ds = d.descricao || '', md = d.seo?.descricao || '', n = cliNorm, tn = n(t), e = d.endereco || {};
+  const letras = t.replace(/[^\p{L}]/gu, ''), mai = t.replace(/[^\p{Lu}]/gu, '').length;
+  const trans = {venda: /venda|vende/, aluguel: /alug|locac/, venda_aluguel: /venda|alug/, lancamento: /lancamento/}[d.finalidade];
+  const outros = list('imoveis').filter(i => i.id !== d.id && n(i.titulo) === tn && tn);
+  const nf = (d.id ? (S.imoveis.get(d.id)?.fotos || []).length : 0) + (state.imv.fila || []).length;
+  return [
+    {g: 'Título', ok: t.length >= 30 && t.length <= 60, txt: `Entre 30 e 60 caracteres (tem ${t.length}): o Google corta títulos maiores`},
+    {g: 'Título', ok: !!d.tipo && tn.includes(n(imvTipoTxt(d.tipo)).split(/[ /]/)[0]), txt: 'Diz o tipo do imóvel (o que a pessoa pesquisa)'},
+    {g: 'Título', ok: !!trans && trans.test(tn), txt: 'Diz se é venda, aluguel ou lançamento'},
+    {g: 'Título', ok: !!e.bairro && tn.includes(n(e.bairro)), txt: 'Cita o bairro (busca local)'},
+    {g: 'Título', ok: !!e.cidade && tn.includes(n(e.cidade)), txt: 'Cita a cidade'},
+    {g: 'Título', ok: !letras.length || mai / letras.length < .5, txt: 'Sem CAIXA ALTA (redes e Google penalizam)'},
+    {g: 'Título', ok: !/[!?*]{2,}|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(t), txt: 'Sem emojis nem “!!!” no título'},
+    {g: 'Título', ok: !outros.length, txt: 'Título único (não repete outro imóvel)'},
+    {g: 'Descrição', ok: ds.length >= 400, txt: `Pelo menos 400 caracteres (tem ${ds.length}); o ideal é de 800 a 2.000`},
+    {g: 'Descrição', ok: !!e.bairro && n(ds).includes(n(e.bairro)) && !!e.cidade && n(ds).includes(n(e.cidade)), txt: 'Cita bairro e cidade no texto'},
+    {g: 'Descrição', ok: /\n\s*\n/.test(ds), txt: 'Dividida em parágrafos (leitura no celular)'},
+    {g: 'Descrição', ok: !IMV_CONTATO_RE.test(ds), txt: 'Sem telefone, e-mail ou link (os portais recusam)'},
+    {g: 'Descrição', ok: !imvUnidades(t + '\n' + ds).length, txt: 'Sem número do andar nem do apartamento'},
+    {g: 'Busca e redes', ok: md.length >= 110 && md.length <= 160, txt: `Meta descrição entre 110 e 160 caracteres (tem ${md.length})`},
+    {g: 'Busca e redes', ok: !!d.seo?.palavras, txt: 'Palavras-chave definidas'},
+    {g: 'Busca e redes', ok: nf >= 8, txt: `Pelo menos 8 fotos (tem ${nf}); com 15 o anúncio recebe mais cliques`},
+  ];
+}
+
+/* ---------- Lista ---------- */
+function imvFiltrados() {
+  const f = state.imv, q = cliNorm(f.busca).trim();
+  return list('imoveis').filter(i => (f.fin === 'all' || i.finalidade === f.fin || (f.fin === 'venda' && i.finalidade === 'venda_aluguel') || (f.fin === 'aluguel' && i.finalidade === 'venda_aluguel'))
+    && (f.tipo === 'all' || i.tipo === f.tipo) && (f.status === 'all' || (i.status || 'disponivel') === f.status)
+    && (f.corretor === 'all' || (f.corretor === 'meus' ? isMine(i.corretorId) || isMine(i.criadoPor) : i.corretorId === f.corretor))
+    && (!q || cliNorm([i.codigo, i.titulo, i.tipo, i.endereco?.logradouro, i.endereco?.bairro, i.endereco?.cidade, ...imvProps(i.id).map(cliNome)].join(' ')).includes(q)))
+    .sort((a, b) => (b.criadoTs || 0) - (a.criadoTs || 0));
+}
+VIEWS.imoveis = {
+  actions: () => can('imoveis') && state.imv.modo === 'lista' ? `<button class="btn primary" data-act="imv-novo">${ic('plus')}Novo imóvel</button>` : '',
+  html() {
+    const aviso = IMOVEIS_OK ? '' : `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura de imóveis. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261221100000_imoveis.sql</b>.</span></div>`;
+    const fm = $('#imv-form');
+    if (state.imv.modo === 'form' && fm && state.imv.draft && fm.dataset.ref === String(state.imv.ref)) imvSincroniza();
+    return aviso + (state.imv.modo === 'form' ? imvFormHTML() : imvListaHTML());
+  },
+  mount() { if (state.imv.modo === 'form') imvFormMount(); else imvListaMount(); }
+};
+function imvListaHTML() {
+  const f = state.imv, is = imvFiltrados(), todos = list('imoveis');
+  const cors = corretores().filter(c => c.ativo !== false || todos.some(x => x.corretorId === c.id));
+  const card = i => {
+    const capa = (i.fotos || [])[0], int = S.imoveisInt.get(i.id), st = i.status || 'disponivel';
+    return `<article class="imv-card">
+      <button type="button" class="imv-capa" data-act="imv-abrir" data-id="${esc(i.id)}" aria-label="Abrir ${esc(i.codigo || '')}">${capa ? `<img src="${esc(imvUrl(capa.path))}" alt="" loading="lazy">` : `<span class="imv-semfoto">${ic('img')}Sem fotos</span>`}
+        <span class="imv-tags"><span class="pill ${IMV_ST_COR[st]}">${IMV_STATUS[st]}</span>${int?.exclusividade === 'sim' ? '<span class="imv-exc">Exclusivo</span>' : ''}</span>
+        ${(i.fotos || []).length ? `<span class="imv-nfotos">${ic('img')}${i.fotos.length}</span>` : ''}</button>
+      <div class="imv-cb">
+        <div class="imv-l1"><span class="imv-cod">${esc(i.codigo || '')}</span><span class="tag">${esc(IMV_FIN[i.finalidade] || '')}</span><span class="small muted">${esc(i.tipo || '')}</span></div>
+        <button type="button" class="imv-tit" data-act="imv-abrir" data-id="${esc(i.id)}">${esc(i.titulo || '')}</button>
+        <div class="small muted">${esc(imvLocal(i))}</div>
+        <div class="imv-preco">${imvPrecoHTML(i)}</div>
+        <div class="imv-specs small">${imvSpecs(i).map(x => `<span>${esc(x)}</span>`).join('')}${i.condominio ? `<span>Cond. ${brl0(i.condominio)}</span>` : ''}</div>
+        <div class="imv-pe"><span class="small muted">${esc(corretor(i.corretorId)?.nome || i.corretorNome || '')}</span><span class="grow"></span>
+          ${imvPode(i) ? `<button class="btn sm icon" data-act="imv-abrir" data-id="${esc(i.id)}" aria-label="Editar ${esc(i.codigo || '')}">${ic('edit')}</button>` : ''}
+          ${imvApaga(i) ? `<button class="btn sm icon danger" data-act="imv-del" data-id="${esc(i.id)}" aria-label="Excluir ${esc(i.codigo || '')}">${ic('trash')}</button>` : ''}</div>
+      </div></article>`;
+  };
+  const disp = todos.filter(i => (i.status || 'disponivel') === 'disponivel');
+  return `<div class="row cli-filtros">
+      <div class="field cli-busca"><label for="imv-q">Pesquisar</label><div class="cli-q">${ic('search')}<input class="input" id="imv-q" type="search" value="${esc(f.busca)}" placeholder="Código, título, rua, bairro, cidade ou proprietário" autocomplete="off"></div></div>
+      <div class="field"><label id="imv-fin-l">Negócio</label><div class="seg" role="group" aria-labelledby="imv-fin-l">${[['all', 'Todos'], ['venda', 'Venda'], ['aluguel', 'Aluguel'], ['lancamento', 'Lançamento']].map(([v, t]) => `<button type="button" data-act="imv-ffin" data-v="${v}" aria-pressed="${f.fin === v}">${t}</button>`).join('')}</div></div>
+      <div class="field"><label for="imv-ftipo">Tipo</label><select class="input" id="imv-ftipo"><option value="all">Todos os tipos</option>${IMV_TIPOS.map(t => `<option ${f.tipo === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+      <div class="field"><label for="imv-fst">Situação</label><select class="input" id="imv-fst"><option value="all">Todas</option>${Object.entries(IMV_STATUS).map(([k, t]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label for="imv-fcor">Corretor</label><select class="input" id="imv-fcor"><option value="all">Todos</option><option value="meus" ${f.corretor === 'meus' ? 'selected' : ''}>Só os meus</option>${cliVeTodos() ? cors.map(c => `<option value="${c.id}" ${f.corretor === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('') : ''}</select></div>
+    </div>
+    <div class="vd-sum">
+      ${kpi('building', 'Imóveis', todos.length, 'no estoque da imobiliária')}
+      ${kpi('check', 'Disponíveis', disp.length, todos.length ? pct(disp.length / todos.length) + ' do total' : '—')}
+      ${kpi('key', 'Para venda', disp.filter(i => i.finalidade !== 'aluguel').length, 'disponíveis (inclui lançamentos)')}
+      ${kpi('home', 'Para aluguel', disp.filter(i => i.finalidade === 'aluguel' || i.finalidade === 'venda_aluguel').length, 'disponíveis')}
+    </div>
+    <div class="card"><div class="card-h"><h2>Imóveis</h2><span class="hint">${is.length} de ${todos.length}</span></div>
+      <div class="card-b">${is.length ? `<div class="imv-grid">${is.map(card).join('')}</div>`
+        : todos.length ? `<div class="empty"><b>Nenhum imóvel encontrado</b>Confira a pesquisa ou os filtros.</div>`
+        : `<div class="empty"><b>Nenhum imóvel cadastrado ainda</b>${can('imoveis') ? 'Use “+ Novo imóvel” para cadastrar o primeiro.' : ''}</div>`}</div></div>`;
+}
+function imvListaMount() {
+  const q = $('#imv-q'); if (q) q.oninput = () => { state.imv.busca = q.value; const p = q.selectionStart; render(); const n = $('#imv-q'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } };
+  [['imv-ftipo', 'tipo'], ['imv-fst', 'status'], ['imv-fcor', 'corretor']].forEach(([id, k]) => { const s = $('#' + id); if (s) s.onchange = () => { state.imv[k] = s.value; render(); }; });
+}
+
+/* ---------- Formulário ---------- */
+function imvCampo(d, k, label, o = {}) {
+  const id = 'imv-' + k.replace(/\./g, '-'); let v = cliV(d, k); const dis = o.ro ? 'disabled' : '';
+  if (o.mask === 'money' && typeof v === 'number') v = v ? moneyCents(v) : '';
+  if (o.n === 'num' && typeof v === 'number') v = String(v).replace('.', ',');
+  const help = o.help ? `<div class="help">${o.help}</div>` : '', at = `${o.cls ? `class="field ${o.cls}"` : 'class="field"'} ${o.wrap || ''}`;
+  if (o.sel) return `<div ${at}><label for="${id}">${label}</label><select class="input" id="${id}" data-k="${k}" ${dis}><option value="">${o.vazio || 'Selecione'}</option>${o.sel.map(x => { const [val, txt] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(txt)}</option>`; }).join('')}</select>${help}</div>`;
+  if (o.area) return `<div ${at}><label for="${id}">${label}</label><textarea class="input" id="${id}" data-k="${k}" rows="${o.area}" maxlength="${o.max || 2000}" ${dis}>${esc(v)}</textarea>${help}</div>`;
+  const nAttr = o.mask === 'money' ? 'data-n="money"' : o.n ? `data-n="${o.n}"` : '';
+  const campo = `<input class="input${o.mask === 'money' || o.n ? ' num' : ''}" id="${id}" data-k="${k}" ${nAttr} ${o.type ? `type="${o.type}"` : ''} ${o.mask ? `data-mask="${o.mask}"` : ''} ${o.im ? `inputmode="${o.im}"` : o.mask || o.n ? `inputmode="${o.n === 'num' ? 'decimal' : 'numeric'}"` : ''} maxlength="${o.max || 120}" value="${esc(v)}" ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} autocomplete="off" ${dis}>`;
+  return `<div ${at}><label for="${id}">${label}</label>${o.btn ? `<div class="cli-com-btn">${campo}${o.btn}</div>` : campo}${help}</div>`;
+}
+const imvChecks = (d, k, itens, ro) => `<div class="imv-checks">${itens.map(x => `<label class="check"><input type="checkbox" data-kc="${k}" value="${esc(x)}" ${(cliV(d, k) || []).includes(x) ? 'checked' : ''} ${ro ? 'disabled' : ''}>${esc(x)}</label>`).join('')}
+  ${(cliV(d, k) || []).filter(x => !itens.includes(x)).map(x => `<label class="check"><input type="checkbox" data-kc="${k}" value="${esc(x)}" checked ${ro ? 'disabled' : ''}>${esc(x)}</label>`).join('')}</div>`;
+function imvDifHTML(d, ro) {
+  const l = d.diferenciais || [];
+  return `<div class="imv-chips">${l.map((x, i) => `<span class="imv-chip">${esc(x)}${ro ? '' : `<button type="button" data-act="imv-dif-tirar" data-i="${i}" aria-label="Tirar ${esc(x)}">${ic('x')}</button>`}</span>`).join('') || '<span class="small muted">Nenhum diferencial ainda.</span>'}</div>
+    ${ro ? '' : `<div class="cli-com-btn" style="margin-top:10px"><input class="input" id="imv-dif-in" maxlength="60" placeholder="Ex.: Vista para o lago" autocomplete="off"><button type="button" class="btn" data-act="imv-dif-add">${ic('plus')}Adicionar</button></div>
+    <div class="imv-sug"><span class="small muted">Sugestões:</span>${IMV_DIF.filter(x => !l.includes(x)).map(x => `<button type="button" class="btn sm ghost" data-act="imv-dif-sug" data-v="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`}`;
+}
+function imvPropsHTML(d, ro) {
+  const ps = d.int?.proprietarios || [];
+  const opts = list('clientes').filter(c => !ps.includes(c.id)).sort((a, b) => cliNorm(cliNome(a)).localeCompare(cliNorm(cliNome(b))));
+  return `<div class="imv-chips">${ps.map((id, i) => { const c = S.clientes.get(id); return `<span class="imv-chip">${ic('user')}${c ? esc(cliNome(c)) + (c.documento ? ` <span class="small muted">${esc(cliDocTxt(c))}</span>` : '') : '<i>cliente sem acesso ou removido</i>'}${ro ? '' : `<button type="button" data-act="imv-prop-tirar" data-i="${i}" aria-label="Tirar proprietário">${ic('x')}</button>`}</span>`; }).join('') || '<span class="small muted">Nenhum proprietário vinculado.</span>'}</div>
+    ${ro ? '' : `<div class="cli-com-btn" style="margin-top:10px"><select class="input" id="imv-prop-sel"><option value="">${opts.length ? 'Escolha o cliente proprietário' : 'Nenhum cliente disponível'}</option>${opts.map(c => `<option value="${esc(c.id)}">${esc(cliNome(c))}${c.documento ? ' · ' + esc(cliDocTxt(c)) : ''}</option>`).join('')}</select><button type="button" class="btn" data-act="imv-prop-add">${ic('plus')}Vincular</button></div>
+    <div class="help">O proprietário precisa estar cadastrado em <b>Clientes</b>. Um cliente pode ter vários imóveis.</div>`}`;
+}
+function imvFotosHTML(d, ro) {
+  const salvas = d.id ? (S.imoveis.get(d.id)?.fotos || []) : [], fila = state.imv.fila || [];
+  const itens = salvas.length ? salvas.map(f => ({src: imvUrl(f.path), nome: f.nome, w: f.largura, h: f.altura, id: f.id})) : fila.map(f => ({src: f.url, nome: f.nome, w: f.w, h: f.h}));
+  const n = itens.length;
+  return `<div class="imv-fotos-top"><b>${n} de ${IMV_FOTOS_MAX} fotos</b><span class="small muted">A primeira é a capa do anúncio. Use fotos na horizontal, claras, a partir de 1280 × 960.</span><span class="grow"></span>
+      ${ro || n >= IMV_FOTOS_MAX ? '' : `<button type="button" class="btn" data-act="imv-foto-add">${ic('upload')}Adicionar fotos</button>`}<input type="file" id="imv-foto-file" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+    <div class="imv-fotos">${itens.map((f, i) => `<figure class="imv-foto">
+      <img src="${esc(f.src)}" alt="Foto ${i + 1}${f.nome ? ': ' + esc(f.nome) : ''}" loading="lazy">
+      ${i === 0 ? '<span class="imv-capa-tag">Capa</span>' : ''}${f.w && (f.w < 800 || f.h < 600) ? `<span class="imv-baixa" title="Resolução baixa: ${f.w} × ${f.h}">Baixa resolução</span>` : ''}
+      ${ro ? '' : `<figcaption>
+        <button type="button" class="btn sm icon ghost" data-act="imv-foto-mover" data-i="${i}" data-d="-1" aria-label="Mover foto ${i + 1} para trás" ${i === 0 ? 'disabled' : ''}>${ic('left')}</button>
+        ${i ? `<button type="button" class="btn sm ghost" data-act="imv-foto-capa" data-i="${i}">Capa</button>` : '<span class="grow"></span>'}
+        <button type="button" class="btn sm icon ghost" data-act="imv-foto-mover" data-i="${i}" data-d="1" aria-label="Mover foto ${i + 1} para frente" ${i === n - 1 ? 'disabled' : ''}>${ic('right')}</button>
+        <button type="button" class="btn sm icon ghost danger" data-act="imv-foto-del" data-i="${i}" aria-label="Remover foto ${i + 1}">${ic('trash')}</button></figcaption>`}</figure>`).join('')}
+      ${!n ? `<div class="empty" style="grid-column:1/-1"><b>Nenhuma foto ainda</b>Até ${IMV_FOTOS_MAX} fotos (JPG, PNG ou WEBP). Elas são otimizadas antes do envio.${d.id ? '' : ' Serão enviadas quando o imóvel for salvo.'}</div>` : ''}</div>`;
+}
+function imvSeoHTML(d) {
+  const ch = imvSeoChecks(d), pts = ch.filter(c => c.ok).length, nota = Math.round(pts / ch.length * 100);
+  const capa = d.id ? (S.imoveis.get(d.id)?.fotos || [])[0] : null, capaSrc = capa ? imvUrl(capa.path) : (state.imv.fila || [])[0]?.url;
+  const ads = imvAds(d), utm = imvUtm(d), site = (d.seo?.url || 'https://seusite.com.br/imovel').replace(/^https?:\/\//, '').replace(/\?.*$/, '');
+  const grupos = [...new Set(ch.map(c => c.g))];
+  return `<div class="imv-seo">
+    <div class="imv-nota ${nota >= 80 ? 'ok' : nota >= 50 ? 'warn' : 'bad'}"><b>${nota}</b><span>Nota do anúncio<br><span class="small">${pts} de ${ch.length} itens</span></span></div>
+    <div class="imv-ck">${grupos.map(g => `<div><div class="sec-title" style="border:0;padding:0;margin-bottom:6px">${g}</div>${ch.filter(c => c.g === g).map(c => `<div class="imv-ck-i ${c.ok ? 'ok' : ''}">${ic(c.ok ? 'check' : 'x')}<span>${esc(c.txt)}</span></div>`).join('')}</div>`).join('')}</div>
+    <div class="imv-prev">
+      <div class="imv-prev-t">Como aparece no Google</div>
+      <div class="imv-g"><span class="imv-g-url">${esc(site)}${d.seo?.slug ? ' › ' + esc(d.seo.slug) : ''}</span><span class="imv-g-t">${esc(imvCorta(d.titulo || 'Título do anúncio', 60))}</span><span class="imv-g-d">${esc(imvCorta(d.seo?.descricao || d.descricao || 'A meta descrição aparece aqui.', 160))}</span></div>
+      <div class="imv-prev-t">Como aparece ao compartilhar (Instagram, Facebook e WhatsApp)</div>
+      <div class="imv-s">${capaSrc ? `<img src="${esc(capaSrc)}" alt="">` : `<span class="imv-semfoto">${ic('img')}Capa</span>`}<div><span class="imv-g-url">${esc(site.split('/')[0].toUpperCase())}</span><b>${esc(imvCorta(d.titulo || 'Título do anúncio', 70))}</b><span class="small muted">${esc(imvCorta(d.seo?.descricao || '', 110))}</span></div></div>
+      <div class="imv-prev-t">Meta Ads: textos sugeridos</div>
+      <div class="imv-ads"><div><span class="small muted">Título (até 40)</span><b>${esc(ads.head)}</b><button type="button" class="btn sm ghost" data-act="imv-copiar" data-v="${esc(ads.head)}">${ic('copy')}Copiar</button></div>
+        <div><span class="small muted">Texto principal (até 125)</span><span>${esc(ads.txt)}</span><button type="button" class="btn sm ghost" data-act="imv-copiar" data-v="${esc(ads.txt)}">${ic('copy')}Copiar</button></div></div>
+      <div class="imv-prev-t">Links rastreáveis (Google Analytics 4)</div>
+      ${utm.length ? `<div class="imv-utm">${utm.map(([n, u]) => `<div><span>${esc(n)}</span><code>${esc(u)}</code><button type="button" class="btn sm icon ghost" data-act="imv-copiar" data-v="${esc(u)}" aria-label="Copiar link ${esc(n)}">${ic('copy')}</button></div>`).join('')}</div>
+        <div class="help">Cada canal chega separado no GA4 (Aquisição › Tráfego), com a campanha <b>imovel_${esc(slugify(d.codigo || 'novo').replace(/-/g, '_'))}</b>. No Meta Ads, os nomes do anúncio e do conjunto entram sozinhos.</div>`
+        : '<div class="small muted">Informe o “Link do anúncio” acima para gerar os links com UTM de cada canal.</div>'}
+    </div></div>`;
+}
+function imvFormHTML() {
+  const st = state.imv, d = st.draft || {}, ro = !!d.id && !imvPode(S.imoveis.get(d.id) || d), veInt = imvVeInt(S.imoveis.get(d.id) || d);
+  const c = (k, l, o = {}) => imvCampo(d, k, l, {...o, ro});
+  const fin = d.finalidade || '', venda = ['venda', 'venda_aluguel', 'lancamento'].includes(fin), alug = ['aluguel', 'venda_aluguel'].includes(fin);
+  const ext = d.int?.exclusividade || '', isento = !!d.condominioIsento;
+  const venc = ext === 'sim' && d.int?.exclusividadeDias && d.int?.exclusividadeInicio ? brD(isoD(new Date(new Date(d.int.exclusividadeInicio + 'T12:00').getTime() + d.int.exclusividadeDias * 864e5))) : '';
+  const topo = `<div class="cli-topo">
+      <button type="button" class="btn" data-act="imv-voltar">${ic('left')}Voltar para a lista</button>
+      <div class="cli-tit"><h2>${d.id ? esc(d.codigo || 'Imóvel') + ' · ' + esc(d.titulo || '') : 'Novo imóvel'}</h2>${d.id && d.criadoTs ? `<span class="small muted">Cadastrado em ${new Date(d.criadoTs).toLocaleString('pt-BR', {timeZone: TZ, dateStyle: 'short', timeStyle: 'short'})}${d.criadoNome ? ' por ' + esc(d.criadoNome) : ''}</span>` : ''}</div>
+    </div>
+    ${ro ? `<div class="banner">${ic('lock')}<span>Você pode ver este imóvel, mas só o corretor responsável ou quem lança pela equipe pode alterar.</span></div>` : ''}`;
+  const negocio = cliSec('Negócio', '* obrigatório', `<input type="hidden" id="imv-finalidade" data-k="finalidade" value="${esc(fin)}">
+      <div class="field"><label id="imv-fin-lb">Finalidade *</label><div class="seg imv-fin" role="group" aria-labelledby="imv-fin-lb">${Object.entries(IMV_FIN).map(([k, t]) => `<button type="button" data-act="imv-fin" data-v="${k}" aria-pressed="${fin === k}" ${ro ? 'disabled' : ''}>${t}</button>`).join('')}</div></div>
+      <div class="grid-3" style="margin-top:14px">${c('tipo', 'Tipo do imóvel *', {sel: IMV_TIPOS})}${c('status', 'Situação', {sel: Object.entries(IMV_STATUS), vazio: 'Disponível'})}
+        ${c('codigo', 'Código do imóvel', {max: 20, ph: d.id ? '' : 'Gerado ao salvar', help: d.id ? 'Referência usada nos portais.' : 'Deixe em branco para gerar (ex.: AP0001).'})}
+        ${imvCorHTML(d, ro)}</div>`);
+  const endereco = cliSec('Endereço do imóvel', '* obrigatório', `<div class="grid-3">
+      ${c('endereco.cep', 'CEP *', {mask: 'cep', max: 9, ph: '00000-000', btn: ro ? '' : `<button type="button" class="btn" data-act="imv-cep">${ic('search')}Buscar</button>`})}
+      ${c('endereco.logradouro', 'Rua / avenida *', {cls: 'span-2', max: 160})}
+      ${c('endereco.numero', 'Número *', {max: 20, ph: 'Ou S/N'})}${c('endereco.bairro', 'Bairro *', {max: 80})}${c('endereco.cidade', 'Cidade *', {max: 80})}
+      ${c('endereco.uf', 'UF *', {sel: UFS, vazio: '—'})}${c('exibirEndereco', 'No anúncio, mostrar', {sel: IMV_EXIBIR, vazio: 'Só bairro e cidade', cls: 'span-2'})}
+    </div><div class="help" style="margin-top:8px">${ic('lock')} Nº do apartamento, andar, bloco e complemento ficam nas <b>informações internas</b>, que nunca aparecem no anúncio.</div>`);
+  const valores = cliSec('Valores', '', `<div class="grid-3">
+      ${c('valorVenda', fin === 'lancamento' ? 'Valor a partir de *' : 'Valor de venda *', {mask: 'money', max: 22, wrap: `id="imv-f-venda" ${venda ? '' : 'hidden'}`})}
+      ${c('valorAluguel', 'Aluguel mensal *', {mask: 'money', max: 22, wrap: `id="imv-f-aluguel" ${alug ? '' : 'hidden'}`})}
+      <div class="field"><label for="imv-condominio">Condomínio (mensal) *</label><input class="input num" id="imv-condominio" data-k="condominio" data-n="money" data-mask="money" inputmode="numeric" maxlength="22" value="${esc(typeof d.condominio === 'number' && d.condominio ? moneyCents(d.condominio) : '')}" ${isento || ro ? 'disabled' : ''}>
+        <label class="check small"><input type="checkbox" id="imv-isento" data-kb="condominioIsento" ${isento ? 'checked' : ''} ${ro ? 'disabled' : ''}>Não tem condomínio</label></div>
+      ${c('iptu', 'IPTU', {mask: 'money', max: 22})}${c('iptuPeriodo', 'IPTU é', {sel: [['anual', 'Anual'], ['mensal', 'Mensal']], vazio: '—'})}
+      ${c('aceitaFinanciamento', 'Aceita financiamento?', {sel: CLI_SIMNAO, vazio: '—'})}${c('aceitaFgts', 'Aceita FGTS?', {sel: CLI_SIMNAO, vazio: '—'})}${c('aceitaPermuta', 'Aceita permuta?', {sel: CLI_SIMNAO, vazio: '—'})}
+    </div>`);
+  const carac = cliSec('Características', '', `<div class="grid-3 imv-g4">
+      ${c('areaUtil', 'Área útil / privativa (m²)', {n: 'num', max: 10})}${c('areaTotal', 'Área total (m²)', {n: 'num', max: 10})}
+      ${c('quartos', 'Quartos', {n: 'int', max: 2})}${c('suites', 'Suítes', {n: 'int', max: 2})}${c('banheiros', 'Banheiros', {n: 'int', max: 2})}${c('vagas', 'Vagas de garagem', {n: 'int', max: 3})}
+      ${c('anoConstrucao', 'Ano de construção', {n: 'int', max: 4})}${c('mobiliado', 'Mobília', {sel: [['nao', 'Sem mobília'], ['semi', 'Semimobiliado'], ['sim', 'Mobiliado']], vazio: '—'})}
+      ${c('posicaoSol', 'Posição do sol', {sel: ['Sol da manhã (nascente)', 'Sol da tarde (poente)', 'Norte', 'Sul'], vazio: '—'})}
+    </div>`);
+  const inclui = cliSec('O que inclui', 'marque o que o imóvel e o condomínio oferecem', `<div class="sec-title" style="border:0;padding:0;margin-bottom:8px">No imóvel</div>${imvChecks(d, 'caracteristicas', IMV_CAR, ro)}
+      <div class="sec-title" style="margin:16px 0 8px">No condomínio</div>${imvChecks(d, 'condominioItens', IMV_COND, ro)}
+      <div class="sec-title" style="margin:16px 0 8px">Diferenciais</div><div id="imv-dif-box">${imvDifHTML(d, ro)}</div>`);
+  const fotos = cliSec('Fotos', `até ${IMV_FOTOS_MAX}`, `<div id="imv-fotos-box">${imvFotosHTML(d, ro)}</div>`);
+  const tit = d.titulo || '', desc = d.descricao || '';
+  const anuncio = cliSec('Anúncio: título, descrição e SEO', 'pensado para Google, portais, Instagram e Facebook', `
+      <div class="field"><div class="imv-lab"><label for="imv-titulo">Título do anúncio *</label><span class="imv-cont" id="imv-cont-tit">${tit.length}/60</span>${ro ? '' : `<button type="button" class="btn sm" data-act="imv-gerar" data-v="titulo">${ic('spark')}Gerar título otimizado</button>`}</div>
+        <input class="input" id="imv-titulo" data-k="titulo" maxlength="120" value="${esc(tit)}" placeholder="Ex.: Apartamento à venda com 3 quartos em Gleba Palhano, Londrina" autocomplete="off" ${ro ? 'disabled' : ''}>
+        <div class="help">Fórmula que mais rende em busca: <b>tipo + negócio + destaque + bairro + cidade</b>, com até 60 caracteres.</div></div>
+      <div class="field" style="margin-top:14px"><div class="imv-lab"><label for="imv-descricao">Descrição do imóvel</label><span class="imv-cont" id="imv-cont-desc">${desc.length} caracteres</span>${ro ? '' : `<button type="button" class="btn sm" data-act="imv-gerar" data-v="descricao">${ic('spark')}Gerar descrição base</button>`}</div>
+        <textarea class="input" id="imv-descricao" data-k="descricao" rows="9" maxlength="6000" ${ro ? 'disabled' : ''} placeholder="Comece pelo que o comprador procura (localização, tamanho, quartos), depois o imóvel, o condomínio e os diferenciais.">${esc(desc)}</textarea>
+        <div class="imv-alerta" id="imv-unid" role="alert" hidden></div>
+        <div class="help">Não informe o número do andar nem do apartamento (use as informações internas). Prefira “andar alto” ou “vista livre”.</div></div>
+      <div class="grid-3" style="margin-top:14px">
+        ${c('seo.descricao', 'Meta descrição (Google e redes)', {area: 3, max: 200, cls: 'span-2', help: 'Entre 110 e 160 caracteres. É o texto que aparece abaixo do título no Google.'})}
+        <div class="field">${ro ? '' : `<button type="button" class="btn" data-act="imv-gerar" data-v="seo" style="margin-top:24px">${ic('spark')}Gerar meta descrição, URL e palavras-chave</button>`}</div>
+        ${c('seo.slug', 'URL amigável', {max: 100, ph: 'apartamento-venda-3-quartos-gleba-palhano-londrina-ap0001'})}
+        ${c('seo.palavras', 'Palavras-chave', {max: 400, cls: 'span-2', ph: 'apartamento à venda gleba palhano, apartamento 3 quartos londrina'})}
+        ${c('seo.url', 'Link do anúncio (site ou portal)', {type: 'url', max: 300, cls: 'span-2', ph: 'https://seusite.com.br/imovel/ap0001', help: 'Usado para gerar os links rastreáveis (UTM) de cada rede.'})}
+        ${c('video', 'Vídeo (YouTube)', {type: 'url', max: 300, ph: 'https://youtube.com/…'})}${c('tour', 'Tour virtual 360°', {type: 'url', max: 300, cls: 'span-2'})}
+      </div>
+      <div id="imv-seo-box">${imvSeoHTML(d)}</div>`);
+  const interno = veInt ? `<div class="imv-interno">${cliSec(`${ic('lock')}Informações internas`, 'nunca aparecem no anúncio nem na página externa', `
+      <div class="sec-title" style="border:0;padding:0;margin-bottom:8px">Proprietários</div><div id="imv-props-box">${imvPropsHTML(d, ro)}</div>
+      <div class="sec-title" style="margin:16px 0 8px">Representação *</div>
+      <div class="row imv-exc-op" role="radiogroup" aria-label="Representação">
+        <label class="check"><input type="radio" name="imv-exc" data-kr="int.exclusividade" value="sim" ${ext === 'sim' ? 'checked' : ''} ${ro ? 'disabled' : ''}>Com exclusividade</label>
+        <label class="check"><input type="radio" name="imv-exc" data-kr="int.exclusividade" value="nao" ${ext === 'nao' ? 'checked' : ''} ${ro ? 'disabled' : ''}>Sem exclusividade</label></div>
+      <div class="grid-3" id="imv-exc-f" ${ext === 'sim' ? '' : 'hidden'} style="margin-top:10px">${c('int.exclusividadeDias', 'Prazo (dias) *', {n: 'int', max: 4, ph: 'Ex.: 180'})}${c('int.exclusividadeInicio', 'Início', {type: 'date'})}
+        <div class="field"><label>Vence em</label><div class="cli-fixo" id="imv-venc">${venc || '—'}</div></div></div>
+      <div class="grid-3" style="margin-top:10px">${c('int.autorizacao', 'Autorização assinada?', {sel: CLI_SIMNAO, vazio: '—'})}${c('int.comissao', 'Comissão (%)', {n: 'num', max: 6, ph: 'Ex.: 6'})}${c('int.valorMinimo', 'Valor mínimo aceito', {mask: 'money', max: 22})}</div>
+      <div class="sec-title" style="margin:16px 0 8px">Localização da unidade</div>
+      <div class="grid-3">${c('int.unidade', 'Nº do apartamento / unidade', {max: 20})}${c('int.andar', 'Andar', {max: 10})}${c('int.bloco', 'Bloco / torre', {max: 30})}${c('int.complemento', 'Complemento', {max: 80, cls: 'span-2'})}${c('int.condominioNome', 'Nome do condomínio / edifício', {max: 120})}</div>
+      <div class="sec-title" style="margin:16px 0 8px">Documentação e visitas</div>
+      <div class="grid-3">${c('int.matricula', 'Matrícula', {max: 40})}${c('int.cartorio', 'Cartório de registro', {max: 120})}${c('int.inscricaoIptu', 'Inscrição do IPTU', {max: 40})}
+        ${c('int.chaves', 'Onde estão as chaves', {sel: IMV_CHAVES})}${c('int.dataCaptacao', 'Data da captação', {type: 'date'})}${c('int.motivo', 'Motivo da venda / locação', {max: 120})}
+        ${c('int.visitas', 'Instruções para visita', {area: 2, max: 600, cls: 'cli-full', help: 'Ex.: avisar o zelador, horários, pegar a chave na portaria.'})}
+        ${c('int.obs', 'Observações internas', {area: 3, max: 3000, cls: 'cli-full'})}</div>`)}</div>`
+    : `<div class="banner">${ic('lock')}<span>As informações internas (proprietário, unidade, representação) ficam visíveis só para o corretor responsável e a gestão.</span></div>`;
+  const pe = `<div class="cli-pe">${d.id && imvApaga(S.imoveis.get(d.id) || d) ? `<button type="button" class="btn danger" data-act="imv-del" data-id="${esc(d.id)}">${ic('trash')}Excluir</button>` : ''}<span class="grow"></span>
+      <button type="button" class="btn" data-act="imv-voltar">${ro ? 'Voltar' : 'Cancelar'}</button>${ro ? '' : `<button type="button" class="btn primary" id="imv-salvar" data-act="imv-salvar">${ic('check')}${d.id ? 'Salvar alterações' : 'Cadastrar imóvel'}</button>`}</div>`;
+  return `<form id="imv-form" class="cli-form" data-ref="${st.ref}" onsubmit="return false" autocomplete="off">${topo}${negocio}${endereco}${valores}${carac}${inclui}${fotos}${anuncio}${interno}${pe}</form>`;
+}
+function imvCorHTML(d, ro) {
+  if (!can('operacaoTodos')) return `<div class="field"><label>Corretor responsável</label><div class="cli-fixo">${esc(d.id ? (corretor(d.corretorId)?.nome || d.corretorNome || '—') : ME.nome)}</div></div>`;
+  const atual = d.corretorId || ME.id, us = corretores(true), inat = atual && !us.some(c => c.id === atual) ? corretor(atual) : null;
+  return `<div class="field"><label for="imv-corretorId">Corretor responsável *</label><select class="input" id="imv-corretorId" data-k="corretorId" ${ro ? 'disabled' : ''}>
+    ${us.map(c => `<option value="${c.id}" ${c.id === atual ? 'selected' : ''}>${esc(c.nome)} · ${PERFIL_CURTO[perfilOf(c)]}</option>`).join('')}${inat ? `<option value="${inat.id}" selected>${esc(inat.nome)} (inativo)</option>` : ''}</select></div>`;
+}
+// Lê o formulário (campos, caixas de marcar e opções); valores em reais e números viram número
+function imvColeta() {
+  const o = {}, set = (k, v) => { const ks = k.split('.'); let x = o; ks.slice(0, -1).forEach(p => { x = x[p] = x[p] || {}; }); x[ks[ks.length - 1]] = v; };
+  const num = v => { const s = v.includes(',') ? v.replace(/\./g, '').replace(',', '.') : v; const n = Number(s); return v === '' || !isFinite(n) ? '' : n; };
+  $$('#imv-form [data-k]').forEach(el => { const v = el.value.trim(), n = el.dataset.n; set(el.dataset.k, n === 'money' ? (v ? parseCents(v) : '') : n === 'num' ? num(v) : n === 'int' ? (v ? parseInt(soDig(v), 10) : '') : v); });
+  $$('#imv-form [data-kb]').forEach(el => set(el.dataset.kb, el.checked));
+  const gs = {}; $$('#imv-form [data-kc]').forEach(el => { gs[el.dataset.kc] = gs[el.dataset.kc] || []; if (el.checked) gs[el.dataset.kc].push(el.value); });
+  Object.entries(gs).forEach(([k, v]) => set(k, v));
+  $$('#imv-form [data-kr]:checked').forEach(el => set(el.dataset.kr, el.value));
+  return o;
+}
+function imvSincroniza() {
+  const d = state.imv.draft; if (!d || !$('#imv-form')) return d;
+  const c = imvColeta();
+  state.imv.draft = {...d, ...c, int: {...(d.int || {}), ...(c.int || {})}, seo: {...(d.seo || {}), ...(c.seo || {})}};
+  return state.imv.draft;
+}
+function imvFinAplica() {
+  const fin = val('imv-finalidade'), venda = ['venda', 'venda_aluguel', 'lancamento'].includes(fin), alug = ['aluguel', 'venda_aluguel'].includes(fin);
+  const fv = $('#imv-f-venda'), fa = $('#imv-f-aluguel'); if (fv) { fv.hidden = !venda; fv.querySelector('label').textContent = fin === 'lancamento' ? 'Valor a partir de *' : 'Valor de venda *'; } if (fa) fa.hidden = !alug;
+  $$('#imv-form [data-act="imv-fin"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === fin)));
+}
+function imvUnidAviso() {
+  const box = $('#imv-unid'); if (!box) return;
+  const t = val('imv-titulo'), ds = val('imv-descricao'), ach = [...imvUnidades(t).map(a => ['Título', t, a]), ...imvUnidades(ds).map(a => ['Descrição', ds, a])];
+  box.hidden = !ach.length;
+  if (ach.length) box.innerHTML = `${ic('info')}<div><b>Número do andar ou do apartamento no anúncio</b>${ach.map(([o, tx, a]) => `<div class="small">${o}: ${imvTrecho(tx, a)}</div>`).join('')}</div>`;
+}
+let imvSeoT = 0;
+function imvSeoAtualiza() {
+  clearTimeout(imvSeoT);
+  imvSeoT = setTimeout(() => { const d = imvSincroniza(); const b = $('#imv-seo-box'); if (b && d) b.innerHTML = imvSeoHTML(d);
+    const ct = $('#imv-cont-tit'), cd = $('#imv-cont-desc'); if (ct) { ct.textContent = `${val('imv-titulo').length}/60`; ct.classList.toggle('bad', val('imv-titulo').length > 60); } if (cd) cd.textContent = `${$('#imv-descricao').value.length} caracteres`; }, 250);
+}
+function imvFormMount() {
+  const form = $('#imv-form'); if (!form) return;
+  form.addEventListener('input', e => {
+    const el = e.target; if (el.id === 'imv-dif-in') return; state.dirty = true; state.imv.mexeu = true; el.classList.remove('err');
+    if (el.dataset.mask) { const fim = el.selectionStart === el.value.length; el.value = cliMask(el.dataset.mask, el.value); if (fim) el.setSelectionRange(el.value.length, el.value.length); }
+    if (el.dataset.n === 'int') el.value = soDig(el.value);
+    if (el.id === 'imv-titulo' || el.id === 'imv-descricao') imvUnidAviso();
+    imvSeoAtualiza();
+  });
+  form.addEventListener('change', e => {
+    const el = e.target; if (el.id === 'imv-prop-sel' || el.id === 'imv-dif-in') return; state.dirty = true; state.imv.mexeu = true;
+    if (el.id === 'imv-isento') { const cd = $('#imv-condominio'); cd.disabled = el.checked; if (el.checked) cd.value = ''; cd.classList.remove('err'); }
+    if (el.dataset.kr === 'int.exclusividade') { $('#imv-exc-f').hidden = el.value !== 'sim'; if (el.value === 'sim' && !val('imv-int-exclusividadeInicio')) $('#imv-int-exclusividadeInicio').value = today(); }
+    if (el.id === 'imv-int-exclusividadeDias' || el.id === 'imv-int-exclusividadeInicio' || el.dataset.kr) { const dd = +val('imv-int-exclusividadeDias'), ini = val('imv-int-exclusividadeInicio'), v = $('#imv-venc'); if (v) v.textContent = dd && ini ? brD(isoD(new Date(new Date(ini + 'T12:00').getTime() + dd * 864e5))) : '—'; }
+    if (el.dataset.k === 'endereco.cep' && soDig(el.value).length === 8 && !val('imv-endereco-logradouro')) cliCep(true, 'imv');
+    if (el.id === 'imv-foto-file') { const fs = [...el.files]; el.value = ''; imvFotosEscolhidas(fs); }
+    imvSeoAtualiza();
+  });
+  form.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.dataset.k === 'endereco.cep') { e.preventDefault(); cliCep(false, 'imv'); }
+    if (e.key === 'Enter' && e.target.id === 'imv-dif-in') { e.preventDefault(); ACTIONS['imv-dif-add'](); }
+  });
+  imvUnidAviso();
+}
+function imvAbrir(i, pre) {
+  if (!IMOVEIS_OK) return toast('O banco ainda não tem a estrutura de imóveis. Veja o aviso no topo da tela.', 'warn');
+  if (!i && !can('imoveis')) return denied();
+  const st = state.imv; st.modo = 'form'; st.fila.forEach(f => URL.revokeObjectURL(f.url)); st.fila = []; st.ref++; st.mexeu = false;
+  st.draft = i ? {...JSON.parse(JSON.stringify(i)), int: JSON.parse(JSON.stringify(S.imoveisInt.get(i.id) || {}))}
+    : {finalidade: '', status: 'disponivel', exibirEndereco: 'bairro', caracteristicas: [], condominioItens: [], diferenciais: [], seo: {}, int: {proprietarios: pre?.proprietarios || [], dataCaptacao: today()}};
+  if (state.view !== 'imoveis') { if (location.hash !== '#imoveis') location.hash = 'imoveis'; else go('imoveis'); } else render();
+  window.scrollTo(0, 0);
+}
+function imvVoltar(forcar) {
+  const st = state.imv;
+  if ((st.fila.length || st.mexeu) && !forcar) return confirmBox('Sair sem salvar? O que foi preenchido neste imóvel será perdido.', 'Sair sem salvar', () => imvVoltar(true));
+  st.fila.forEach(f => URL.revokeObjectURL(f.url)); st.modo = 'lista'; st.draft = null; st.fila = []; st.mexeu = false; state.dirty = false; render(); window.scrollTo(0, 0);
+}
+function imvGerar(qual) {
+  const d = imvSincroniza(); if (!d) return;
+  if (qual === 'titulo') {
+    if (!d.tipo || !d.finalidade) return toast('Escolha a finalidade e o tipo do imóvel para gerar o título.', 'warn');
+    $('#imv-titulo').value = imvTituloSugerido(d);
+  } else if (qual === 'descricao') {
+    if (!d.tipo || !d.finalidade || !d.endereco?.bairro) return toast('Preencha finalidade, tipo e endereço para gerar a descrição base.', 'warn');
+    const aplica = () => { const t = $('#imv-descricao'); if (!t) return; t.value = imvDescricaoBase(d); state.dirty = true; state.imv.mexeu = true; imvUnidAviso(); imvSeoAtualiza(); toast('Descrição base gerada. Complete com o que só você sabe do imóvel.'); };
+    if (val('imv-descricao')) return confirmBox('Substituir a descrição atual pela descrição base?', 'Substituir', aplica);
+    return aplica();
+  } else {
+    d.titulo = val('imv-titulo');
+    $('#imv-seo-descricao').value = imvMetaDesc(d); $('#imv-seo-slug').value = imvSlug(d); $('#imv-seo-palavras').value = imvPalavras(d);
+  }
+  state.dirty = true; state.imv.mexeu = true; imvUnidAviso(); imvSeoAtualiza(); toast('Texto gerado. Revise e ajuste com as palavras do seu cliente.');
+}
+function imvDescricaoBase(d) {
+  const e = d.endereco || {}, t = imvTipoTxt(d.tipo), sp = imvSpecs(d), p = [];
+  const fin = {venda: 'à venda', aluguel: 'para alugar', venda_aluguel: 'à venda ou para alugar', lancamento: 'em lançamento'}[d.finalidade];
+  p.push(`${t} ${fin} no bairro ${e.bairro}, em ${e.cidade}${e.uf ? '/' + e.uf : ''}.${sp.length ? ` São ${sp.join(', ')}.` : ''}${(d.diferenciais || []).length ? ` Destaques: ${d.diferenciais.join(', ').toLowerCase()}.` : ''}`);
+  if ((d.caracteristicas || []).length) p.push(`O imóvel conta com ${d.caracteristicas.join(', ').toLowerCase()}.`);
+  if ((d.condominioItens || []).length) p.push(`No condomínio: ${d.condominioItens.join(', ').toLowerCase()}.`);
+  const v = [imvPrecoTxt(d) && `Valor: ${imvPrecoTxt(d)}`, d.condominioIsento ? 'Sem condomínio' : d.condominio ? `Condomínio: ${brl0(d.condominio)}` : '', d.iptu ? `IPTU: ${brl0(d.iptu)}${d.iptuPeriodo === 'mensal' ? '/mês' : d.iptuPeriodo === 'anual' ? '/ano' : ''}` : '',
+    d.aceitaFinanciamento === 'sim' ? 'aceita financiamento' : '', d.aceitaFgts === 'sim' ? 'aceita FGTS' : '', d.aceitaPermuta === 'sim' ? 'estuda permuta' : ''].filter(Boolean);
+  if (v.length) p.push(v.join(' · ') + '.');
+  p.push(`Agende sua visita e conheça pessoalmente.${d.codigo ? ` Código do imóvel: ${d.codigo}.` : ''}`);
+  return p.join('\n\n');
+}
+function imvValida(r, int) {
+  const bad = (id, msg) => { const el = id ? $('#' + id) : null; if (el) { el.classList.add('err'); el.focus(); } toast(msg, 'warn'); return false; };
+  const e = r.endereco || {}, fin = r.finalidade;
+  if (!fin) { $('.imv-fin')?.scrollIntoView({block: 'center'}); return bad('', 'Escolha a finalidade: venda, aluguel, venda e aluguel ou lançamento.'); }
+  if (!r.tipo) return bad('imv-tipo', 'Informe o tipo do imóvel.');
+  if (soDig(e.cep).length !== 8) return bad('imv-endereco-cep', 'Informe o CEP do imóvel (8 números).');
+  if (!e.logradouro) return bad('imv-endereco-logradouro', 'Informe a rua do imóvel.');
+  if (!e.numero) return bad('imv-endereco-numero', 'Informe o número do endereço (ou S/N).');
+  if (!e.bairro) return bad('imv-endereco-bairro', 'Informe o bairro do imóvel.');
+  if (!e.cidade) return bad('imv-endereco-cidade', 'Informe a cidade do imóvel.');
+  if (!e.uf) return bad('imv-endereco-uf', 'Informe a UF do imóvel.');
+  if (['venda', 'venda_aluguel', 'lancamento'].includes(fin) && !(r.valorVenda > 0)) return bad('imv-valorVenda', fin === 'lancamento' ? 'Informe o valor (a partir de) do lançamento.' : 'Informe o valor de venda.');
+  if (['aluguel', 'venda_aluguel'].includes(fin) && !(r.valorAluguel > 0)) return bad('imv-valorAluguel', 'Informe o valor do aluguel.');
+  if (!r.condominioIsento && !(r.condominio > 0)) return bad('imv-condominio', 'Informe o valor do condomínio ou marque “Não tem condomínio”.');
+  if (+r.suites > +r.quartos && !IMV_SEM_QUARTOS.has(r.tipo)) return bad('imv-suites', 'O número de suítes não pode ser maior que o de quartos.');
+  if (r.areaUtil && r.areaTotal && r.areaUtil > r.areaTotal) return bad('imv-areaUtil', 'A área útil não pode ser maior que a área total.');
+  if (!r.titulo) return bad('imv-titulo', 'Informe o título do anúncio (use “Gerar título otimizado”).');
+  if (int && !int.exclusividade) { $('.imv-exc-op')?.scrollIntoView({block: 'center'}); return bad('', 'Informe a representação: com ou sem exclusividade.'); }
+  if (int && int.exclusividade === 'sim' && !(int.exclusividadeDias >= 1)) return bad('imv-int-exclusividadeDias', 'Informe o prazo da exclusividade em dias.');
+  return true;
+}
+// Alerta ao salvar: número de andar ou de apartamento no título ou na descrição
+function imvAlertaUnidade(ach) {
+  openModal({title: 'Número de andar ou apartamento no anúncio',
+    body: `<div class="stack"><p style="margin:0">O anúncio <b>não pode informar o número do andar nem do apartamento</b>: protege o proprietário e segue a regra dos portais. Encontramos:</p>
+      <div class="imv-achados">${ach.map(([o, tx, a]) => `<div><b>${o}:</b> ${imvTrecho(tx, a)}</div>`).join('')}</div>
+      <p class="small muted" style="margin:0">Coloque esses dados nos campos <b>Nº do apartamento</b> e <b>Andar</b> das informações internas, que nunca vão para o anúncio. No texto, use “andar alto” ou “vista livre”.</p></div>`,
+    foot: `<button class="btn primary" id="imv-corrigir">Corrigir agora</button>`,
+    onMount: m => $('#imv-corrigir', m).onclick = () => { closeModal(); const [o, , a] = ach[0], el = $(o === 'Título' ? '#imv-titulo' : '#imv-descricao'); if (el) { el.classList.add('err'); el.focus(); try { el.setSelectionRange(a.i, a.f); } catch (e) {} } }});
+}
+async function imvSalvar() {
+  const st = state.imv, d0 = imvSincroniza(), antigo = d0?.id ? S.imoveis.get(d0.id) : null;
+  if (!d0) return;
+  if (d0.id ? !imvPode(antigo || d0) : !can('imoveis')) return denied();
+  const veInt = imvVeInt(antigo || d0);
+  const tudo = cliLimpo(JSON.parse(JSON.stringify({...imvColeta(), diferenciais: d0.diferenciais || []})));
+  ['caracteristicas', 'condominioItens', 'diferenciais'].forEach(k => { tudo[k] = (d0[k] && k === 'diferenciais' ? d0[k] : tudo[k]) || []; });
+  const int = veInt ? {...(tudo.int || {}), proprietarios: d0.int?.proprietarios || []} : null; delete tudo.int;
+  tudo.condominioIsento = !!tudo.condominioIsento; if (tudo.condominioIsento) delete tudo.condominio;
+  if (!can('operacaoTodos')) tudo.corretorId = antigo?.corretorId || ME.id;
+  // primeiro o alerta de andar/apartamento no título ou na descrição
+  const ach = [...imvUnidades(tudo.titulo).map(a => ['Título', tudo.titulo, a]), ...imvUnidades(tudo.descricao).map(a => ['Descrição', tudo.descricao, a])];
+  if (ach.length) return imvAlertaUnidade(ach);
+  if (!imvValida(tudo, int)) return;
+  const btn = $('#imv-salvar'); if (btn) btn.disabled = true;
+  const solta = () => { const b = $('#imv-salvar'); if (b) b.disabled = false; };
+  const id = d0.id || uid(); let salvo;
+  try {
+    const q = d0.id ? sb.from('imoveis').update({data: tudo}).eq('id', id).select('id,data') : sb.from('imoveis').insert({id, data: tudo}).select('id,data');
+    const {data, error} = await comCarregando(() => q); if (error) throw error;
+    salvo = data && data[0] ? {...(data[0].data || {}), id} : {...tudo, id, fotos: antigo?.fotos || []};
+  } catch (e) {
+    solta();
+    if (e && e.code === '23505') { toast(e.message, 'warn'); const c = $('#imv-codigo'); if (c) { c.classList.add('err'); c.focus(); } }
+    else if (e && e.code === '22023') toast(e.message, 'warn');
+    else if (e && /relation .*imoveis|does not exist|schema cache/i.test(e.message || '')) { IMOVEIS_OK = false; toast('O banco ainda não tem a estrutura de imóveis: rode a migração 20261221100000_imoveis.sql no Supabase.', 'bad'); }
+    else writeErr(e);
+    return;
+  }
+  S.imoveis.set(id, salvo); st.draft = {...st.draft, id, codigo: salvo.codigo, criadoTs: salvo.criadoTs, criadoNome: salvo.criadoNome};
+  if (int) {
+    try { const {error} = await comCarregando(() => sb.from('imoveis_interno').upsert({id, data: int})); if (error) throw error; S.imoveisInt.set(id, {...int, id}); }
+    catch (e) { solta(); toast(`O anúncio foi salvo (código ${salvo.codigo || ''}), mas as informações internas não: ${e.message || 'erro'}. Confira e clique em salvar de novo.`, 'bad'); state.dirty = false; render(); return; }
+  }
+  const fila = st.fila; st.fila = []; let enviadas = 0;
+  for (const f of fila) { try { await comCarregando(() => imvFotoEnviar(id, f)); enviadas++; } catch (e) { toast(String(e.message || e), 'bad'); } URL.revokeObjectURL(f.url); }
+  toast(d0.id ? `Imóvel ${salvo.codigo || ''} atualizado.` : `Imóvel ${salvo.codigo || ''} cadastrado${enviadas ? ` com ${enviadas} foto${enviadas > 1 ? 's' : ''}` : ''}.`);
+  scheduleReload('imoveis'); scheduleReload('imoveisInt');
+  st.draft = null; st.modo = 'lista'; st.mexeu = false; state.dirty = false; render(); window.scrollTo(0, 0);
+}
+/* ---------- Fotos: otimizadas no navegador (JPG até 1920 px) antes do envio ---------- */
+async function imvPrepFoto(f) {
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) throw new Error(`“${f.name}”: use foto em JPG, PNG ou WEBP.`);
+  if (f.size > 30 * 1048576) throw new Error(`“${f.name}” é grande demais (máx. 30 MB).`);
+  let img; try { img = await createImageBitmap(f); } catch (e) { throw new Error(`Não foi possível ler “${f.name}”.`); }
+  const k = Math.min(1, 1920 / Math.max(img.width, img.height)), w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .85)); if (!blob) throw new Error(`Não foi possível otimizar “${f.name}”.`);
+  return {blob, w, h, nome: f.name.replace(/\.[^.]+$/, '') + '.jpg', url: URL.createObjectURL(blob)};
+}
+async function imvFotoEnviar(id, p) {
+  const path = `${id}/${uid()}-${slug(p.nome.replace(/\.jpg$/i, '')) || 'foto'}.jpg`;
+  const up = await sb.storage.from('imoveis').upload(path, p.blob, {contentType: 'image/jpeg', upsert: false});
+  if (up.error) throw new Error(/row-level|policy|403/i.test(up.error.message || '') ? 'Seu acesso não permite enviar fotos para este imóvel.' : /bucket|not found/i.test(up.error.message || '') ? 'O armazenamento de fotos ainda não existe: rode a migração 20261221100000_imoveis.sql no Supabase.' : `Não foi possível enviar “${p.nome}”. Verifique a internet.`);
+  const {data, error} = await sb.rpc('imovel_foto_registrar', {p_id: id, p_foto: {path, nome: p.nome, largura: p.w, altura: p.h, tamanho: p.blob.size}});
+  if (error) { sb.storage.from('imoveis').remove([path]).catch(() => {}); throw new Error(error.message || 'Não foi possível registrar a foto.'); }
+  const i = S.imoveis.get(id); if (i && data) S.imoveis.set(id, {...i, fotos: [...(i.fotos || []), data]});
+  return data;
+}
+function imvFotosAtualiza() { const d = state.imv.draft, b = $('#imv-fotos-box'); if (d && b) b.innerHTML = imvFotosHTML(d, false); imvSeoAtualiza(); }
+async function imvFotosEscolhidas(fs) {
+  const d = state.imv.draft; if (!d || !fs.length) return;
+  const ja = (d.id ? (S.imoveis.get(d.id)?.fotos || []).length : 0) + state.imv.fila.length, cabe = IMV_FOTOS_MAX - ja;
+  if (cabe <= 0) return toast(`O imóvel já tem ${IMV_FOTOS_MAX} fotos, o máximo.`, 'warn');
+  if (fs.length > cabe) toast(`Só cabem mais ${cabe} foto(s); as demais foram ignoradas (máximo de ${IMV_FOTOS_MAX}).`, 'warn');
+  const prontas = [];
+  for (const f of fs.slice(0, cabe)) { try { prontas.push(await comCarregando(() => imvPrepFoto(f))); } catch (e) { toast(e.message, 'warn'); } }
+  const baixas = prontas.filter(p => p.w < 800 || p.h < 600).length;
+  if (baixas) toast(`${baixas} foto(s) com resolução baixa (menos de 800 × 600): os portais podem rebaixar o anúncio.`, 'warn');
+  if (!prontas.length) return;
+  if (!d.id) { state.imv.fila.push(...prontas); state.imv.mexeu = true; return imvFotosAtualiza(); }
+  let n = 0;
+  for (const p of prontas) { try { await comCarregando(() => imvFotoEnviar(d.id, p)); n++; } catch (e) { toast(String(e.message || e), 'bad'); } URL.revokeObjectURL(p.url); }
+  imvFotosAtualiza(); scheduleReload('imoveis');
+  if (n) toast(n === 1 ? 'Foto enviada.' : `${n} fotos enviadas.`);
+}
+async function imvFotoOrdem(de, para) {
+  const d = state.imv.draft; if (!d) return;
+  if (!d.id) { const f = state.imv.fila; if (para < 0 || para >= f.length) return; f.splice(para, 0, f.splice(de, 1)[0]); state.imv.mexeu = true; return imvFotosAtualiza(); }
+  const fotos = [...(S.imoveis.get(d.id)?.fotos || [])]; if (para < 0 || para >= fotos.length) return;
+  fotos.splice(para, 0, fotos.splice(de, 1)[0]);
+  const {data, error} = await comCarregando(() => sb.rpc('imovel_fotos_ordenar', {p_id: d.id, p_ordem: fotos.map(f => f.id)}));
+  if (error) return toast(error.message || 'Não foi possível mudar a ordem das fotos.', 'bad');
+  const i = S.imoveis.get(d.id); if (i) S.imoveis.set(d.id, {...i, fotos: Array.isArray(data) ? data : fotos});
+  imvFotosAtualiza(); scheduleReload('imoveis');
+}
+function imvFotoRemover(n) {
+  const d = state.imv.draft; if (!d) return;
+  if (!d.id) { const [f] = state.imv.fila.splice(n, 1); if (f) URL.revokeObjectURL(f.url); return imvFotosAtualiza(); }
+  const f = (S.imoveis.get(d.id)?.fotos || [])[n]; if (!f) return;
+  confirmBox(`Remover a foto ${n + 1}${n === 0 ? ' (capa)' : ''} do imóvel?`, 'Remover foto', async () => {
+    const {data, error} = await comCarregando(() => sb.rpc('imovel_foto_remover', {p_id: d.id, p_foto: f.id}));
+    if (error) return toast(error.message || 'Não foi possível remover a foto.', 'bad');
+    if (data?.path) await sb.storage.from('imoveis').remove([data.path]).catch(() => {});
+    const i = S.imoveis.get(d.id); if (i) S.imoveis.set(d.id, {...i, fotos: (i.fotos || []).filter(x => x.id !== f.id)});
+    imvFotosAtualiza(); scheduleReload('imoveis'); toast('Foto removida.');
+  });
+}
+function imvExcluir(id) {
+  const i = S.imoveis.get(id); if (!i) return;
+  if (!imvApaga(i)) return denied();
+  confirmBox(`Excluir o imóvel <b>${esc(i.codigo || '')}</b> · ${esc(i.titulo || '')}${(i.fotos || []).length ? ` e as ${i.fotos.length} fotos` : ''}? Esta ação não pode ser desfeita.`, 'Excluir imóvel', async () => {
+    const int = S.imoveisInt.get(id);
+    S.imoveis.delete(id); S.imoveisInt.delete(id); if (state.imv.draft?.id === id) { state.imv.modo = 'lista'; state.imv.draft = null; } state.dirty = false; render();
+    const {error} = await sb.from('imoveis').delete().eq('id', id);
+    if (error) { S.imoveis.set(id, i); if (int) S.imoveisInt.set(id, int); render(); return writeErr(error); }
+    const arqs = (i.fotos || []).map(f => f.path).filter(Boolean);
+    if (arqs.length) await sb.storage.from('imoveis').remove(arqs).catch(() => {});
+    toast('Imóvel excluído.');
+  });
+}
+// Na ficha do cliente: imóveis de que ele é proprietário
+function cliImoveisHTML(cid) {
+  if (!canView('imoveis')) return '';
+  const is = imvDoCliente(cid);
+  return cliSec('Imóveis deste cliente', 'um cliente pode ter vários imóveis', `${is.length ? `<div class="anx-lista">${is.map(i => `<div class="anx-it">${ic('building')}<div class="anx-tx"><b>${esc(i.codigo || '')} · ${esc(i.titulo || '')}</b><span>${esc(IMV_FIN[i.finalidade] || '')} · ${esc(imvLocal(i))} · ${IMV_STATUS[i.status || 'disponivel']}</span></div>
+      <button type="button" class="btn sm" data-act="imv-abrir" data-id="${esc(i.id)}">${ic('eye')}Abrir</button></div>`).join('')}</div>` : '<div class="small muted">Nenhum imóvel vinculado a este cliente.</div>'}
+    ${can('imoveis') ? `<button type="button" class="btn" style="margin-top:12px" data-act="imv-novo-cli" data-id="${esc(cid)}">${ic('plus')}Cadastrar imóvel deste cliente</button>` : ''}`);
+}
+
+function imvDifAtualiza() { const d = state.imv.draft, b = $('#imv-dif-box'); if (d && b) b.innerHTML = imvDifHTML(d, false); state.imv.mexeu = true; state.dirty = true; imvSeoAtualiza(); }
+function imvPropsAtualiza() { const d = state.imv.draft, b = $('#imv-props-box'); if (d && b) b.innerHTML = imvPropsHTML(d, false); state.imv.mexeu = true; state.dirty = true; }
+function imvDifAdd(v) {
+  const d = state.imv.draft; v = String(v || '').trim().slice(0, 60); if (!d || !v) return;
+  d.diferenciais = d.diferenciais || [];
+  if (d.diferenciais.length >= 20) return toast('Até 20 diferenciais por imóvel.', 'warn');
+  if (!d.diferenciais.some(x => cliNorm(x) === cliNorm(v))) d.diferenciais.push(v);
+  imvDifAtualiza();
+}
+// sair da ficha do cliente para o imóvel (sem perder o que foi digitado no cliente)
+function imvDeCliente() {
+  if (state.view !== 'clientes' || state.cli.modo !== 'form') return true;
+  if (state.cli.mexeu) { toast('Salve ou cancele as alterações do cliente antes de abrir o imóvel.', 'warn'); return false; }
+  state.cli.modo = 'lista'; state.cli.draft = null; return true;
 }
 
 /* =========================================================
@@ -6440,6 +7115,27 @@ const ACTIONS = {
     if (faltam.length) return toast(`As etapas ${faltam.map(c => '“' + c.nome + '”').join(', ')} têm cards. Mova os cards antes de restaurar o padrão.`, 'warn');
     state.kanCfg = padrao; state.kanCfgSujo = true; render(); }),
   'vd-new': () => vendaForm(),
+  'imv-novo': () => imvAbrir(),
+  'imv-abrir': el => { const i = S.imoveis.get(el.dataset.id); if (i && imvDeCliente()) imvAbrir(i); },
+  'imv-novo-cli': el => { if (imvDeCliente()) imvAbrir(null, {proprietarios: [el.dataset.id]}); },
+  'imv-voltar': () => imvVoltar(),
+  'imv-salvar': () => imvSalvar(),
+  'imv-del': el => imvExcluir(el.dataset.id),
+  'imv-ffin': el => { state.imv.fin = el.dataset.v; render(); },
+  'imv-fin': el => { $('#imv-finalidade').value = el.dataset.v; state.imv.mexeu = true; state.dirty = true; imvFinAplica(); imvSeoAtualiza(); },
+  'imv-cep': () => cliCep(false, 'imv'),
+  'imv-gerar': el => imvGerar(el.dataset.v),
+  'imv-dif-add': () => { const i = $('#imv-dif-in'); if (!i) return; if (!i.value.trim()) return i.focus(); imvDifAdd(i.value); const n = $('#imv-dif-in'); if (n) n.focus(); },
+  'imv-dif-sug': el => imvDifAdd(el.dataset.v),
+  'imv-dif-tirar': el => { const d = state.imv.draft; if (d) { d.diferenciais.splice(+el.dataset.i, 1); imvDifAtualiza(); } },
+  'imv-prop-add': () => { const s = $('#imv-prop-sel'), d = state.imv.draft; if (!s || !d) return; if (!s.value) { s.classList.add('err'); return toast('Escolha o cliente proprietário.', 'warn'); }
+    d.int = d.int || {}; if ((d.int.proprietarios || []).length >= 10) return toast('Até 10 proprietários por imóvel.', 'warn'); d.int.proprietarios = [...(d.int.proprietarios || []), s.value]; imvPropsAtualiza(); },
+  'imv-prop-tirar': el => { const d = state.imv.draft; if (d?.int?.proprietarios) { d.int.proprietarios.splice(+el.dataset.i, 1); imvPropsAtualiza(); } },
+  'imv-foto-add': () => { const i = $('#imv-foto-file'); if (i) i.click(); },
+  'imv-foto-mover': el => imvFotoOrdem(+el.dataset.i, +el.dataset.i + +el.dataset.d),
+  'imv-foto-capa': el => imvFotoOrdem(+el.dataset.i, 0),
+  'imv-foto-del': el => imvFotoRemover(+el.dataset.i),
+  'imv-copiar': el => { try { navigator.clipboard.writeText(el.dataset.v).then(() => toast('Copiado.'), () => toast('Não foi possível copiar. Selecione e copie o texto.', 'warn')); } catch (e) { toast('Não foi possível copiar. Selecione e copie o texto.', 'warn'); } },
   'cli-novo': () => cliAbrir(),
   'cli-abrir': el => { const c = S.clientes.get(el.dataset.id); if (c) cliAbrir(c); },
   'cli-voltar': () => cliVoltar(),
