@@ -246,6 +246,18 @@ No card do Kanban (novo ou existente) há a seção **Anexos**:
 
 **Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261124100000_kanban_anexos.sql`.
 
+## Clientes (CRM)
+
+Menu **Clientes** (grupo CRM, logo depois do Painel): lista com pesquisa por nome, CPF/CNPJ, telefone, e-mail, bairro ou cidade; filtros por tipo (PF/PJ) e corretor responsável; e o botão **+ Novo cliente**.
+
+- **Pessoa física:** dados pessoais (nome, CPF, RG, nascimento, nacionalidade, profissão), estado civil e regime de bens. O bloco **Cônjuge** aparece quando o estado civil é casado(a) ou união estável. Também tem contato, endereço (o CEP preenche a rua pela ViaCEP), **situação financeira** (renda, FGTS, restrição, crédito, entrada, forma de pagamento) e observações.
+- **Pessoa jurídica:** campos do **cartão CNPJ** (o botão *Consultar* preenche pela BrasilAPI com os dados públicos da Receita), contato, endereço da sede, **representante legal** e situação financeira.
+- **Certidões e documentos:** cada arquivo leva um tipo (RG/CNH, comprovante de renda, certidão de casamento, certidões negativas, cartão CNPJ, contrato social…). Os arquivos ficam no armazenamento privado `clientes`, com Visualizar e Baixar. A tela mostra o que ainda falta anexar.
+- O banco confere CPF/CNPJ (dígitos), recusa documento repetido (o aviso diz quando e quem cadastrou) e guarda quem criou.
+- Cada corretor vê a própria carteira. Quem tem "Ver números de toda a equipe" ou "Lançar e editar registros de todos" vê todos, e o segundo também escolhe o corretor responsável. A permissão **Clientes** liga ou desliga o menu por perfil ou usuário.
+
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261220100000_clientes.sql`.
+
 ## Testes automáticos (CI)
 
 A pasta `testes/` tem **32 suítes e cerca de 730 verificações**, em quatro áreas:

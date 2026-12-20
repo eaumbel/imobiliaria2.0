@@ -512,6 +512,19 @@ select.input.rel-per{width:170px;flex:none}
 .ang-filtros{align-items:flex-end;flex-wrap:wrap;gap:12px}.ang-filtros .field{margin:0;min-width:170px}
 .di-analisado{display:flex;gap:8px;align-items:flex-start;line-height:1.45}.di-analisado svg{width:16px;height:16px;flex:none;color:var(--ok);margin-top:2px}
 .ang-exc{gap:22px}.ang-exc .check{font-weight:700}
+.cli-filtros{align-items:flex-end}.cli-filtros .cli-busca{flex:1 1 320px}
+.cli-q{position:relative}.cli-q svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}.cli-q .input{padding-left:36px;width:100%}
+.cli-nome{all:unset;cursor:pointer;overflow-wrap:anywhere}.cli-nome:hover b{text-decoration:underline}.cli-nome:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.cli-form{display:flex;flex-direction:column;gap:16px}
+.cli-topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cli-tit{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.cli-tit h2{margin:0;font-size:20px;overflow-wrap:anywhere}
+.cli-com-btn{display:flex;gap:6px}.cli-com-btn .input{flex:1;min-width:0}.cli-com-btn .btn{flex:none}
+.cli-full{grid-column:1/-1}.cli-oculto{display:none}
+.cli-fixo{min-height:42px;display:flex;align-items:center;padding:0 12px;border:1px dashed var(--line-strong);border-radius:10px;color:var(--muted)}
+.cli-anexar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}.cli-anexar .field{flex:1 1 240px}
+.cli-cat{font-weight:700;color:var(--ink)}
+.cli-faltam{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cli-pe{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);z-index:3}
+@media (max-width: 620px){.cli-topo .seg{width:100%}.cli-topo .seg button{flex:1}.cli-pe .btn.primary{flex:1 1 100%;justify-content:center}.cli-tab td{vertical-align:top}}
 .ang-dup{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad);font-size:14px;line-height:1.45}.ang-dup svg{width:20px;height:20px;flex:none;color:var(--bad);margin-top:1px}.ang-dup b{font-weight:800}.ang-dup .small{color:var(--muted);margin-top:4px}
 .ang-stats{grid-template-columns:repeat(4,1fr)}
 
@@ -1025,6 +1038,7 @@ const ICON = {
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>',
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
+  idcard: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   brain: '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v8.6M12 11H5v4.8M12 11h7v4.8"/>',
@@ -1087,7 +1101,7 @@ const ic = (n, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentC
 /* =========================================================
    Camada de dados — Supabase (banco, login e tempo real)
    ========================================================= */
-const COLS = ['corretores', 'metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario', 'contratos', 'propostas', 'angariacoes', 'kanban', 'notificacoes'];
+const COLS = ['corretores', 'metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario', 'contratos', 'propostas', 'angariacoes', 'kanban', 'notificacoes', 'clientes'];
 const TABELAS = ['metas', 'agenda', 'conhecimento', 'treinamentos', 'ponto', 'visitas', 'vendas', 'config', 'diario'];
 const S = {}; COLS.forEach(c => S[c] = new Map());
 let MODE = 'loading', CORR_READY = false;
@@ -1170,6 +1184,11 @@ async function loadTable(c) {
     const {data, error} = await sb.from(c).select('id,data');
     ANGARIACOES_OK = !error; S.angariacoes = new Map((data || []).map(r => [r.id, {...(r.data || {}), id: r.id}])); return;
   }
+  if (c === 'clientes') {
+    // Tolerante: se a migração de clientes ainda não rodou, o resto do sistema continua funcionando.
+    const {data, error} = await sb.from('clientes').select('id,data');
+    CLIENTES_OK = !error; S.clientes = new Map((data || []).map(r => [r.id, {...(r.data || {}), id: r.id}])); return;
+  }
   if (c === 'kanban') {
     // Tolerante: se a migração do Kanban ainda não rodou, o resto do sistema continua funcionando.
     const {data, error} = await sb.from('kanban_cards').select('id,data');
@@ -1206,12 +1225,12 @@ async function loadAll() {
   if (!canal) {
     canal = sb.channel('mudancas');
     const chave = {perfis: 'corretores', kanban_cards: 'kanban'};
-    ['perfis', ...TABELAS, ...(CONTRATOS_OK ? ['contratos'] : []), ...(PROPOSTAS_OK ? ['propostas'] : []), ...(ANGARIACOES_OK ? ['angariacoes'] : []), ...(KANBAN_OK ? ['kanban_cards'] : []), ...(NOTIF_OK ? ['notificacoes'] : [])]
+    ['perfis', ...TABELAS, ...(CONTRATOS_OK ? ['contratos'] : []), ...(PROPOSTAS_OK ? ['propostas'] : []), ...(ANGARIACOES_OK ? ['angariacoes'] : []), ...(CLIENTES_OK ? ['clientes'] : []), ...(KANBAN_OK ? ['kanban_cards'] : []), ...(NOTIF_OK ? ['notificacoes'] : [])]
       .forEach(t => canal.on('postgres_changes', {event: '*', schema: 'public', table: t}, () => scheduleReload(chave[t] || t)));
     canal.subscribe();
   }
 }
-function clearData() { COLS.forEach(c => S[c] = new Map()); CORR_READY = false; NOTIF_INICIO = true; state.email = {ok: false, gw: null, tpls: [], envios: []}; state.sms = {ok: false, gw: null, tpls: [], envios: []}; state.kanCfg = null; state.kanCfgSujo = false; KAN_ABERTO = null; if (canal) { sb.removeChannel(canal); canal = null; } }
+function clearData() { COLS.forEach(c => S[c] = new Map()); CORR_READY = false; state.cli = {modo: 'lista', busca: '', tipo: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false}; NOTIF_INICIO = true; state.email = {ok: false, gw: null, tpls: [], envios: []}; state.sms = {ok: false, gw: null, tpls: [], envios: []}; state.kanCfg = null; state.kanCfgSujo = false; KAN_ABERTO = null; if (canal) { sb.removeChannel(canal); canal = null; } }
 const api = (acao, payload = {}) => fnCall('admin-usuarios', {acao, ...payload});
 async function fnCall(nome, payload = {}) {
   const {data: {session}} = await sb.auth.getSession();
@@ -1278,7 +1297,7 @@ const corretor = id => S.corretores.get(id);
    ========================================================= */
 const PERFIS = {master: 'Master · Gestor de Vendas', diretor: 'Diretor', coordenador: 'Coordenador', corretor: 'Corretor'};
 const PERFIL_CURTO = {master: 'Master', diretor: 'Diretor', coordenador: 'Coordenador', corretor: 'Corretor'};
-const MENUS_ON = {diario: 1, relatorios: 1, agenda: 1, kanban: 1, conhecimento: 1, treinamentos: 1, ponto: 1, vendas: 1, angariacoes: 1, contratos: 1};
+const MENUS_ON = {clientes: 1, diario: 1, relatorios: 1, agenda: 1, kanban: 1, conhecimento: 1, treinamentos: 1, ponto: 1, vendas: 1, angariacoes: 1, contratos: 1};
 const PERMS = {
   master:      {...MENUS_ON, equipe: 1, metas: 1, metasEdit: 1, usuarios: 1, conteudo: 1, operacaoTodos: 1, kanbanTodos: 1, comunicacao: 1},
   coordenador: {...MENUS_ON, equipe: 1, metas: 1, metasEdit: 0, usuarios: 0, conteudo: 1, operacaoTodos: 1, kanbanTodos: 1, comunicacao: 1},
@@ -1286,6 +1305,7 @@ const PERMS = {
 };
 PERMS.diretor = {...PERMS.coordenador}; // Diretor: mesmos acessos do Coordenador
 const PERM_DEFS = [
+  {k: 'clientes', g: 'Menus que aparecem', l: 'Clientes', d: 'Cadastro de clientes (pessoa física e jurídica) com documentos. Cada um vê os clientes de que é responsável; quem vê a equipe vê todos.'},
   {k: 'diario', g: 'Menus que aparecem', l: 'Diário de bordo', d: 'Cada um escreve e vê o próprio diário. Ver o da equipe depende de "Ver números de toda a equipe".'},
   {k: 'relatorios', g: 'Menus que aparecem', l: 'Relatórios'},
   {k: 'agenda', g: 'Menus que aparecem', l: 'Agenda'},
@@ -1317,12 +1337,12 @@ const can = p => { if (!ME) return false; const pf = perfilOf(ME); if (pf === 'm
   const ov = ME.permissoes?.[p]; if (ov === true || ov === false) return ov; return perfilPode(pf, p); };
 const participa = c => c.participa != null ? c.participa !== false : perfilOf(c) !== 'master';
 const vendedores = () => corretores(true).filter(participa);
-const VIEW_PERM = {diario: 'diario', metas: 'metas', usuarios: 'usuarios', relatorios: 'relatorios', agenda: 'agenda', conhecimento: 'conhecimento', treinamentos: 'treinamentos', ponto: 'ponto', vendas: 'vendas', angariacoes: 'angariacoes', contratos: 'contratos', kanban: 'kanban'};
+const VIEW_PERM = {clientes: 'clientes', diario: 'diario', metas: 'metas', usuarios: 'usuarios', relatorios: 'relatorios', agenda: 'agenda', conhecimento: 'conhecimento', treinamentos: 'treinamentos', ponto: 'ponto', vendas: 'vendas', angariacoes: 'angariacoes', contratos: 'contratos', kanban: 'kanban'};
 const canView = v => v === 'meusdados' ? !!ME && !ME.virtual : v === 'configuracoes' ? isMaster() : (!VIEW_PERM[v] || can(VIEW_PERM[v]));
 const isMine = id => !!ME && id === ME.id;
 const canOp = corretorId => can('operacaoTodos') || isMine(corretorId);
 const ACT_PERM = {'ct-abrir': 'contratos', 'ct-assinar': 'contratos', 'pp-assinar': 'contratos', 'pp-editar': 'contratos', 'kb-new': 'conteudo', 'kb-edit': 'conteudo', 'kb-del': 'conteudo', 'tr-new': 'conteudo', 'tr-edit': 'conteudo', 'tr-del': 'conteudo',
-  'pt-ordem': 'operacaoTodos', 'mt-copy': 'metasEdit', 'mt-split': 'metasEdit', 'ang-new': 'angariacoes', 'kan-novo': 'kanban', 'com-enviar': 'comunicacao', 'us-novo': 'usuarios', 'us-lista': 'usuarios', 'us-edit': 'usuarios', 'us-limpar': 'usuarios'};
+  'pt-ordem': 'operacaoTodos', 'mt-copy': 'metasEdit', 'mt-split': 'metasEdit', 'ang-new': 'angariacoes', 'cli-novo': 'clientes', 'kan-novo': 'kanban', 'com-enviar': 'comunicacao', 'us-novo': 'usuarios', 'us-lista': 'usuarios', 'us-edit': 'usuarios', 'us-limpar': 'usuarios'};
 const denied = () => toast('Seu perfil de acesso não permite esta ação.', 'warn');
 const mastersAtivos = (exceptId) => list('corretores').filter(u => u.id !== exceptId && perfilOf(u) === 'master' && u.ativo !== false && u.senhaHash);
 
@@ -1466,6 +1486,7 @@ const state = {
   kbBusca: '',
   diario: {tab: 'meu', data: today(), dia: today(), cor: 'all'},
   vendas: {mes: monthKey(today()), corretor: 'all', busca: ''},
+  cli: {modo: 'lista', busca: '', tipo: 'all', corretor: 'all', draft: null, fila: [], ref: 0, mexeu: false},
   ang: {de: monthKey(today()) + '-01', ate: '', corretor: 'all', angariador: 'all'},
   kan: {busca: '', pessoa: 'all', prio: 'all', etq: 'all', arquivados: false},
   kanCfg: null, kanCfgSujo: false, cfgTab: 'aparencia',
@@ -1482,7 +1503,8 @@ function scheduleRender(fromData) {
 }
 
 const NAV = [
-  {id: 'inicio', grp: 'Gestão', label: 'Painel', icon: 'chart', sub: 'Indicadores comerciais da equipe'},
+  {id: 'inicio', grp: 'CRM', label: 'Painel', icon: 'chart', sub: 'Indicadores comerciais da equipe'},
+  {id: 'clientes', grp: 'CRM', label: 'Clientes', icon: 'idcard', sub: 'Cadastro de clientes pessoa física e jurídica, com documentos e certidões'},
   {id: 'diario', grp: 'Gestão', label: 'Diário de bordo', icon: 'book', sub: 'O dia de cada corretor, com análise e plano de ação'},
   {id: 'relatorios', grp: 'Gestão', label: 'Relatórios', icon: 'report', sub: 'Relatórios em PDF para imprimir e compartilhar'},
   {id: 'agenda', grp: 'Gestão', label: 'Agenda', icon: 'cal', sub: 'Compromissos da equipe'},
@@ -2687,7 +2709,7 @@ function kanAtualizaAnexos() {
 }
 const anxDe = (cardId, aid) => (S.kanban.get(cardId)?.anexos || []).find(a => a.id === aid);
 async function anxBaixarBlob(a) {
-  const {data, error} = await sb.storage.from('kanban').download(a.path);
+  const {data, error} = await sb.storage.from(a.bucket || 'kanban').download(a.path);
   if (error || !data) throw new Error('Não foi possível abrir o arquivo. Verifique a internet ou se ele ainda existe.');
   return data;
 }
@@ -3696,6 +3718,419 @@ function angPainelHTML(ms, cid) {
       <div class="mini"><span>Sem exclusividade</span><b class="num">${r.nao}</b></div>
       <div class="mini"><span>% com exclusividade</span><b class="num">${r.pct == null ? '—' : pct(r.pct)}</b></div>
     </div>${porCor}`}</div></section>`;
+}
+
+/* =========================================================
+   Clientes (CRM): cadastro de pessoa física e jurídica, com certidões e documentos
+   O banco confere CPF/CNPJ, barra repetição e guarda os arquivos no armazenamento privado "clientes".
+   ========================================================= */
+let CLIENTES_OK = true;
+const CLI_ESTCIVIL = ['Solteiro(a)', 'Casado(a)', 'União estável', 'Divorciado(a)', 'Separado(a) judicialmente', 'Viúvo(a)'];
+const cliCasado = e => e === 'Casado(a)' || e === 'União estável';
+const CLI_REGIMES = ['Comunhão parcial de bens', 'Comunhão universal de bens', 'Separação total de bens', 'Separação obrigatória de bens', 'Participação final nos aquestos'];
+const CLI_ORIGEM = ['Indicação', 'Site', 'Portal imobiliário', 'Redes sociais', 'WhatsApp', 'Placa no imóvel', 'Plantão / stand', 'Ligação', 'Carteira própria', 'Outro'];
+const CLI_OCUP = ['Assalariado (CLT)', 'Servidor público', 'Autônomo', 'Empresário', 'Profissional liberal', 'Aposentado / pensionista', 'Investidor', 'Outro'];
+const CLI_PGTO = ['À vista', 'Financiamento bancário', 'Financiamento direto', 'Consórcio', 'Permuta', 'Misto (entrada + financiamento)', 'Ainda não definido'];
+const CLI_CRED = ['Não solicitado', 'Em análise', 'Aprovado', 'Reprovado'];
+const CLI_SIMNAO = [['sim', 'Sim'], ['nao', 'Não']];
+const CLI_DOCS = {
+  pf: ['RG ou CNH', 'CPF', 'Comprovante de residência', 'Comprovante de renda', 'Certidão de nascimento', 'Certidão de casamento', 'Certidões negativas', 'Declaração de Imposto de Renda', 'Extrato do FGTS', 'Documentos do cônjuge', 'Outro'],
+  pj: ['Cartão CNPJ', 'Contrato social e alterações', 'Certidões negativas', 'Documentos do representante', 'Procuração', 'Balanço / DRE', 'Comprovante de endereço', 'Outro']
+};
+const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+const soDig = s => String(s || '').replace(/\D/g, '');
+function cpfOk(t) {
+  const d = soDig(t); if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
+  return dv(9) === +d[9] && dv(10) === +d[10];
+}
+function cnpjOk(t) {
+  const d = soDig(t); if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+  const dv = n => { const p = n === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let s = 0; for (let i = 0; i < n; i++) s += +d[i] * p[i]; const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +d[12] && dv(13) === +d[13];
+}
+const cliPad = (dig, pat) => { let o = '', i = 0; for (const ch of pat) { if (i >= dig.length) break; if (ch === '0') o += dig[i++]; else o += ch; } return o; };
+const cliMask = (tipo, v) => { const d = soDig(v);
+  if (tipo === 'cpf') return cliPad(d.slice(0, 11), '000.000.000-00');
+  if (tipo === 'cnpj') return cliPad(d.slice(0, 14), '00.000.000/0000-00');
+  if (tipo === 'cep') return cliPad(d.slice(0, 8), '00000-000');
+  if (tipo === 'tel') return maskTel(v);
+  if (tipo === 'money') return d ? moneyCents(parseCents(d)) : '';
+  return v; };
+const cliVeTodos = () => can('equipe') || can('operacaoTodos');
+const cliPode = c => can('clientes') && (can('operacaoTodos') || isMine(c.corretorId) || isMine(c.criadoPor));
+const cliApaga = c => can('operacaoTodos') || isMine(c.criadoPor);
+const cliNome = c => (c.tipo === 'pj' ? c.razaoSocial : c.nome) || '—';
+const cliDocTxt = c => c.documento ? cliMask(c.tipo === 'pj' ? 'cnpj' : 'cpf', c.documento) : '';
+const cliCorNome = c => corretor(c.corretorId)?.nome || c.corretorNome || '—';
+const cliNorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cliV = (o, k) => k.split('.').reduce((x, p) => x == null ? x : x[p], o) ?? '';
+function cliFiltrados() {
+  const f = state.cli, q = cliNorm(f.busca).trim(), qd = soDig(f.busca);
+  return list('clientes').filter(c => (f.tipo === 'all' || c.tipo === f.tipo) && (!cliVeTodos() || f.corretor === 'all' || c.corretorId === f.corretor)
+    && (!q || cliNorm([cliNome(c), c.nomeFantasia, c.email, c.endereco?.cidade, c.endereco?.bairro, c.conjuge?.nome, c.representante?.nome].join(' ')).includes(q)
+      || (qd.length >= 3 && [c.documento, soDig(c.telefone), soDig(c.telefone2)].some(x => (x || '').includes(qd)))))
+    .sort((a, b) => cliNorm(cliNome(a)).localeCompare(cliNorm(cliNome(b))));
+}
+VIEWS.clientes = {
+  actions: () => can('clientes') && state.cli.modo === 'lista' ? `<button class="btn primary" data-act="cli-novo">${ic('plus')}Novo cliente</button>` : '',
+  html() {
+    const aviso = CLIENTES_OK ? '' : `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura de clientes. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261220100000_clientes.sql</b>.</span></div>`;
+    // o formulário é redesenhado quando chegam dados novos: guarda antes o que já foi digitado
+    const fm = $('#cli-form'); if (state.cli.modo === 'form' && fm && state.cli.draft && fm.dataset.ref === String(state.cli.ref)) state.cli.draft = {...state.cli.draft, ...cliColeta()};
+    return aviso + (state.cli.modo === 'form' ? cliFormHTML() : cliListaHTML());
+  },
+  mount() { if (state.cli.modo === 'form') cliFormMount(); else cliListaMount(); }
+};
+function cliListaHTML() {
+  const f = state.cli, cs = cliFiltrados(), todos = list('clientes'), pf = todos.filter(c => c.tipo !== 'pj').length;
+  const cors = corretores().filter(c => c.ativo !== false || todos.some(x => x.corretorId === c.id));
+  return `<div class="row cli-filtros">
+      <div class="field cli-busca"><label for="cli-q">Pesquisar</label><div class="cli-q">${ic('search')}<input class="input" id="cli-q" type="search" value="${esc(f.busca)}" placeholder="Nome, CPF/CNPJ, telefone, e-mail ou cidade" autocomplete="off"></div></div>
+      <div class="field"><label id="cli-tipo-l">Tipo</label><div class="seg" role="group" aria-labelledby="cli-tipo-l">${[['all', 'Todos'], ['pf', 'Pessoa física'], ['pj', 'Pessoa jurídica']].map(([v, t]) => `<button type="button" data-act="cli-tipo" data-v="${v}" aria-pressed="${f.tipo === v}">${t}</button>`).join('')}</div></div>
+      ${cliVeTodos() ? `<div class="field"><label for="cli-cor">Corretor responsável</label><select class="input" id="cli-cor"><option value="all">Todos os corretores</option>${cors.map(c => `<option value="${c.id}" ${f.corretor === c.id ? 'selected' : ''}>${esc(c.nome)}${c.ativo === false ? ' (inativo)' : ''}</option>`).join('')}</select></div>`
+        : `<span class="lock-note" style="align-self:flex-end;margin-bottom:10px">${ic('lock')}Seus clientes</span>`}
+    </div>
+    <div class="vd-sum">
+      ${kpi('users', 'Clientes', todos.length, cliVeTodos() ? 'cadastrados na imobiliária' : 'na sua carteira')}
+      ${kpi('user', 'Pessoa física', pf, todos.length ? pct(pf / todos.length) + ' do total' : '—')}
+      ${kpi('home', 'Pessoa jurídica', todos.length - pf, todos.length ? pct((todos.length - pf) / todos.length) + ' do total' : '—')}
+      ${kpi('file', 'Com documentos', todos.filter(c => (c.documentos || []).length).length, 'certidões e documentos anexados')}
+    </div>
+    <div class="card"><div class="card-h"><h2>Clientes</h2><span class="hint">${cs.length} de ${todos.length}</span></div>
+      <div class="card-b tbl-wrap">${cs.length ? `<table class="t vis cli-tab"><thead><tr><th>Cliente</th><th>CPF / CNPJ</th><th>Contato</th><th>Cidade</th><th>Corretor responsável</th><th class="r">Docs</th><th></th></tr></thead><tbody>
+        ${cs.map(c => `<tr><td><button type="button" class="cli-nome" data-act="cli-abrir" data-id="${esc(c.id)}"><b>${esc(cliNome(c))}</b></button><div class="small muted">${c.tipo === 'pj' ? 'Pessoa jurídica' + (c.nomeFantasia ? ' · ' + esc(c.nomeFantasia) : '') : 'Pessoa física' + (c.estadoCivil ? ' · ' + esc(c.estadoCivil) : '')}</div></td>
+          <td class="num">${esc(cliDocTxt(c)) || '<span class="muted">—</span>'}</td>
+          <td><div class="num">${esc(c.telefone || '')}</div><div class="small muted">${esc(c.email || '')}</div></td>
+          <td>${esc([c.endereco?.cidade, c.endereco?.uf].filter(Boolean).join(' / ')) || '<span class="muted">—</span>'}</td>
+          <td>${esc(cliCorNome(c))}</td>
+          <td class="r num">${(c.documentos || []).length || '<span class="muted">0</span>'}</td>
+          <td><div class="row" style="gap:4px;flex-wrap:nowrap;justify-content:flex-end">${cliPode(c) ? `<button class="btn sm icon" data-act="cli-abrir" data-id="${esc(c.id)}" aria-label="Editar ${esc(cliNome(c))}">${ic('edit')}</button>` : `<button class="btn sm icon" data-act="cli-abrir" data-id="${esc(c.id)}" aria-label="Ver ${esc(cliNome(c))}">${ic('eye')}</button>`}${cliApaga(c) ? `<button class="btn sm icon danger" data-act="cli-del" data-id="${esc(c.id)}" aria-label="Excluir ${esc(cliNome(c))}">${ic('trash')}</button>` : ''}</div></td></tr>`).join('')}
+        </tbody></table>`
+        : todos.length ? `<div class="empty"><b>Nenhum cliente encontrado</b>Confira a pesquisa ou os filtros.</div>`
+        : `<div class="empty"><b>Nenhum cliente cadastrado ainda</b>${can('clientes') ? 'Use “+ Novo cliente” para cadastrar o primeiro.' : ''}</div>`}</div></div>`;
+}
+function cliListaMount() {
+  const q = $('#cli-q'); if (q) q.oninput = () => { state.cli.busca = q.value; const p = q.selectionStart; render(); const n = $('#cli-q'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } };
+  const c = $('#cli-cor'); if (c) c.onchange = () => { state.cli.corretor = c.value; render(); };
+}
+/* ---------- Formulário (página inteira) ---------- */
+function cliCampo(d, k, label, o = {}) {
+  const id = 'cli-' + k.replace(/\./g, '-'), v = cliV(d, k), dis = o.ro ? 'disabled' : '';
+  const help = o.help ? `<div class="help">${o.help}</div>` : '';
+  if (o.sel) return `<div class="field ${o.cls || ''}"><label for="${id}">${label}</label><select class="input" id="${id}" data-k="${k}" ${dis}><option value="">${o.vazio || 'Selecione'}</option>${o.sel.map(x => { const [val, txt] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(txt)}</option>`; }).join('')}</select>${help}</div>`;
+  if (o.area) return `<div class="field ${o.cls || 'cli-full'}"><label for="${id}">${label}</label><textarea class="input" id="${id}" data-k="${k}" rows="${o.area}" maxlength="${o.max || 2000}" ${dis}>${esc(v)}</textarea>${help}</div>`;
+  const campo = `<input class="input${o.mask && o.mask !== 'tel' ? ' num' : ''}" id="${id}" data-k="${k}" ${o.type ? `type="${o.type}"` : ''} ${o.mask ? `data-mask="${o.mask}"` : ''} ${o.im ? `inputmode="${o.im}"` : o.mask ? 'inputmode="numeric"' : ''} maxlength="${o.max || 120}" value="${esc(v)}" ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} autocomplete="off" ${dis}>`;
+  return `<div class="field ${o.cls || ''}"><label for="${id}">${label}</label>${o.btn ? `<div class="cli-com-btn">${campo}${o.btn}</div>` : campo}${help}</div>`;
+}
+const cliSec = (titulo, sub, corpo, attrs = '') => `<section class="card cli-sec" ${attrs}><div class="card-h"><h2>${titulo}</h2>${sub ? `<span class="hint">${sub}</span>` : ''}</div><div class="card-b">${corpo}</div></section>`;
+function cliEndHTML(d, ro) {
+  const c = (k, l, o = {}) => cliCampo(d, 'endereco.' + k, l, {...o, ro});
+  return `<div class="grid-3">
+    ${c('cep', 'CEP', {mask: 'cep', max: 9, ph: '00000-000', btn: ro ? '' : `<button type="button" class="btn" data-act="cli-cep">${ic('search')}Buscar</button>`, help: 'Preenche rua, bairro e cidade automaticamente.'})}
+    ${c('logradouro', 'Logradouro', {cls: 'span-2', max: 160, ph: 'Rua, avenida…'})}
+    ${c('numero', 'Número', {max: 20})}${c('complemento', 'Complemento', {max: 80, ph: 'Apto, bloco, sala…'})}${c('bairro', 'Bairro', {max: 80})}
+    ${c('cidade', 'Cidade', {cls: 'span-2', max: 80})}${c('uf', 'UF', {sel: UFS, vazio: '—'})}
+  </div>`;
+}
+function cliCorHTML(d, ro) {
+  if (!can('operacaoTodos')) return `<div class="field"><label>Corretor responsável</label><div class="cli-fixo">${esc(d.id ? cliCorNome(d) : ME.nome)}</div></div>`;
+  const atual = d.corretorId || ME.id, us = corretores(true), inat = atual && !us.some(c => c.id === atual) ? corretor(atual) : null;
+  return `<div class="field"><label for="cli-corretorId">Corretor responsável *</label><select class="input" id="cli-corretorId" data-k="corretorId" ${ro ? 'disabled' : ''}>
+    ${us.map(c => `<option value="${c.id}" ${c.id === atual ? 'selected' : ''}>${esc(c.nome)} · ${PERFIL_CURTO[perfilOf(c)]}</option>`).join('')}
+    ${inat ? `<option value="${inat.id}" selected>${esc(inat.nome)} (inativo)</option>` : ''}</select></div>`;
+}
+function cliDocsHTML(d, ro) {
+  const docs = d.documentos || [], fila = state.cli.fila || [], cats = CLI_DOCS[d.tipo === 'pj' ? 'pj' : 'pf'];
+  const linha = (a, i) => `<div class="anx-it">${ic(anxIcone(a.tipo))}<div class="anx-tx"><b title="${esc(a.nome)}">${esc(a.nome)}</b>
+      <span><span class="cli-cat">${esc(a.categoria || 'Outro')}</span> · ${anxTam(a.tamanho || 0)}${i != null ? ' · será enviado ao salvar' : `${a.porNome ? ' · ' + esc(a.porNome) : ''}${a.ts ? ' · ' + new Date(a.ts).toLocaleDateString('pt-BR', {timeZone: TZ}) : ''}`}</span></div>
+      ${i != null ? `<button type="button" class="btn sm icon ghost" data-act="cli-fila-tirar" data-i="${i}" aria-label="Tirar ${esc(a.nome)}">${ic('x')}</button>`
+        : `<button type="button" class="btn sm" data-act="cli-doc-ver" data-a="${esc(a.id)}">${ic('eye')}Visualizar</button>
+           <button type="button" class="btn sm icon ghost" data-act="cli-doc-baixar" data-a="${esc(a.id)}" aria-label="Baixar ${esc(a.nome)}">${ic('download')}</button>
+           ${ro ? '' : `<button type="button" class="btn sm icon ghost" data-act="cli-doc-del" data-a="${esc(a.id)}" aria-label="Remover ${esc(a.nome)}">${ic('trash')}</button>`}`}</div>`;
+  const itens = docs.map(a => linha(a)).concat(fila.map((x, i) => linha({nome: x.f.name, tamanho: x.f.size, tipo: anxTipo(x.f), categoria: x.categoria}, i)));
+  // o que ainda falta entre os documentos mais pedidos
+  const tem = new Set([...docs.map(a => a.categoria), ...fila.map(x => x.categoria)]);
+  const faltam = cats.filter(c => c !== 'Outro' && !tem.has(c));
+  return `${ro ? '' : `<div class="cli-anexar">
+      <div class="field"><label for="cli-doc-cat">Tipo de documento</label><select class="input" id="cli-doc-cat">${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+      <button type="button" class="btn" data-act="cli-doc-add">${ic('upload')}Anexar arquivo</button>
+      <input type="file" id="cli-doc-file" accept="${ANX_ACCEPT}" multiple hidden>
+    </div><div class="help" style="margin:-4px 0 12px">PDF, imagem, Word ou Excel · até 20 MB por arquivo${d.id ? '' : ' · os arquivos são enviados quando o cadastro for salvo'}.</div>`}
+    <div class="anx-lista" id="cli-docs">${itens.length ? itens.join('') : '<div class="small muted">Nenhum documento anexado.</div>'}</div>
+    ${faltam.length ? `<div class="cli-faltam"><span class="small muted">Ainda não anexados:</span> ${faltam.map(c => `<span class="tag">${esc(c)}</span>`).join(' ')}</div>` : ''}`;
+}
+function cliFormHTML() {
+  const f = state.cli, d = f.draft || {}, pj = d.tipo === 'pj', ro = !!d.id && !cliPode(S.clientes.get(d.id) || d);
+  const c = (k, l, o = {}) => cliCampo(d, k, l, {...o, ro});
+  const titulo = d.id ? esc(cliNome(S.clientes.get(d.id) || d)) : 'Novo cliente';
+  const topo = `<div class="cli-topo">
+      <button type="button" class="btn" data-act="cli-voltar">${ic('left')}Voltar para a lista</button>
+      <div class="cli-tit"><h2>${titulo}</h2>${d.id ? `<span class="small muted">${pj ? 'Pessoa jurídica' : 'Pessoa física'}${d.criadoTs ? ` · cadastrado em ${new Date(d.criadoTs).toLocaleString('pt-BR', {timeZone: TZ, dateStyle: 'short', timeStyle: 'short'})}${d.criadoNome ? ' por ' + esc(d.criadoNome) : ''}` : ''}</span>` : ''}</div>
+      ${d.id ? '' : `<div class="seg" role="group" aria-label="Tipo de cliente"><button type="button" data-act="cli-form-tipo" data-v="pf" aria-pressed="${!pj}">Pessoa física</button><button type="button" data-act="cli-form-tipo" data-v="pj" aria-pressed="${pj}">Pessoa jurídica</button></div>`}
+    </div>
+    ${ro ? `<div class="banner">${ic('lock')}<span>Você pode ver este cliente, mas só o corretor responsável ou quem lança pela equipe pode alterar.</span></div>` : ''}
+    <div class="ang-dup" id="cli-dup" role="alert" hidden></div>`;
+  const contato = cliSec('Contato', '* informe ao menos um telefone ou e-mail', `<div class="grid-3">
+      ${c('telefone', pj ? 'Telefone principal' : 'Celular / WhatsApp', {mask: 'tel', max: 16, ph: '(00) 00000-0000'})}
+      ${c('telefone2', 'Outro telefone', {mask: 'tel', max: 16})}
+      ${c('email', 'E-mail', {type: 'email', max: 160, im: 'email'})}
+      ${c('origem', 'Como chegou até nós', {sel: CLI_ORIGEM})}
+      ${cliCorHTML(d, ro)}
+    </div>`);
+  const fin = (cols) => cliSec('Situação financeira', 'ajuda a indicar imóveis e a forma de pagamento certa', `<div class="grid-3">${cols}
+      ${c('fin.restricao', 'Restrição no nome (SPC/Serasa)?', {sel: [['nao', 'Não'], ['sim', 'Sim'], ['nao-sabe', 'Não sabe informar']]})}
+      ${c('fin.credito', 'Crédito imobiliário', {sel: CLI_CRED})}
+      ${c('fin.banco', 'Banco do crédito', {max: 60})}
+      ${c('fin.creditoValor', 'Valor do crédito aprovado', {mask: 'money', max: 22})}
+      ${c('fin.entrada', 'Valor disponível para entrada', {mask: 'money', max: 22})}
+      ${c('fin.pagamento', 'Forma de pagamento pretendida', {sel: CLI_PGTO})}
+      ${c('fin.obs', 'Observações financeiras', {area: 2, max: 1000})}</div>`);
+  const docs = cliSec('Certidões e documentos', pj ? 'cartão CNPJ, contrato social, certidões…' : 'RG, CPF, comprovantes, certidões…', `<div id="cli-docs-box">${cliDocsHTML(d, ro)}</div>`);
+  const obs = cliSec('Observações', '', `<div class="grid-3">${c('obs', 'Anotações sobre o cliente', {area: 3, max: 4000, help: 'Perfil, preferências, imóveis de interesse, combinados…'})}</div>`);
+  let corpo;
+  if (!pj) {
+    const casado = cliCasado(d.estadoCivil);
+    const cj = (k, l, o = {}) => c('conjuge.' + k, l, o);
+    corpo = cliSec('Dados pessoais', '', `<div class="grid-3">
+        ${c('nome', 'Nome completo *', {cls: 'span-2', max: 200})}${c('cpf', 'CPF', {mask: 'cpf', max: 14, ph: '000.000.000-00'})}
+        ${c('rg', 'RG', {max: 20})}${c('rgOrgao', 'Órgão emissor / UF', {max: 20, ph: 'Ex.: SSP/PR'})}${c('nascimento', 'Data de nascimento', {type: 'date'})}
+        ${c('nacionalidade', 'Nacionalidade', {max: 40, ph: 'Brasileira'})}${c('naturalidade', 'Naturalidade', {max: 80, ph: 'Cidade / UF'})}${c('profissao', 'Profissão', {max: 80})}
+        ${c('estadoCivil', 'Estado civil', {sel: CLI_ESTCIVIL})}
+        <div id="cli-regime-f" ${casado ? '' : 'hidden'}>${c('regimeBens', 'Regime de bens', {sel: CLI_REGIMES})}</div>
+        ${c('dataCasamento', 'Data do casamento / união', {type: 'date', cls: casado ? '' : 'cli-oculto'})}
+      </div>`)
+      + `<div id="cli-conjuge" ${casado ? '' : 'hidden'}>` + cliSec('Cônjuge / companheiro(a)', 'aparece porque o estado civil é casado(a) ou união estável', `<div class="grid-3">
+        ${cj('nome', 'Nome completo', {cls: 'span-2', max: 200})}${cj('cpf', 'CPF', {mask: 'cpf', max: 14, ph: '000.000.000-00'})}
+        ${cj('rg', 'RG', {max: 20})}${cj('nascimento', 'Data de nascimento', {type: 'date'})}${cj('profissao', 'Profissão', {max: 80})}
+        ${cj('telefone', 'Telefone', {mask: 'tel', max: 16})}${cj('email', 'E-mail', {type: 'email', max: 160, im: 'email'})}${cj('renda', 'Renda mensal', {mask: 'money', max: 22})}
+      </div>`) + '</div>'
+      + contato + cliSec('Endereço', '', cliEndHTML(d, ro))
+      + fin(`${c('fin.ocupacao', 'Ocupação', {sel: CLI_OCUP})}${c('fin.empresa', 'Empresa onde trabalha', {max: 120})}${c('fin.admissao', 'Data de admissão', {type: 'date'})}
+        ${c('fin.renda', 'Renda mensal', {mask: 'money', max: 22})}${c('fin.rendaFamiliar', 'Renda familiar', {mask: 'money', max: 22})}${c('fin.fgts', 'Tem FGTS para usar?', {sel: CLI_SIMNAO})}
+        ${c('fin.fgtsValor', 'Saldo aproximado do FGTS', {mask: 'money', max: 22})}`);
+  } else {
+    const rp = (k, l, o = {}) => c('representante.' + k, l, o);
+    corpo = cliSec('Dados do cartão CNPJ', 'confira com o comprovante de inscrição da Receita Federal', `<div class="grid-3">
+        ${c('cnpj', 'CNPJ', {mask: 'cnpj', max: 18, ph: '00.000.000/0000-00', btn: ro ? '' : `<button type="button" class="btn" data-act="cli-cnpj">${ic('search')}Consultar</button>`, help: 'Consultar preenche os dados públicos da Receita (BrasilAPI).'})}
+        ${c('razaoSocial', 'Razão social (nome empresarial) *', {cls: 'span-2', max: 200})}
+        ${c('nomeFantasia', 'Nome fantasia', {max: 160})}${c('abertura', 'Data de abertura', {type: 'date'})}${c('situacao', 'Situação cadastral', {sel: ['Ativa', 'Suspensa', 'Inapta', 'Baixada', 'Nula']})}
+        ${c('natureza', 'Natureza jurídica', {cls: 'span-2', max: 160, ph: 'Ex.: 206-2 - Sociedade Empresária Limitada'})}${c('porte', 'Porte', {sel: ['MEI', 'ME', 'EPP', 'Demais']})}
+        ${c('cnae', 'Atividade econômica principal (CNAE)', {cls: 'span-2', max: 200})}${c('capital', 'Capital social', {mask: 'money', max: 22})}
+        ${c('cnaes', 'Atividades secundárias', {area: 2, max: 2000})}
+        ${c('ie', 'Inscrição estadual', {max: 30})}${c('im', 'Inscrição municipal', {max: 30})}${c('regime', 'Regime tributário', {sel: ['Simples Nacional', 'MEI', 'Lucro presumido', 'Lucro real']})}
+      </div>`)
+      + contato + cliSec('Endereço', 'sede da empresa', cliEndHTML(d, ro))
+      + cliSec('Representante legal', 'quem assina pela empresa', `<div class="grid-3">
+        ${rp('nome', 'Nome completo', {cls: 'span-2', max: 200})}${rp('cpf', 'CPF', {mask: 'cpf', max: 14, ph: '000.000.000-00'})}
+        ${rp('rg', 'RG', {max: 20})}${rp('cargo', 'Cargo / qualificação', {max: 80, ph: 'Sócio-administrador'})}${rp('estadoCivil', 'Estado civil', {sel: CLI_ESTCIVIL})}
+        ${rp('nascimento', 'Data de nascimento', {type: 'date'})}${rp('nacionalidade', 'Nacionalidade', {max: 40})}${rp('profissao', 'Profissão', {max: 80})}
+        ${rp('telefone', 'Telefone', {mask: 'tel', max: 16})}${rp('email', 'E-mail', {type: 'email', max: 160, im: 'email'})}
+        ${rp('endereco', 'Endereço do representante', {max: 200, help: 'Se for diferente do da empresa.'})}
+      </div>`)
+      + fin(`${c('fin.faturamento', 'Faturamento anual', {mask: 'money', max: 26})}${c('fin.funcionarios', 'Nº de funcionários', {max: 7, im: 'numeric'})}${c('fin.bancoRelac', 'Banco de relacionamento', {max: 60})}`);
+  }
+  const pe = `<div class="cli-pe">${d.id && cliApaga(S.clientes.get(d.id) || d) ? `<button type="button" class="btn danger" data-act="cli-del" data-id="${esc(d.id)}">${ic('trash')}Excluir</button>` : ''}<span class="grow"></span>
+      <button type="button" class="btn" data-act="cli-voltar">${ro ? 'Voltar' : 'Cancelar'}</button>${ro ? '' : `<button type="button" class="btn primary" id="cli-salvar" data-act="cli-salvar">${ic('check')}${d.id ? 'Salvar alterações' : 'Cadastrar cliente'}</button>`}</div>`;
+  return `<form id="cli-form" class="cli-form" data-ref="${state.cli.ref}" onsubmit="return false" autocomplete="off">${topo}${corpo}${docs}${obs}${pe}</form>`;
+}
+function cliFormMount() {
+  const form = $('#cli-form'); if (!form) return;
+  form.addEventListener('input', e => {
+    const el = e.target; state.dirty = true; state.cli.mexeu = true; el.classList.remove('err');
+    if (el.dataset.mask) { const fim = el.selectionStart === el.value.length; el.value = cliMask(el.dataset.mask, el.value); if (fim) el.setSelectionRange(el.value.length, el.value.length); }
+    if (el.dataset.k === 'cpf' || el.dataset.k === 'cnpj') $('#cli-dup').hidden = true;
+  });
+  form.addEventListener('change', e => {
+    const el = e.target; state.dirty = true; if (el.id !== 'cli-doc-cat') state.cli.mexeu = true;
+    if (el.dataset.k === 'estadoCivil') { const s = cliCasado(el.value); $('#cli-conjuge').hidden = !s; $('#cli-regime-f').hidden = !s; $('#cli-dataCasamento').closest('.field').classList.toggle('cli-oculto', !s); }
+    if (el.dataset.k === 'cpf' || el.dataset.k === 'cnpj') cliDupChecar(el);
+    if (el.dataset.k === 'endereco.cep' && soDig(el.value).length === 8 && !val('cli-endereco-logradouro')) cliCep(true);
+    if (el.id === 'cli-doc-file') { const fs = [...el.files]; el.value = ''; cliDocsEscolhidos(fs); }
+  });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k === 'endereco.cep') { e.preventDefault(); cliCep(); } if (e.key === 'Enter' && e.target.dataset.k === 'cnpj') { e.preventDefault(); cliCnpj(); } });
+}
+// Lê o formulário inteiro num objeto (com os blocos endereco, fin, conjuge e representante)
+function cliColeta() {
+  const o = {};
+  $$('#cli-form [data-k]').forEach(el => { const ks = el.dataset.k.split('.'); let x = o; ks.slice(0, -1).forEach(k => { x = x[k] = x[k] || {}; }); x[ks[ks.length - 1]] = el.value.trim(); });
+  return o;
+}
+const cliLimpo = o => { if (o && typeof o === 'object') { Object.keys(o).forEach(k => { const v = o[k]; if (v && typeof v === 'object') { cliLimpo(v); if (!Object.keys(v).length) delete o[k]; } else if (v === '' || v == null) delete o[k]; }); } return o; };
+function cliDupBox(html) {
+  const b = $('#cli-dup'); if (!b) return;
+  b.innerHTML = `${ic('info')}<div><b>Cliente já cadastrado</b><div>${html}</div></div>`; b.hidden = false;
+}
+async function cliDupConsulta(doc, ignorar) {
+  try { const {data, error} = await sb.rpc('cliente_documento', {p_doc: doc, p_ignorar_id: ignorar || null}); if (!error) return data || null; } catch (e) {}
+  const x = list('clientes').find(c => c.id !== ignorar && c.documento === soDig(doc));
+  return x ? {nome: cliNome(x), criadoTs: x.criadoTs, corretorNome: x.criadoNome || cliCorNome(x)} : null;
+}
+const cliDupTexto = (d, doc) => {
+  const quando = d.criadoTs ? new Date(+d.criadoTs).toLocaleString('pt-BR', {timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'}).replace(', ', ' às ') : 'data não registrada';
+  return `O ${soDig(doc).length === 14 ? 'CNPJ' : 'CPF'} <b>${esc(doc)}</b> já foi cadastrado em <b>${quando}</b> por <b>${esc(d.corretorNome || 'outro usuário')}</b>${d.nome ? ` (cliente <b>${esc(d.nome)}</b>)` : ''}.`;
+};
+async function cliDupChecar(el) {
+  const v = el.value, pj = el.dataset.k === 'cnpj';
+  if (!v) return;
+  if (!(pj ? cnpjOk(v) : cpfOk(v))) { el.classList.add('err'); return toast(pj ? 'CNPJ inválido. Confira os números.' : 'CPF inválido. Confira os números.', 'warn'); }
+  const dup = await cliDupConsulta(v, state.cli.draft?.id);
+  if (dup && el.isConnected && el.value === v) { el.classList.add('err'); cliDupBox(cliDupTexto(dup, v)); }
+}
+// CEP: ViaCEP (consulta pública e gratuita)
+async function cliCep(silencioso) {
+  const el = $('#cli-endereco-cep'); if (!el) return; const cep = soDig(el.value);
+  if (cep.length !== 8) { if (!silencioso) { el.classList.add('err'); el.focus(); toast('Digite o CEP com 8 números.', 'warn'); } return; }
+  try {
+    const r = await comCarregando(() => fetch(`https://viacep.com.br/ws/${cep}/json/`).then(x => x.json()));
+    if (r.erro) { el.classList.add('err'); return toast('CEP não encontrado. Confira os números ou preencha o endereço manualmente.', 'warn'); }
+    const set = (k, v) => { const i = $('#cli-endereco-' + k); if (i && v) i.value = v; };
+    set('logradouro', r.logradouro); set('bairro', r.bairro); set('cidade', r.localidade); set('uf', r.uf); if (r.complemento && !val('cli-endereco-complemento')) set('complemento', r.complemento);
+    state.dirty = true; const n = $('#cli-endereco-numero'); if (n) n.focus();
+  } catch (e) { if (!silencioso) toast('Não foi possível consultar o CEP agora. Preencha o endereço manualmente.', 'warn'); }
+}
+// Cartão CNPJ: BrasilAPI (dados públicos da Receita Federal)
+async function cliCnpj() {
+  const el = $('#cli-cnpj'); if (!el) return; const cnpj = soDig(el.value);
+  if (!cnpjOk(cnpj)) { el.classList.add('err'); el.focus(); return toast('Digite um CNPJ válido para consultar.', 'warn'); }
+  let r;
+  try {
+    const res = await comCarregando(() => fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`));
+    if (res.status === 404) return toast('CNPJ não encontrado na Receita Federal.', 'warn');
+    if (!res.ok) throw new Error(); r = await res.json();
+  } catch (e) { return toast('Não foi possível consultar o CNPJ agora. Preencha os dados do cartão CNPJ manualmente.', 'warn'); }
+  const set = (id, v) => { const i = $('#' + id); if (i && v != null && v !== '') i.value = String(v); };
+  const titulo = s => String(s || '').toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase());
+  set('cli-razaoSocial', r.razao_social); set('cli-nomeFantasia', r.nome_fantasia); set('cli-abertura', r.data_inicio_atividade);
+  const sit = titulo(r.descricao_situacao_cadastral); if (['Ativa', 'Suspensa', 'Inapta', 'Baixada', 'Nula'].includes(sit)) set('cli-situacao', sit);
+  set('cli-natureza', [r.codigo_natureza_juridica, r.natureza_juridica].filter(Boolean).join(' - '));
+  const porte = String(r.porte || r.descricao_porte || '').toUpperCase(); set('cli-porte', r.opcao_pelo_mei ? 'MEI' : /MICRO/.test(porte) ? 'ME' : /PEQUENO/.test(porte) ? 'EPP' : porte ? 'Demais' : '');
+  set('cli-cnae', [r.cnae_fiscal, r.cnae_fiscal_descricao].filter(Boolean).join(' - '));
+  set('cli-cnaes', (r.cnaes_secundarios || []).filter(x => x.codigo).map(x => `${x.codigo} - ${x.descricao}`).join('\n'));
+  if (r.capital_social != null) set('cli-capital', moneyCents(+r.capital_social));
+  set('cli-regime', r.opcao_pelo_mei ? 'MEI' : r.opcao_pelo_simples ? 'Simples Nacional' : '');
+  set('cli-endereco-cep', cliMask('cep', r.cep)); set('cli-endereco-logradouro', [r.descricao_tipo_de_logradouro, r.logradouro].filter(Boolean).map(titulo).join(' '));
+  set('cli-endereco-numero', r.numero); set('cli-endereco-complemento', r.complemento); set('cli-endereco-bairro', titulo(r.bairro)); set('cli-endereco-cidade', titulo(r.municipio)); set('cli-endereco-uf', r.uf);
+  if (r.ddd_telefone_1 && !val('cli-telefone')) set('cli-telefone', maskTel(r.ddd_telefone_1));
+  if (r.email && !val('cli-email')) set('cli-email', String(r.email).toLowerCase());
+  const socio = (r.qsa || []).find(s => /administrador|presidente|diretor|titular/i.test(s.qualificacao_socio || '')) || (r.qsa || [])[0];
+  if (socio && !val('cli-representante-nome')) { set('cli-representante-nome', titulo(socio.nome_socio)); set('cli-representante-cargo', titulo(socio.qualificacao_socio)); }
+  state.dirty = true; cliDupChecar(el);
+  toast(`Dados do CNPJ preenchidos${sit && sit !== 'Ativa' ? ' · atenção: situação ' + sit : ''}. Confira antes de salvar.`, sit && sit !== 'Ativa' ? 'warn' : 'ok');
+}
+function cliAbrir(c) {
+  if (!CLIENTES_OK) return toast('O banco ainda não tem a estrutura de clientes. Veja o aviso no topo da tela.', 'warn');
+  if (!c && !can('clientes')) return denied();
+  state.cli.modo = 'form'; state.cli.fila = []; state.cli.ref++; state.cli.mexeu = false;
+  state.cli.draft = c ? JSON.parse(JSON.stringify(c)) : {tipo: state.cli.tipo === 'pj' ? 'pj' : 'pf', nacionalidade: 'Brasileira'};
+  render(); window.scrollTo(0, 0);
+}
+function cliVoltar(forcar) {
+  const sujo = state.cli.fila.length || (state.cli.modo === 'form' && state.cli.mexeu);
+  if (sujo && !forcar) return confirmBox('Sair sem salvar? O que foi digitado neste cadastro será perdido.', 'Sair sem salvar', () => cliVoltar(true));
+  state.cli.modo = 'lista'; state.cli.draft = null; state.cli.fila = []; state.cli.mexeu = false; state.dirty = false; render(); window.scrollTo(0, 0);
+}
+function cliValida(rec) {
+  const pj = rec.tipo === 'pj';
+  const bad = (id, msg) => { const el = $('#' + id); if (el) { el.classList.add('err'); el.focus(); } toast(msg, 'warn'); return false; };
+  if (!pj && !rec.nome) return bad('cli-nome', 'Informe o nome completo do cliente.');
+  if (pj && !rec.razaoSocial) return bad('cli-razaoSocial', 'Informe a razão social.');
+  if (!rec.telefone && !rec.email) return bad('cli-telefone', 'Informe ao menos um telefone ou e-mail do cliente.');
+  if (rec.telefone && soDig(rec.telefone).length < 10) return bad('cli-telefone', 'Telefone incompleto: use DDD + número.');
+  if (rec.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)) return bad('cli-email', 'Confira o e-mail do cliente.');
+  if (!pj && rec.cpf && !cpfOk(rec.cpf)) return bad('cli-cpf', 'CPF inválido. Confira os números.');
+  if (pj && rec.cnpj && !cnpjOk(rec.cnpj)) return bad('cli-cnpj', 'CNPJ inválido. Confira os números.');
+  if (rec.conjuge?.cpf && !cpfOk(rec.conjuge.cpf)) return bad('cli-conjuge-cpf', 'CPF do cônjuge inválido.');
+  if (rec.conjuge?.cpf && rec.cpf && soDig(rec.conjuge.cpf) === soDig(rec.cpf)) return bad('cli-conjuge-cpf', 'O CPF do cônjuge não pode ser igual ao do cliente.');
+  if (rec.representante?.cpf && !cpfOk(rec.representante.cpf)) return bad('cli-representante-cpf', 'CPF do representante inválido.');
+  if (rec.endereco?.cep && soDig(rec.endereco.cep).length !== 8) return bad('cli-endereco-cep', 'CEP incompleto: são 8 números.');
+  if (rec.nascimento && rec.nascimento > today()) return bad('cli-nascimento', 'A data de nascimento não pode ser no futuro.');
+  return true;
+}
+async function cliSalvar() {
+  const f = state.cli, d = f.draft || {}, antigo = d.id ? S.clientes.get(d.id) : null;
+  if (d.id ? !cliPode(antigo || d) : !can('clientes')) return denied();
+  const rec = cliLimpo({...cliColeta(), tipo: d.tipo === 'pj' ? 'pj' : 'pf'});
+  if (rec.tipo === 'pf' && !cliCasado(rec.estadoCivil)) { delete rec.conjuge; delete rec.regimeBens; delete rec.dataCasamento; }
+  if (!cliValida(rec)) return;
+  if (!can('operacaoTodos')) rec.corretorId = antigo?.corretorId || ME.id;
+  const doc = rec.tipo === 'pj' ? rec.cnpj : rec.cpf;
+  const btn = $('#cli-salvar'); if (btn) btn.disabled = true;
+  const solta = () => { const b = $('#cli-salvar'); if (b) b.disabled = false; };
+  if (doc) { const dup = await cliDupConsulta(doc, d.id); if (dup) { solta(); cliDupBox(cliDupTexto(dup, doc)); $('#cli-' + (rec.tipo === 'pj' ? 'cnpj' : 'cpf'))?.classList.add('err'); window.scrollTo({top: 0, behavior: 'smooth'}); return; } }
+  const id = d.id || uid();
+  let salvo;
+  try {
+    const q = d.id ? sb.from('clientes').update({data: rec}).eq('id', id).select('id,data') : sb.from('clientes').insert({id, data: rec}).select('id,data');
+    const {data, error} = await comCarregando(() => q); if (error) throw error;
+    salvo = data && data[0] ? {...(data[0].data || {}), id} : {...rec, id, documentos: antigo?.documentos || []};
+  } catch (e) {
+    solta();
+    if (e && e.code === '23505') { cliDupBox(esc(e.message)); window.scrollTo({top: 0, behavior: 'smooth'}); }
+    else if (e && e.code === '22023') toast(e.message, 'warn');
+    else if (e && /relation .*clientes|does not exist|schema cache/i.test(e.message || '')) { CLIENTES_OK = false; toast('O banco ainda não tem a estrutura de clientes: rode a migração 20261220100000_clientes.sql no Supabase.', 'bad'); }
+    else writeErr(e);
+    return;
+  }
+  S.clientes.set(id, salvo);
+  // documentos escolhidos antes de existir o cadastro: envia agora
+  const fila = f.fila || []; f.fila = [];
+  let enviados = 0;
+  for (const x of fila) { try { await comCarregando(() => cliAnexar(id, x.f, x.categoria)); enviados++; } catch (e) { toast(String(e.message || e), 'bad'); } }
+  toast(d.id ? 'Cliente atualizado.' : `Cliente cadastrado${enviados ? ` com ${enviados} documento${enviados > 1 ? 's' : ''}` : ''}.`);
+  scheduleReload('clientes');
+  state.cli.draft = null; state.cli.modo = 'lista'; state.cli.mexeu = false; state.dirty = false; render(); window.scrollTo(0, 0);
+}
+/* ---------- Documentos e certidões (armazenamento privado "clientes") ---------- */
+async function cliAnexar(cliId, f, categoria) {
+  const path = anxCaminho(cliId, f), tipo = anxTipo(f);
+  const up = await sb.storage.from('clientes').upload(path, f, {contentType: tipo, upsert: false});
+  if (up.error) throw new Error(/row-level|policy|403/i.test(up.error.message || '') ? 'Seu acesso não permite anexar documentos neste cliente.' : /bucket|not found/i.test(up.error.message || '') ? 'O armazenamento de documentos ainda não existe: rode a migração 20261220100000_clientes.sql no Supabase.' : `Não foi possível enviar “${f.name}”. Verifique a internet.`);
+  const {data, error} = await sb.rpc('cliente_documento_registrar', {p_id: cliId, p_doc: {path, nome: f.name, categoria, tipo, tamanho: f.size}});
+  if (error) { sb.storage.from('clientes').remove([path]).catch(() => {}); throw new Error(error.message || 'Não foi possível registrar o documento.'); }
+  const c = S.clientes.get(cliId); if (c && data) S.clientes.set(cliId, {...c, documentos: [...(c.documentos || []), data]});
+  return data;
+}
+function cliDocsAtualiza() {
+  const d = state.cli.draft; if (!d) return;
+  if (d.id) d.documentos = S.clientes.get(d.id)?.documentos || d.documentos || [];
+  const box = $('#cli-docs-box'); if (box) { const cat = val('cli-doc-cat'); box.innerHTML = cliDocsHTML(d, false); const s = $('#cli-doc-cat'); if (s && cat) s.value = cat; }
+}
+async function cliDocsEscolhidos(fs) {
+  const d = state.cli.draft; if (!d || !fs.length) return;
+  const categoria = val('cli-doc-cat') || 'Outro', ok = [];
+  fs.forEach(f => { const e = anxValida(f); if (e) toast(e, 'warn'); else ok.push(f); });
+  if (!ok.length) return;
+  if (!d.id) { state.cli.fila.push(...ok.map(f => ({f, categoria}))); state.dirty = true; return cliDocsAtualiza(); }
+  let n = 0;
+  for (const f of ok) { try { await comCarregando(() => cliAnexar(d.id, f, categoria)); n++; } catch (e) { toast(String(e.message || e), 'bad'); } }
+  cliDocsAtualiza(); scheduleReload('clientes');
+  if (n) toast(n === 1 ? 'Documento anexado.' : `${n} documentos anexados.`);
+}
+const cliDocDe = aid => (S.clientes.get(state.cli.draft?.id)?.documentos || state.cli.draft?.documentos || []).find(a => a.id === aid);
+async function cliDocRemover(aid) {
+  const d = state.cli.draft, a = cliDocDe(aid); if (!d?.id || !a) return;
+  confirmBox(`Remover o documento <b>${esc(a.nome)}</b> (${esc(a.categoria || 'Outro')}) deste cliente?`, 'Remover', async () => {
+    try {
+      const {data, error} = await comCarregando(() => sb.rpc('cliente_documento_remover', {p_id: d.id, p_doc: aid})); if (error) throw error;
+      if (data?.path) await sb.storage.from('clientes').remove([data.path]).catch(() => {});
+      const c = S.clientes.get(d.id); if (c) S.clientes.set(d.id, {...c, documentos: (c.documentos || []).filter(x => x.id !== aid)});
+      cliDocsAtualiza(); scheduleReload('clientes'); toast('Documento removido.');
+    } catch (e) { toast(e.message || 'Não foi possível remover o documento.', 'bad'); }
+  });
+}
+function cliExcluir(id) {
+  const c = S.clientes.get(id); if (!c) return;
+  if (!cliApaga(c)) return denied();
+  const n = (c.documentos || []).length;
+  confirmBox(`Excluir o cliente <b>${esc(cliNome(c))}</b>${n ? ` e os ${n} documento(s) anexado(s)` : ''}? Esta ação não pode ser desfeita.`, 'Excluir cliente', async () => {
+    S.clientes.delete(id); if (state.cli.draft?.id === id) { state.cli.modo = 'lista'; state.cli.draft = null; } state.dirty = false; render();
+    const {error} = await sb.from('clientes').delete().eq('id', id);
+    if (error) { S.clientes.set(id, c); render(); return writeErr(error); }
+    const arqs = (c.documentos || []).map(a => a.path).filter(Boolean);
+    if (arqs.length) await sb.storage.from('clientes').remove(arqs).catch(() => {});
+    toast('Cliente excluído.');
+  });
 }
 
 /* =========================================================
@@ -6005,6 +6440,20 @@ const ACTIONS = {
     if (faltam.length) return toast(`As etapas ${faltam.map(c => '“' + c.nome + '”').join(', ')} têm cards. Mova os cards antes de restaurar o padrão.`, 'warn');
     state.kanCfg = padrao; state.kanCfgSujo = true; render(); }),
   'vd-new': () => vendaForm(),
+  'cli-novo': () => cliAbrir(),
+  'cli-abrir': el => { const c = S.clientes.get(el.dataset.id); if (c) cliAbrir(c); },
+  'cli-voltar': () => cliVoltar(),
+  'cli-salvar': () => cliSalvar(),
+  'cli-del': el => cliExcluir(el.dataset.id),
+  'cli-tipo': el => { state.cli.tipo = el.dataset.v; render(); },
+  'cli-form-tipo': el => { if (state.cli.draft && state.cli.draft.tipo !== el.dataset.v) { state.cli.draft = {...state.cli.draft, ...cliColeta(), tipo: el.dataset.v}; render(); } },
+  'cli-cep': () => cliCep(),
+  'cli-cnpj': () => cliCnpj(),
+  'cli-doc-add': () => { const i = $('#cli-doc-file'); if (i) i.click(); },
+  'cli-fila-tirar': el => { state.cli.fila.splice(+el.dataset.i, 1); cliDocsAtualiza(); },
+  'cli-doc-ver': el => { const a = cliDocDe(el.dataset.a); if (a) anxVer({...a, bucket: 'clientes'}); },
+  'cli-doc-baixar': el => { const a = cliDocDe(el.dataset.a); if (a) anxBaixar({...a, bucket: 'clientes'}); },
+  'cli-doc-del': el => cliDocRemover(el.dataset.a),
   'ang-new': () => angForm(),
   'ang-edit': el => { const a = S.angariacoes.get(el.dataset.id); if (a) angForm(a); },
   'ang-del': el => { const a = S.angariacoes.get(el.dataset.id); if (!a) return; if (!angPode(a)) return denied();
