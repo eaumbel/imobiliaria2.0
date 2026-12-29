@@ -336,6 +336,7 @@ table.t.vis td{white-space:nowrap}
 .toast.bad{border-left-color:var(--bad)}
 .toast.warn{border-left-color:var(--warn)}
 .banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--gold-soft);color:var(--ink);font-size:13.5px;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.banner span{min-width:0;overflow-wrap:anywhere}
 .banner svg{width:18px;height:18px;color:var(--gold);flex:none}
 
 .tabs-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -781,7 +782,7 @@ select.input.rel-per{width:170px;flex:none}
 .pes-g.n1,.pes-notas input:checked+.n1{background:var(--bad-soft);color:var(--bad)}.pes-g.n2,.pes-notas input:checked+.n2{background:var(--warn-soft);color:var(--warn)}.pes-g.n3,.pes-notas input:checked+.n3{background:var(--ok-soft);color:var(--ok)}.pes-g.n4,.pes-notas input:checked+.n4{background:var(--ok);color:var(--surface)}
 .pes-g.mini-g{min-width:24px;height:22px;font-size:12px}
 .pes-mapa{border-collapse:separate;border-spacing:3px;width:100%;min-width:820px;table-layout:fixed;font-size:13.5px}.pes-mapa th,.pes-mapa td{padding:0;text-align:center}.pes-mapa .nome{width:150px;text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;padding-right:8px}
-.pes-mapa .bl{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--line-strong);padding-bottom:4px}.pes-mapa th button{border:0;background:none;width:100%;height:32px;cursor:pointer;font-weight:700;color:var(--muted)}.pes-mapa .pes-g{display:grid;min-width:0;padding:0;height:36px}
+.pes-mapa .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--line-strong);padding-bottom:4px}.pes-mapa th button{border:0;background:none;width:100%;height:32px;cursor:pointer;font-weight:700;color:var(--muted)}.pes-mapa .pes-g{display:grid;min-width:0;padding:0;height:36px}
 .pes-bar{display:grid;grid-template-columns:minmax(0,1fr) 100px 48px;gap:12px;align-items:center;padding:6px 0;font-size:14px}.pes-bar i{height:10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}.pes-bar i b{display:block;height:100%;background:var(--accent)}.pes-bar i b.ok{background:var(--ok)}.pes-bar strong{text-align:right}
 .pes-mx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pes-mx div{background:var(--surface-2);border-radius:10px;padding:12px;min-height:88px}.pes-mx b{display:block}.pes-mx span{font-size:13px}.pes-mx .hi{background:var(--ok-soft)}.pes-mx .lo{background:var(--bad-soft)}
 .pes-etapas{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pes-etapas li{border-top:5px solid var(--line);padding-top:7px;font-size:13px;line-height:1.3;color:var(--muted)}.pes-etapas .ok{border-color:var(--ok);color:var(--ink)}.pes-etapas .on{border-color:var(--accent);color:var(--ink);font-weight:700}.pes-etapas svg{width:14px;height:14px;color:var(--ok);vertical-align:-2px;margin-right:4px}
@@ -789,9 +790,10 @@ select.input.rel-per{width:170px;flex:none}
 .pes-pilar{border-top:1px solid var(--line);padding:16px 0}.pes-pilar h3{font-size:15px}.pes-pilar summary{cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600;padding:6px 0}.pes-pilar ol,.pes-crit{margin:6px 0;padding-left:22px;font-size:14px}
 .pes-notas{border:0;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pes-notas label{position:relative;cursor:pointer}.pes-notas input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pes-notas span{display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border:1px solid var(--line-strong);border-radius:10px;font-size:13px;line-height:1.2}.pes-notas b{font-size:16px}.pes-notas input:checked+span{border-color:currentColor;font-weight:700}.pes-notas input:focus-visible+span{outline:2.5px solid var(--accent);outline-offset:2px}
 .pes-barra{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);z-index:5;font-weight:700;font-size:14px}
+.pes-bloco{font-size:15px;margin:20px 0 8px;padding-top:14px;border-top:2px solid var(--line-strong)}.pes-off b{color:var(--muted)}#pes-f-crit{min-height:190px}#pes-f-acoes{min-height:120px}
 .pes-tab td{vertical-align:middle}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1100px){.pes-2,.pes-2.igual{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pes-notas{grid-template-columns:repeat(2,minmax(0,1fr))}.pes-mapa .nome{width:104px}.pes-bar{grid-template-columns:minmax(0,1fr) 70px 44px}.pes-tab{table-layout:fixed}.pes-tab th:not(:first-child){width:72px}.pes-tab td,.pes-tab th{padding-left:4px!important;padding-right:4px!important}}
+@media(max-width:600px){.pes-quebra{flex-wrap:wrap!important}.pes-quebra>.grow{flex-basis:100%}.pes-notas{grid-template-columns:repeat(2,minmax(0,1fr))}.pes-mapa .nome{width:104px}.pes-bar{grid-template-columns:minmax(0,1fr) 70px 44px}.pes-tab{table-layout:fixed}.pes-tab th:not(:first-child){width:72px}.pes-tab td,.pes-tab th{padding-left:4px!important;padding-right:4px!important}}
 /* ---------- Configurações do Kanban ---------- */
 .kc-tab{display:inline-flex;align-items:center;gap:6px}.kc-tab svg{width:15px;height:15px}
 .sms-cel{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:18px 14px;min-height:150px}
@@ -1400,7 +1402,7 @@ const PERM_DEFS = [
   {k: 'vendas', g: 'Menus que aparecem', l: 'Vendas'},
   {k: 'angariacoes', g: 'Menus que aparecem', l: 'Angariações', d: 'Cada um vê as angariações que cadastrou; quem vê a equipe vê todas.'},
   {k: 'contratos', g: 'Menus que aparecem', l: 'Modelos de Contrato', d: 'Preencher e assinar contratos. Cada um vê os documentos que gerou; quem vê a equipe vê todos.'},
-  {k: 'pessoas', g: 'Menus que aparecem', l: 'Gestão de Pessoas', d: 'Autoavaliação dos 17 pilares, PDI, 1:1 e feedbacks. Cada um vê só o próprio; as notas do gestor aparecem depois da 1:1.'},
+  {k: 'pessoas', g: 'Menus que aparecem', l: 'Gestão de Pessoas', d: 'Autoavaliação dos pilares, PDI, 1:1 e feedbacks. Cada um vê só o próprio; as notas do gestor aparecem depois da 1:1.'},
   {k: 'metas', g: 'Menus que aparecem', l: 'Metas'},
   {k: 'usuarios', g: 'Menus que aparecem', l: 'Usuários', d: 'Cadastrar e editar a equipe. Só o Master altera permissões e cria outros Masters.'},
   {k: 'equipe', g: 'O que pode fazer', l: 'Ver números de toda a equipe', d: 'Painel e relatórios de todos. Sem isto, vê só os próprios.'},
@@ -1601,14 +1603,14 @@ const NAV = [
   {id: 'kanban', grp: 'Gestão', label: 'Kanban', icon: 'kanban', sub: 'Tarefas da equipe em etapas, com responsáveis, prazos e avisos'},
   {id: 'conhecimento', grp: 'Gestão', label: 'Base de conhecimento', icon: 'brain', sub: 'Processos, roteiros e materiais em mapa mental'},
   {id: 'treinamentos', grp: 'Gestão', label: 'Treinamentos', icon: 'grad', sub: 'Materiais e capacitações da equipe'},
-  {id: 'pessoas', grp: 'Gestão', label: 'Gestão de Pessoas', icon: 'trend', sub: 'Avaliação dos 17 pilares, PDI, reuniões 1:1 e feedbacks'},
+  {id: 'pessoas', grp: 'Gestão', label: 'Gestão de Pessoas', icon: 'trend', sub: 'Avaliação dos pilares, PDI, reuniões 1:1 e feedbacks'},
   {id: 'ponto', grp: 'Operação', label: 'Assiduidade', icon: 'clock', sub: 'Presença, roleta e visitas do dia'},
   {id: 'vendas', grp: 'Operação', label: 'Vendas', icon: 'key', sub: 'Registro de vendas, permutas e comissões'},
   {id: 'angariacoes', grp: 'Operação', label: 'Angariações', icon: 'home', sub: 'Imóveis angariados, com ou sem exclusividade'},
   {id: 'contratos', grp: 'Operação', label: 'Modelos de Contrato', icon: 'sign', sub: 'Contratos preenchidos e assinados na tela'},
   {id: 'metas', grp: 'Operação', label: 'Metas', icon: 'target', sub: 'Meta da equipe e individual por mês'},
   {id: 'usuarios', grp: 'Operação', label: 'Usuários', icon: 'users', sub: 'Cadastro da equipe e tipos de acesso'},
-  {id: 'configuracoes', grp: 'Operação', label: 'Configurações', icon: 'gear', sub: 'Aparência do sistema, Kanban, e-mail e SMS'},
+  {id: 'configuracoes', grp: 'Operação', label: 'Configurações', icon: 'gear', sub: 'Aparência do sistema, Kanban, e-mail, SMS, pilares e PDI'},
   {id: 'meusdados', grp: 'Minha conta', label: 'Meus dados', icon: 'user', sub: 'Seu cadastro: nome, contato, CRECI e senha'}
 ];
 function navFade() { const n = $('#nav'); if (n) n.classList.toggle('tem-mais', n.scrollTop + n.clientHeight < n.scrollHeight - 4); }
@@ -3561,7 +3563,7 @@ function smsTplForm(t = {}, duplicar) {
     }});
 }
 
-const cfgAbas = () => `<div class="seg" role="group" aria-label="Configurações">${[['aparencia', 'paleta', 'Aparência'], ['kanban', 'kanban', 'Kanban'], ['email', 'mail', 'E-mail'], ['sms', 'phone', 'SMS']].map(([v, i, l]) => `<button class="kc-tab" data-act="cfg-tab" data-v="${v}" aria-pressed="${state.cfgTab === v}">${ic(i)}${l}</button>`).join('')}</div>`;
+const cfgAbas = () => `<div class="seg" role="group" aria-label="Configurações">${[['aparencia', 'paleta', 'Aparência'], ['kanban', 'kanban', 'Kanban'], ['email', 'mail', 'E-mail'], ['sms', 'phone', 'SMS'], ['pessoas', 'trend', 'Pilares e PDI']].map(([v, i, l]) => `<button class="kc-tab" data-act="cfg-tab" data-v="${v}" aria-pressed="${state.cfgTab === v}">${ic(i)}${l}</button>`).join('')}</div>`;
 function aparenciaHTML() {
   const lay = layoutAtual();
   const op = (v, t, d) => `<button class="ap-op ${lay === v ? 'on' : ''}" data-act="ap-layout" data-v="${v}" aria-pressed="${lay === v}">
@@ -3577,8 +3579,8 @@ function aparenciaHTML() {
       </div></div>`;
 }
 VIEWS.configuracoes = {
-  html() { return state.cfgTab === 'kanban' ? kanCfgView.html() : state.cfgTab === 'email' ? emailHTML() : state.cfgTab === 'sms' ? smsHTML() : aparenciaHTML(); },
-  mount() { if (state.cfgTab === 'kanban') kanCfgView.mount(); if (state.cfgTab === 'email') emailMount(); if (state.cfgTab === 'sms') smsMount(); }
+  html() { return state.cfgTab === 'kanban' ? kanCfgView.html() : state.cfgTab === 'email' ? emailHTML() : state.cfgTab === 'sms' ? smsHTML() : state.cfgTab === 'pessoas' ? pesCfgHTML() : aparenciaHTML(); },
+  mount() { if (state.cfgTab === 'kanban') kanCfgView.mount(); if (state.cfgTab === 'email') emailMount(); if (state.cfgTab === 'sms') smsMount(); if (state.cfgTab === 'pessoas') pesCfgMount(); }
 };
 async function kanCfgSalvar() {
   if (!isMaster()) return denied();
@@ -7011,7 +7013,7 @@ async function pubAssinar(png, ident) {
    ========================================================= */
 const shiftMonth = (o, n) => { o.month = addMonths(o.month, n); };
 /* =========================================================
-   VIEW: Gestão de Pessoas (DRD · 17 pilares): avaliação, PDI, 1:1 e feedback
+   VIEW: Gestão de Pessoas (pilares do DRD): avaliação, PDI, 1:1 e feedback
    As notas do gestor ficam em tabela separada (pessoas_notas): o banco só as entrega ao corretor
    depois de liberadas, e a liberação exige a reunião 1:1. Os textos dos pilares estão em pilares.js.
    ========================================================= */
@@ -7019,8 +7021,15 @@ let PESSOAS_OK = true;
 const PES_TAB = {pesAval: 'pessoas_avaliacoes', pesNotas: 'pessoas_notas', pesPdi: 'pessoas_pdi', pesReun: 'pessoas_reunioes', pesFeed: 'pessoas_feedbacks'};
 const PES_REGRAS = {freq11: 7, freqAval: 30, maxPdi: 3, e1: 30, e2: 60, e3: 90};
 const PES_NOTA = {1: 'Não executa', 2: 'Só com cobrança', 3: 'No padrão', 4: 'Supera e ensina'};
-const pesPil = () => window.PES_PILARES || [];
-const pesP = n => pesPil()[n - 1] || {n, nome: 'Pilar ' + n, crit: [], acoes: []};
+// Pilares: os originais vêm de pilares.js; depois que o Master edita em Configurações, valem os de config/pessoas_pilares
+const pesPilDoc = () => S.config.get('pessoas_pilares') || {};
+const pesTodos = () => (Array.isArray(pesPilDoc().pilares) && pesPilDoc().pilares.length ? pesPilDoc().pilares : window.PES_PILARES || []).map(p => ({obj: '', at: '', ev: '', comp: '', meta: '', bloco: 0, ...p, crit: p.crit || [], acoes: p.acoes || []}));
+const pesBlocos = () => Array.isArray(pesPilDoc().blocos) && pesPilDoc().blocos.length ? pesPilDoc().blocos : window.PES_BLOCOS || [];
+const pesOrd = (a, b) => a.bloco - b.bloco || a.n - b.n;
+const pesPil = () => pesTodos().filter(p => p.ativo !== false).sort(pesOrd);
+const pesP = n => pesTodos().find(p => p.n === +n) || {n: +n, nome: 'Pilar ' + n, bloco: 0, crit: [], acoes: []};
+// Pilares de uma avaliação: os que valiam quando ela foi aberta (sem a lista: os 17 originais)
+const pesPilDe = a => (a?.pilares?.length ? a.pilares : Array.from({length: 17}, (_, i) => i + 1)).map(pesP).sort(pesOrd);
 const pesPN = n => String(n).padStart(2, '0') + '. ' + pesP(n).nome;
 const pesCfg = () => ({...PES_REGRAS, ...(S.config.get('pessoas') || {})});
 const pesGestor = () => can('pessoasGestao');
@@ -7031,18 +7040,19 @@ const pesDe = (col, cid) => list(col).filter(x => x.corretorId === cid && (col !
 const pesMedia = o => { const v = Object.values(o || {}).map(Number).filter(Boolean); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 const pesN1 = v => v == null ? '—' : v.toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const pesNotasDe = id => { const n = S.pesNotas.get(id); return n && (n.liberada || pesGere(n.corretorId)) ? n : undefined; };
-const pesCompleta = o => Object.keys(o || {}).length >= 17;
+const pesTem = (a, o) => !!o && pesPilDe(a).every(p => o[p.n]);
+const pesCheia = a => pesTem(a, pesNotasDe(a.id)?.notas); // todas as notas do gestor
 const pesMaisDias = (iso, n) => { const d = dateObj(iso); d.setDate(d.getDate() + n); return isoD(d); };
 const pesDesde = iso => -diasAte(iso);
-// Última avaliação que já tem as 17 notas do gestor (para o corretor, só chegam as liberadas)
-const pesUlt = cid => pesDe('pesAval', cid).find(a => pesCompleta(pesNotasDe(a.id)?.notas));
+// Última avaliação que já tem todas as notas do gestor (para o corretor, só chegam as liberadas)
+const pesUlt = cid => pesDe('pesAval', cid).find(pesCheia);
 const pesAberta = cid => pesDe('pesAval', cid).find(a => pesGere(cid) ? !pesNotasDe(a.id)?.liberada : !pesNotasDe(a.id));
 const pesPdiAtivo = cid => pesDe('pesPdi', cid).find(p => p.status === 'ativo');
 const pesReunValida = a => pesDe('pesReun', a.corretorId).find(r => r.data >= a.data && r.data <= today());
 // Itens do PDI com a nota mais recente (de uma avaliação posterior à que originou o plano)
 function pesItens(p) {
-  const base = S.pesAval.get(p.avaliacaoId), a = pesDe('pesAval', p.corretorId).find(x => x.id !== p.avaliacaoId && x.data >= (base?.data || p.inicio) && (x.criadoTs || 0) > (base?.criadoTs || 0) && pesCompleta(pesNotasDe(x.id)?.notas));
-  return (p.itens || []).map(i => { const at = a ? pesNotasDe(a.id).notas[i.pilar] : i.nota; return {...i, atual: at, feito: at >= 3}; });
+  const base = S.pesAval.get(p.avaliacaoId), a = pesDe('pesAval', p.corretorId).find(x => x.id !== p.avaliacaoId && x.data >= (base?.data || p.inicio) && (x.criadoTs || 0) > (base?.criadoTs || 0) && pesCheia(x));
+  return (p.itens || []).map(i => { const at = (a && pesNotasDe(a.id).notas[i.pilar]) || i.nota; return {...i, atual: at, feito: at >= 3}; });
 }
 function pesFase(p) {
   const g = pesCfg(), d = pesDesde(p.inicio);
@@ -7059,15 +7069,14 @@ function pesMes(cid, mk = monthKey(today())) {
 function pesSugere(cid) {
   const a = pesUlt(cid); if (!a) return [];
   const m = pesMes(cid), trava = m.visitas >= 4 && m.propostas / m.visitas < .2 ? 14 : 0;
-  return Object.entries(pesNotasDe(a.id).notas).map(([k, v]) => ({p: +k, v: +v})).filter(x => x.v < 3).sort((x, y) => (y.p === trava) - (x.p === trava) || x.v - y.v || x.p - y.p).slice(0, pesCfg().maxPdi).map(x => x.p);
+  return Object.entries(pesNotasDe(a.id).notas).map(([k, v]) => ({p: +k, v: +v})).filter(x => x.v < 3 && pesP(x.p).ativo !== false).sort((x, y) => (y.p === trava) - (x.p === trava) || x.v - y.v || x.p - y.p).slice(0, pesCfg().maxPdi).map(x => x.p);
 }
 function pesPendencias() {
   const g = pesCfg(), out = [], add = (w, c, t, s, act, l, id = c.id) => out.push({w, c, t, s, act, l, id});
   pesEquipe().forEach(c => {
     const ab = pesAberta(c.id), ult = pesUlt(c.id), p = pesPdiAtivo(c.id), r = pesDe('pesReun', c.id)[0];
     if (ab) {
-      const n = pesNotasDe(ab.id);
-      if (!pesCompleta(n?.notas)) add(ab.enviada ? 9 : 2, c, ab.enviada ? 'enviou a autoavaliação' : 'ainda não enviou a autoavaliação', ab.enviada ? 'Falta a sua nota' : `Pedida em ${brD(ab.data)}`, 'pes-notas', 'Dar notas', ab.id);
+      if (!pesCheia(ab)) add(ab.enviada ? 9 : 2, c, ab.enviada ? 'enviou a autoavaliação' : 'ainda não enviou a autoavaliação', ab.enviada ? 'Falta a sua nota' : `Pedida em ${brD(ab.data)}`, 'pes-notas', 'Dar notas', ab.id);
       else if (pesReunValida(ab)) add(9, c, 'com notas prontas para liberar', 'A 1:1 já foi registrada', 'pes-liberar', 'Liberar', ab.id);
       else add(8, c, 'aguarda a 1:1 para ver as notas', 'Registre a conversa e libere', 'pes-reuniao', 'Registrar 1:1');
     } else if (!ult) add(6, c, 'sem avaliação', 'Peça a autoavaliação para começar', 'pes-pedir', 'Pedir avaliação');
@@ -7108,7 +7117,7 @@ const pesChk = (origem, id, i, j, a, extra = '') => `<label class="check pes-chk
 const pesCard = (titulo, hint, corpo, acoes = '') => `<section class="card"><div class="card-h"><h2>${titulo}</h2>${hint ? `<span class="hint">${hint}</span>` : ''}<span class="grow"></span>${acoes}</div><div class="card-b">${corpo}</div></section>`;
 const pesVazio = (b, t = '') => `<div class="empty"><b>${b}</b>${t}</div>`;
 function pesEtapas(a) {
-  const n = pesNotasDe(a.id), notas = pesGere(a.corretorId) ? pesCompleta(n?.notas) : null;
+  const n = pesNotasDe(a.id), notas = pesGere(a.corretorId) ? pesCheia(a) : null;
   const e = [['Autoavaliação', a.enviada], ...(notas == null ? [] : [['Notas do gestor', notas]]), ['Reunião 1:1', !!pesReunValida(a)], ['Notas liberadas', !!n?.liberada]];
   const atual = e.findIndex(x => !x[1]);
   return `<ol class="pes-etapas">${e.map(([t, ok], i) => `<li class="${ok ? 'ok' : i === atual ? 'on' : ''}">${ok ? ic('check') : ''}${t}</li>`).join('')}</ol>`;
@@ -7128,31 +7137,31 @@ const pesReunHTML = (r, nome) => `<div class="pes-item"><div class="row"><h3 cla
   ${[['Conquistas', r.conquistas], ['Dificuldades', r.dificuldades], ['Foco', r.foco]].filter(x => x[1]).map(x => `<p class="small"><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('')}
   ${(r.compromissos || []).map((k, j) => pesChk('reuniao', r.id, 0, j, k, k.prazo ? ` <small class="${!k.ok && k.prazo < today() ? 'pes-venc' : 'muted'}">(até ${brD(k.prazo)})</small>` : '')).join('')}</div>`;
 function pesEvolucao(cid) {
-  const h = pesDe('pesAval', cid).filter(a => pesCompleta(pesNotasDe(a.id)?.notas)).slice(0, 6).reverse().map(a => [a.data, pesMedia(pesNotasDe(a.id).notas)]);
+  const h = pesDe('pesAval', cid).filter(pesCheia).slice(0, 6).reverse().map(a => [a.data, pesMedia(pesNotasDe(a.id).notas)]);
   return h.length < 2 ? '<p class="small muted" style="margin:0">A evolução aparece a partir da segunda avaliação.</p>' : h.map(([d, m]) => pesBarra(brD(d), m, 4, pesN1(m))).join('');
 }
 /* ---------- Ficha (gestão vê a do corretor; corretor vê a própria) ---------- */
 function pesFichaHTML(cid) {
   const c = corretor(cid); if (!c) return pesVazio('Corretor não encontrado');
-  const gere = pesGere(cid), ab = pesAberta(cid), ult = pesUlt(cid), notas = ult && pesNotasDe(ult.id), ant = ult && pesDe('pesAval', cid).filter(a => a.id !== ult.id && a.data <= ult.data).map(a => pesNotasDe(a.id)?.notas).find(pesCompleta);
+  const gere = pesGere(cid), ab = pesAberta(cid), ult = pesUlt(cid), notas = ult && pesNotasDe(ult.id), ant = ult && pesDe('pesAval', cid).filter(a => a.id !== ult.id && a.data <= ult.data).filter(pesCheia).map(a => pesNotasDe(a.id).notas)[0];
   const p = pesPdiAtivo(cid), rs = pesDe('pesReun', cid), fs = pesDe('pesFeed', cid), sug = gere ? pesSugere(cid) : [], m = pesMes(cid), velhos = pesDe('pesPdi', cid).filter(x => x.status !== 'ativo');
   let atual = '';
   if (ab) {
-    const n = pesNotasDe(ab.id), cheia = pesCompleta(n?.notas), r = pesReunValida(ab);
+    const cheia = pesCheia(ab), r = pesReunValida(ab);
     atual = pesCard(`Avaliação de ${brD(ab.data)}`, '', `${pesEtapas(ab)}<p style="margin:0 0 12px">${gere
-      ? !cheia ? (ab.enviada ? 'A autoavaliação chegou. Dê as suas notas antes de comparar: as respostas do corretor aparecem depois das suas 17 notas.' : 'O corretor ainda não enviou a autoavaliação. Você já pode dar as suas notas.')
+      ? !cheia ? (ab.enviada ? 'A autoavaliação chegou. Dê as suas notas antes de comparar: as respostas do corretor aparecem depois que você der todas as notas.' : 'O corretor ainda não enviou a autoavaliação. Você já pode dar as suas notas.')
         : r ? `A 1:1 de ${brD(r.data)} já está registrada. Ao liberar, o corretor passa a ver as suas notas e o PDI.` : 'Suas notas estão guardadas e o corretor não as vê. Registre a 1:1 para poder liberar.'
       : ab.enviada ? 'Autoavaliação enviada. As notas do gestor aparecem aqui depois da reunião 1:1.' : 'Dê sua nota de 1 a 4 em cada pilar. Pode salvar e continuar depois.'}</p>
       <div class="row">${gere ? (cheia && r ? pesBt('pes-liberar', 'Liberar notas para o corretor', ab.id, 'primary', 'eye') : '') + (cheia && !r ? pesBt('pes-reuniao', 'Registrar 1:1', cid, 'primary') : '') + pesBt('pes-notas', cheia ? 'Rever minhas notas' : 'Dar notas', ab.id, cheia ? '' : 'primary') + (ab.enviada ? pesBt('pes-reabrir', 'Reabrir autoavaliação', ab.id, '') : '') + pesBt('pes-del', 'Excluir', 'pesAval/' + ab.id, 'danger')
         : ab.enviada ? '' : pesBt('pes-auto', Object.keys(ab.auto || {}).length ? 'Continuar autoavaliação' : 'Fazer autoavaliação', ab.id, 'primary')}</div>`);
-  } else atual = pesCard(gere ? 'Nova avaliação' : 'Autoavaliação', '', `<div class="row"><span class="grow muted">${gere ? 'Peça a autoavaliação. O corretor recebe um aviso no sininho.' : 'Avalie-se nos 17 pilares para levar à próxima 1:1.'}</span>${pesBt(gere ? 'pes-pedir' : 'pes-auto-nova', gere ? 'Pedir avaliação' : 'Começar autoavaliação', cid, 'primary')}</div>`);
-  const tab = ult ? `<table class="t pes-tab"><thead><tr><th>Pilar</th><th class="r">Corretor</th><th class="r">Gestor</th></tr></thead><tbody>${pesPil().map(x => { const v = notas.notas[x.n], w = ant?.[x.n];
+  } else atual = pesCard(gere ? 'Nova avaliação' : 'Autoavaliação', '', `<div class="row"><span class="grow muted">${gere ? 'Peça a autoavaliação. O corretor recebe um aviso no sininho.' : 'Avalie-se nos pilares para levar à próxima 1:1.'}</span>${pesBt(gere ? 'pes-pedir' : 'pes-auto-nova', gere ? 'Pedir avaliação' : 'Começar autoavaliação', cid, 'primary')}</div>`);
+  const tab = ult ? `<table class="t pes-tab"><thead><tr><th>Pilar</th><th class="r">Corretor</th><th class="r">Gestor</th></tr></thead><tbody>${pesPilDe(ult).map(x => { const v = notas.notas[x.n], w = ant?.[x.n];
       return `<tr><td><button type="button" class="cli-nome" data-act="pes-pilar" data-id="${x.n}">${esc(pesPN(x.n))}</button>${w && v !== w ? ` <span class="pill ${v > w ? 'ok' : 'bad'}">${v > w ? 'subiu' : 'caiu'} de ${w}</span>` : ''}${notas.evid?.[x.n] ? `<div class="small muted">${esc(notas.evid[x.n])}</div>` : ''}</td><td class="r">${pesG(ult.enviada ? ult.auto?.[x.n] : 0)}</td><td class="r">${pesG(v)}</td></tr>`; }).join('')}</tbody></table>
       ${ult.comentario ? `<p class="small"><b>Comentário do corretor:</b> ${esc(ult.comentario)}</p>` : ''}${notas.parecer ? `<p class="small"><b>Parecer do gestor:</b> ${esc(notas.parecer)}</p>` : ''}`
-    : pesVazio('Sem notas para mostrar', gere ? 'Aparecem depois que você avaliar os 17 pilares.' : 'As notas do gestor aparecem depois da reunião 1:1.');
+    : pesVazio('Sem notas para mostrar', gere ? 'Aparecem depois que você avaliar todos os pilares.' : 'As notas do gestor aparecem depois da reunião 1:1.');
   return `${gere ? `<div class="row"><button type="button" class="btn sm ghost" data-act="pes-voltar">${ic('left') || ''}Voltar à equipe</button><span class="who">${avatar(c)}<span><b>${esc(c.nome)}</b><span>${esc(c.especialidade || PERFIL_CURTO[perfilOf(c)])}</span></span></span><span class="grow"></span>${pesBt('pes-reuniao', 'Registrar 1:1', cid, '')}${pesBt('pes-feedback', 'Dar feedback', cid, '')}</div>` : ''}
     ${atual}
-    <div class="pes-2">${pesCard('17 pilares', ult ? `Média ${pesN1(pesMedia(notas.notas))}${ant ? ', antes ' + pesN1(pesMedia(ant)) : ''}` : '', tab)}
+    <div class="pes-2">${pesCard('Pilares', ult ? `Média ${pesN1(pesMedia(notas.notas))}${ant ? ', antes ' + pesN1(pesMedia(ant)) : ''}` : '', tab)}
     <div class="pes-col">${pesCard('Evolução da nota média', '', pesEvolucao(cid))}
       ${p ? pesPdiHTML(p) : pesCard('PDI', '', gere ? `<p style="margin:0 0 12px">${sug.length ? 'Pilares sugeridos: ' + sug.map(n => esc(pesP(n).nome)).join(', ') + '.' : ult ? 'Nenhum pilar abaixo de 3.' : 'A sugestão de pilares aparece depois das suas notas.'}</p>${pesBt('pes-pdi', 'Criar PDI', cid, sug.length ? 'primary' : '')}` : '<p class="muted" style="margin:0">Nenhum plano em andamento.</p>')}
       ${velhos.length ? pesCard('PDIs concluídos', '', velhos.map(v => `<div class="pes-item row"><span class="grow small"><b>${v.itens.map(i => esc(pesP(i.pilar).nome)).join(', ')}</b><br><span class="muted">Início ${brD(v.inicio)}</span></span>${gere ? pesBt('pes-pdi-reabrir', 'Reabrir', v.id) : ''}</div>`).join('')) : ''}
@@ -7169,8 +7178,8 @@ function pesPainelHTML() {
   const q = [[], [], [], []]; ns.forEach(([c, n]) => { const v = pesMes(c.id).pMeta; if (n && v != null) q[(pesMedia(n) >= 3 ? 0 : 2) + (v >= 1 ? 0 : 1)].push(c.nome); });
   const cel = (i, t, s, cl = '') => `<div class="${cl}"><b>${t}</b><span>${q[i].length ? q[i].map(esc).join(', ') : s}</span></div>`;
   const em = eq.filter(c => { const r = pesDe('pesReun', c.id)[0]; return r && pesDesde(r.data) <= g.freq11; }).length;
-  return `<div class="vd-sum">${kpi('chart', 'Nota média', pesN1(med), 'de 4, na última avaliação')}${kpi('target', 'PDIs em andamento', eq.filter(c => pesPdiAtivo(c.id)).length, `de ${eq.length} corretores`)}${kpi('users', '1:1 em dia', em, `nos últimos ${g.freq11} dias`)}${kpi('clock', 'Notas a liberar', eq.filter(c => { const a = pesAberta(c.id); return a && pesCompleta(pesNotasDe(a.id)?.notas); }).length, 'o corretor ainda não vê')}</div>
-    ${pesCard('Mapa dos 17 pilares', 'Toque no número para ver os critérios e no nome para abrir a ficha', `<div class="tbl-wrap"><table class="pes-mapa"><thead><tr><th class="nome"></th>${(window.PES_BLOCOS || []).map((b, i) => { const n = pesPil().filter(p => p.bloco === i).length; return `<th class="bl" colspan="${n}">${esc(n > 1 ? b.replace(' e atendimento', '').replace(' e pós-venda', '') : 'Visita')}</th>`; }).join('')}<th class="bl">Média</th></tr>
+  return `<div class="vd-sum">${kpi('chart', 'Nota média', pesN1(med), 'de 4, na última avaliação')}${kpi('target', 'PDIs em andamento', eq.filter(c => pesPdiAtivo(c.id)).length, `de ${eq.length} corretores`)}${kpi('users', '1:1 em dia', em, `nos últimos ${g.freq11} dias`)}${kpi('clock', 'Notas a liberar', eq.filter(c => { const a = pesAberta(c.id); return a && pesCheia(a); }).length, 'o corretor ainda não vê')}</div>
+    ${pesCard('Mapa dos pilares', 'Toque no número para ver os critérios e no nome para abrir a ficha', `<div class="tbl-wrap"><table class="pes-mapa"><thead><tr><th class="nome"></th>${pesBlocos().map((b, i) => { const n = pesPil().filter(p => p.bloco === i).length; return n ? `<th class="bl" colspan="${n}" title="${esc(b)}">${esc(b.replace(' e atendimento', '').replace(' e pós-venda', ''))}</th>` : ''; }).join('')}<th class="bl">Média</th></tr>
       <tr><th class="nome"></th>${pesPil().map(p => `<th><button type="button" data-act="pes-pilar" data-id="${p.n}" title="${esc(p.nome)}" aria-label="${esc(pesPN(p.n))}">${p.n}</button></th>`).join('')}<th></th></tr></thead><tbody>
       ${ns.map(([c, n]) => `<tr><td class="nome"><button type="button" class="cli-nome" data-act="pes-ficha" data-id="${esc(c.id)}">${esc(c.nome)}</button></td>${pesPil().map(p => `<td>${pesG(n?.[p.n], `title="${esc(p.nome)}"`)}</td>`).join('')}<td><span class="pes-g">${pesN1(pesMedia(n))}</span></td></tr>`).join('')}</tbody></table></div>
       <div class="legend" style="margin-top:12px">${Object.entries(PES_NOTA).map(([n, t]) => `<span class="row" style="gap:6px"><span class="pes-g mini-g n${n}">${n}</span>${t}</span>`).join('')}</div>`)}
@@ -7187,13 +7196,14 @@ const pesReunsHTML = () => { const g = pesCfg(), rs = list('pesReun').filter(r =
   return `<div class="pes-2">${pesCard('Últimas conversas', '', rs.length ? rs.map(r => pesReunHTML(r, corretor(r.corretorId).nome)).join('') : pesVazio('Nenhuma reunião registrada'))}
     <div class="pes-col">${pesCard('Próximas', `A cada ${g.freq11} dias`, prox.map(x => `<div class="pes-item row"><span class="grow"><b>${esc(x.c.nome)}</b><br><span class="small ${x.p < today() ? 'pes-venc' : 'muted'}">${x.p < today() ? 'Era para ' + brD(x.p) : x.p === today() ? 'Hoje' : brD(x.p)}</span></span>${pesBt('pes-reuniao', 'Registrar', x.c.id)}</div>`).join('') || pesVazio('Sem corretores'))}
     ${pesCard('Roteiro de 40 minutos', '', [['5 min', 'Conquistas: reconheça algo concreto'], ['10 min', 'Números: meta, visitas e propostas'], ['10 min', 'Notas e PDI: compare as duas avaliações'], ['10 min', 'Solução: o corretor propõe, você apoia'], ['5 min', 'Compromissos: até 3, com data']].map(x => `<div class="pes-item"><b>${x[0]}</b> ${x[1]}</div>`).join(''))}</div></div>`; };
-const pesPilaresHTML = () => (window.PES_BLOCOS || []).map((b, i) => pesCard(esc(b), '', pesPil().filter(p => p.bloco === i).map(p => `<div class="pes-item row"><span class="grow"><b>${esc(pesPN(p.n))}</b><br><span class="small muted">${esc(p.obj)}</span></span>${pesBt('pes-pilar', 'Ver critérios', p.n)}</div>`).join(''))).join('');
+const pesPilaresHTML = () => pesBlocos().map((b, i) => [b, pesPil().filter(p => p.bloco === i)]).filter(x => x[1].length).map(([b, ps]) => pesCard(esc(b), '', ps.map(p => `<div class="pes-item row"><span class="grow"><b>${esc(pesPN(p.n))}</b><br><span class="small muted">${esc(p.obj)}</span></span>${pesBt('pes-pilar', 'Ver critérios', p.n)}</div>`).join(''))).join('');
 /* ---------- Formulários (página inteira; o rascunho fica em state.pes.form.v) ---------- */
 const pesCampo = (n, l, o = {}) => { const v = state.pes.form.v[n] ?? '', id = 'pes-f-' + n; return `<div class="field ${o.w ? 'span-2' : ''}"><label for="${id}">${l}</label>${o.o ? `<select class="input" id="${id}" data-n="${n}">${o.o.map(([k, t]) => `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : o.a ? `<textarea class="input" id="${id}" data-n="${n}" placeholder="${esc(o.h || '')}">${esc(v)}</textarea>` : `<input class="input" id="${id}" data-n="${n}" type="${o.t || 'text'}" value="${esc(v)}" placeholder="${esc(o.h || '')}">`}</div>`; };
-const pesNotaCampos = (rot, evid) => pesPil().map(p => `<section class="pes-pilar"><h3>${esc(pesPN(p.n))}</h3><details><summary>Critérios e evidência</summary><ol>${p.crit.map(c => `<li>${esc(c)}</li>`).join('')}</ol><p class="small"><b>Evidência:</b> ${esc(p.ev)}</p></details>
+const pesFormPil = () => { const a = S.pesAval.get(state.pes.form?.id); return a ? pesPilDe(a) : pesPil(); };
+const pesNotaCampos = (rot, evid) => pesFormPil().map(p => `<section class="pes-pilar"><h3>${esc(pesPN(p.n))}</h3><details><summary>Critérios e evidência</summary><ol>${p.crit.map(c => `<li>${esc(c)}</li>`).join('')}</ol><p class="small"><b>Evidência:</b> ${esc(p.ev)}</p></details>
   <fieldset class="pes-notas"><legend class="sr-only">${rot}: ${esc(p.nome)}</legend>${[1, 2, 3, 4].map(n => `<label><input type="radio" name="pes-n${p.n}" data-n="n${p.n}" value="${n}" ${+state.pes.form.v['n' + p.n] === n ? 'checked' : ''}><span class="n${n}"><b>${n}</b> ${PES_NOTA[n]}</span></label>`).join('')}</fieldset>
   ${evid ? `<input class="input" id="pes-f-e${p.n}" data-n="e${p.n}" value="${esc(state.pes.form.v['e' + p.n] || '')}" placeholder="Evidência observada" aria-label="Evidência observada: ${esc(p.nome)}">` : ''}</section>`).join('');
-const pesFeitas = () => pesPil().filter(p => state.pes.form?.v['n' + p.n]).length;
+const pesFeitas = () => pesFormPil().filter(p => state.pes.form?.v['n' + p.n]).length;
 function pesFormHTML() {
   const f = state.pes.form, nome = esc(corretor(f.cid)?.nome || ''); let t, sub = '', corpo, bts;
   if (f.tipo === 'auto') {
@@ -7204,23 +7214,28 @@ function pesFormHTML() {
     t = 'Notas de ' + nome; sub = S.pesNotas.get(f.id)?.liberada ? 'Estas notas já foram liberadas: o corretor vê qualquer mudança na hora.' : 'O corretor só vê estas notas depois que você registrar a 1:1 e liberar.';
     corpo = pesNotaCampos('Nota do gestor', true) + pesCampo('parecer', 'Parecer do gestor', {a: 1, h: 'O corretor lê este texto depois da liberação'});
     bts = pesBt('pes-f-salvar', 'Salvar notas', '', 'primary');
+  } else if (f.tipo === 'pilar') {
+    t = f.id ? 'Editar pilar ' + String(f.id).padStart(2, '0') : 'Novo pilar'; sub = 'O corretor lê estes textos ao se avaliar. O modelo de PDI preenche o plano quando este pilar é escolhido.';
+    corpo = `<div class="grid-2">${pesCampo('nome', 'Nome do pilar')}${pesCampo('bloco', 'Bloco', {o: pesBlocos().map((b, i) => [i, b])})}${pesCampo('obj', 'Objetivo da área', {w: 1})}${pesCampo('crit', 'Critérios, um por linha', {a: 1, w: 1, h: 'Quando…'})}${pesCampo('at', 'Atitude desejada', {w: 1})}${pesCampo('ev', 'Evidência para dar a nota', {w: 1})}</div>
+      <h3 class="pes-bloco">Modelo de PDI</h3><div class="grid-2">${pesCampo('comp', 'Comportamento a mudar', {w: 1})}${pesCampo('acoes', 'Ações sugeridas, uma por linha', {a: 1, w: 1})}${pesCampo('meta', 'Indicador e meta', {w: 1})}</div>`;
+    bts = ((window.PES_PILARES || []).some(p => p.n === f.id) ? pesBt('pes-f-original', 'Voltar ao texto original', '', '') : '') + pesBt('pes-f-salvar', 'Salvar pilar', '', 'primary');
   } else if (f.tipo === 'pdi') {
     t = 'PDI de ' + nome; sub = f.v.avaliacaoId ? `Baseado na avaliação de ${brD(S.pesAval.get(f.v.avaliacaoId)?.data)}.` : 'Sem avaliação de origem: os pilares entram sem nota.';
-    const ops = [['', 'Nenhum'], ...pesPil().map(p => [p.n, pesPN(p.n)])];
+    const ops = [['', 'Nenhum'], ...pesPil().map(p => [p.n, pesPN(p.n)]), ...pesTodos().filter(p => p.ativo === false && Object.keys(f.v).some(k => /^p\d$/.test(k) && +f.v[k] === p.n)).map(p => [p.n, pesPN(p.n) + ' (desativado)'])];
     corpo = `<div class="grid-2">${pesCampo('inicio', 'Início', {t: 'date'})}${pesCampo('revisao', 'Data de revisão', {t: 'date'})}</div>` + Array.from({length: Math.max(pesCfg().maxPdi, f.n || 0)}, (_, i) => `<section class="pes-pilar"><div class="grid-2">${pesCampo('p' + i, 'Pilar ' + (i + 1), {o: ops, w: 1})}${f.v['p' + i] ? pesCampo('c' + i, 'Comportamento a mudar', {w: 1}) + pesCampo('a' + i, 'Ações, uma por linha', {a: 1, w: 1}) + pesCampo('m' + i, 'Indicador e meta') + pesCampo('s' + i, 'Apoio do gestor', {h: 'Roleplay, visita acompanhada…'}) : ''}</div></section>`).join('');
     bts = pesBt('pes-f-salvar', 'Salvar PDI', '', 'primary');
   } else {
-    const ab = pesAberta(f.cid), pode = ab && pesCompleta(pesNotasDe(ab.id)?.notas) && f.v.data >= ab.data && f.v.data <= today();
+    const ab = pesAberta(f.cid), pode = ab && pesCheia(ab) && f.v.data >= ab.data && f.v.data <= today();
     t = '1:1 com ' + nome; sub = 'O corretor lê este registro.';
     corpo = `<div class="grid-2">${pesCampo('data', 'Data', {t: 'date'})}${pesCampo('proxima', 'Próxima 1:1', {t: 'date'})}${pesCampo('conquistas', 'Conquistas e reconhecimento', {a: 1, w: 1})}${pesCampo('dificuldades', 'Dificuldades', {a: 1, w: 1})}${pesCampo('foco', 'Foco até a próxima', {w: 1})}${pesCampo('comp', 'Compromissos, um por linha', {a: 1, w: 1})}${pesCampo('prazo', 'Prazo dos compromissos', {t: 'date'})}</div>
-      ${ab && pesCompleta(pesNotasDe(ab.id)?.notas) ? `<label class="check" style="margin-top:14px"><input type="checkbox" id="pes-f-liberar" data-n="liberar" ${f.v.liberar && pode ? 'checked' : ''} ${pode ? '' : 'disabled'}><span>Já conversamos: liberar as notas da avaliação de ${brD(ab.data)} para o corretor${pode ? '' : ` (a 1:1 precisa ser entre ${brD(ab.data)} e hoje)`}</span></label>` : ''}`;
+      ${ab && pesCheia(ab) ? `<label class="check" style="margin-top:14px"><input type="checkbox" id="pes-f-liberar" data-n="liberar" ${f.v.liberar && pode ? 'checked' : ''} ${pode ? '' : 'disabled'}><span>Já conversamos: liberar as notas da avaliação de ${brD(ab.data)} para o corretor${pode ? '' : ` (a 1:1 precisa ser entre ${brD(ab.data)} e hoje)`}</span></label>` : ''}`;
     bts = pesBt('pes-f-salvar', 'Salvar 1:1', '', 'primary');
   }
   return `<form id="pes-form" data-guard onsubmit="return false"><section class="card"><div class="card-h"><h2>${t}</h2><span class="grow"></span>${pesBt('pes-f-sair', 'Voltar', '', 'sm ghost')}</div><div class="card-b"><p class="muted" style="margin:0 0 14px">${sub}</p>${corpo}</div></section>
-    <div class="pes-barra">${f.tipo === 'auto' || f.tipo === 'notas' ? `<span id="pes-cont">${pesFeitas()} de 17 pilares com nota</span>` : ''}<span class="grow"></span>${bts}</div></form>`;
+    <div class="pes-barra">${f.tipo === 'auto' || f.tipo === 'notas' ? `<span id="pes-cont">${pesFeitas()} de ${pesFormPil().length} pilares com nota</span>` : ''}<span class="grow"></span>${bts}</div></form>`;
 }
-function pesAbre(tipo, cid, id, v, n) { state.pes.form = {tipo, cid, id, v, n, mexeu: false}; state.pes.ref = {aba: state.pes.aba, cor: state.pes.cor}; render(); window.scrollTo(0, 0); }
-function pesFecha() { state.pes.form = null; state.dirty = false; render(); window.scrollTo(0, 0); }
+function pesAbre(tipo, cid, id, v, n) { state.pes.form = {tipo, cid, id, v, n, mexeu: false, volta: state.view === 'configuracoes' ? 'configuracoes' : ''}; if (state.view !== 'pessoas') pesIr('pessoas'); else render(); window.scrollTo(0, 0); }
+function pesFecha() { const v = state.pes.form?.volta; state.pes.form = null; state.dirty = false; if (v) pesIr(v); else render(); window.scrollTo(0, 0); }
 const pesTexto = (a, ant = [], extra = {}) => String(a || '').split('\n').map(x => x.trim()).filter(Boolean).map(t => ({t, ok: !!ant.find(x => x.t === t)?.ok, ...extra}));
 function pesAbrePdi(cid, p) {
   const v = p ? {inicio: p.inicio, revisao: p.revisao, avaliacaoId: p.avaliacaoId || ''} : {inicio: today(), revisao: pesMaisDias(today(), pesCfg().e1), avaliacaoId: pesUlt(cid)?.id || ''};
@@ -7230,15 +7245,17 @@ function pesAbrePdi(cid, p) {
 }
 async function pesFormSalvar(el, enviar) {
   const f = state.pes.form; if (!f || el.disabled) return; const v = f.v; let ok = false, msg = 'Salvo.';
-  const notas = Object.fromEntries(pesPil().filter(p => v['n' + p.n]).map(p => [p.n, +v['n' + p.n]]));
-  if (enviar && !pesCompleta(notas)) { const falta = pesPil().find(p => !notas[p.n]); $(`[name="pes-n${falta.n}"]`)?.focus(); return toast(`Falta a nota do pilar ${pesPN(falta.n)}.`, 'warn'); }
+  const ps = pesFormPil(), notas = Object.fromEntries(ps.filter(p => v['n' + p.n]).map(p => [p.n, +v['n' + p.n]]));
+  const falta = f.tipo === 'auto' || f.tipo === 'notas' ? ps.find(p => !notas[p.n]) : null;
+  if (enviar && falta) { $(`[name="pes-n${falta.n}"]`)?.focus(); return toast(`Falta a nota do pilar ${pesPN(falta.n)}.`, 'warn'); }
   el.disabled = true;
   try {
-    if (f.tipo === 'auto') { const a = S.pesAval.get(f.id); ok = await pesSalvar('pesAval', f.id, {...(a || {corretorId: f.cid, data: today()}), auto: notas, comentario: v.comentario || '', enviada: !!enviar}); msg = enviar ? 'Autoavaliação enviada.' : 'Rascunho salvo.'; }
-    else if (f.tipo === 'notas') { ok = await pesSalvar('pesNotas', f.id, {...(S.pesNotas.get(f.id) || {}), corretorId: f.cid, notas, parecer: v.parecer || '', evid: Object.fromEntries(pesPil().filter(p => v['e' + p.n]).map(p => [p.n, v['e' + p.n]]))}); msg = pesCompleta(notas) ? 'Notas salvas.' : `Notas salvas: ${Object.keys(notas).length} de 17.`; }
+    if (f.tipo === 'pilar') { ok = !!(await pesPilarGravar(f)); msg = 'Pilar salvo.'; }
+    else if (f.tipo === 'auto') { const a = S.pesAval.get(f.id); ok = await pesSalvar('pesAval', f.id, {...(a || {corretorId: f.cid, data: today(), pilares: ps.map(p => p.n)}), auto: notas, comentario: v.comentario || '', enviada: !!enviar}); msg = enviar ? 'Autoavaliação enviada.' : 'Rascunho salvo.'; }
+    else if (f.tipo === 'notas') { ok = await pesSalvar('pesNotas', f.id, {...(S.pesNotas.get(f.id) || {}), corretorId: f.cid, notas, parecer: v.parecer || '', evid: Object.fromEntries(ps.filter(p => v['e' + p.n]).map(p => [p.n, v['e' + p.n]]))}); msg = falta ? `Notas salvas: ${Object.keys(notas).length} de ${ps.length}.` : 'Notas salvas.'; }
     else if (f.tipo === 'pdi') {
       const ant = S.pesPdi.get(f.id), base = S.pesNotas.get(v.avaliacaoId)?.notas || {}, itens = [];
-      for (let i = 0; i < 3; i++) { const n = +v['p' + i]; if (!n || itens.some(x => x.pilar === n)) continue; const o = ant?.itens.find(x => x.pilar === n); itens.push({pilar: n, nota: o ? o.nota : base[n] ?? null, comportamento: v['c' + i] || '', acoes: pesTexto(v['a' + i], o?.acoes), meta: v['m' + i] || '', apoio: v['s' + i] || ''}); }
+      for (let i = 0; i < 5; i++) { const n = +v['p' + i]; if (!n || itens.some(x => x.pilar === n)) continue; const o = ant?.itens.find(x => x.pilar === n); itens.push({pilar: n, nota: o ? o.nota : base[n] ?? null, comportamento: v['c' + i] || '', acoes: pesTexto(v['a' + i], o?.acoes), meta: v['m' + i] || '', apoio: v['s' + i] || ''}); }
       if (!itens.length) return toast('Escolha ao menos um pilar.', 'warn'); if (itens.some(i => !i.acoes.length)) return toast('Escreva ao menos uma ação para cada pilar.', 'warn');
       ok = await pesSalvar('pesPdi', f.id || uid(), {...(ant || {}), corretorId: f.cid, avaliacaoId: v.avaliacaoId || '', inicio: v.inicio, revisao: v.revisao, status: ant?.status || 'ativo', itens}); msg = 'PDI salvo.';
     } else {
@@ -7254,7 +7271,7 @@ function pesColeta(e) {
   const f = state.pes?.form, el = e.target, n = el.dataset?.n; if (!f || !n || !el.closest('#pes-form')) return;
   if (el.type === 'radio' && !el.checked) return;
   f.v[n] = el.type === 'checkbox' ? el.checked : el.value; f.mexeu = true;
-  const c = $('#pes-cont'); if (c) c.textContent = `${pesFeitas()} de 17 pilares com nota`;
+  const c = $('#pes-cont'); if (c) c.textContent = `${pesFeitas()} de ${pesFormPil().length} pilares com nota`;
   if (e.type === 'change' && f.tipo === 'pdi' && /^p\d$/.test(n)) { const i = n[1], p = el.value ? pesP(+el.value) : null; Object.assign(f.v, {['c' + i]: p?.comp || '', ['a' + i]: (p?.acoes || []).join('\n'), ['m' + i]: p?.meta || '', ['s' + i]: ''}); state.dirty = false; render(); }
   if (e.type === 'change' && f.tipo === 'reuniao' && n === 'data') { state.dirty = false; render(); }
 }
@@ -7272,20 +7289,52 @@ function pesFeedbackModal(cid) {
     onMount: m => $('#pes-fb-ok', m).onclick = async e => { if (!requireFields(['pes-fb-texto'])) return; e.target.disabled = true;
       if (await pesSalvar('pesFeed', uid(), {corretorId: cid, data: today(), tipo: val('pes-fb-tipo'), pilar: val('pes-fb-pilar'), texto: val('pes-fb-texto')})) { closeModal(); render(); toast('Feedback enviado.'); } else e.target.disabled = false; }});
 }
-function pesRegrasModal() {
-  const g = pesCfg(), cs = [['freq11', 'Dias entre reuniões 1:1'], ['freqAval', 'Dias entre avaliações'], ['e1', 'Reavaliar o PDI em (dias)'], ['e2', 'Mudar o plano em (dias)'], ['e3', 'Revisar com a direção em (dias)']];
-  openModal({title: 'Regras da Gestão de Pessoas', body: `<div class="grid-2">${cs.map(([k, l]) => `<div class="field"><label for="pes-r-${k}">${l}</label><input class="input" id="pes-r-${k}" type="number" min="1" max="365" value="${g[k]}"></div>`).join('')}</div>`,
-    foot: `<button class="btn" data-act="modal-close">Cancelar</button><button class="btn primary" id="pes-r-ok">Salvar</button>`,
-    onMount: m => $('#pes-r-ok', m).onclick = async () => { const r = Object.fromEntries(cs.map(([k]) => [k, Math.min(365, Math.max(1, Math.round(+val('pes-r-' + k)) || PES_REGRAS[k]))]));
-      if (!(r.e1 < r.e2 && r.e2 < r.e3)) return toast('Os prazos do PDI devem ser crescentes.', 'warn'); if (await save('config', 'pessoas', r)) { closeModal(); toast('Regras salvas.'); } }});
+/* ---------- Configurações → Pilares e PDI (só o Master) ---------- */
+let PES_PIL_OK = null; // o banco já aceita pilares editáveis? (migração pessoas_pilares)
+const PES_REGRAS_DEF = [['freq11', 'Dias entre reuniões 1:1'], ['freqAval', 'Dias entre avaliações'], ['e1', 'Reavaliar o PDI em (dias)'], ['e2', 'Mudar o plano em (dias)'], ['e3', 'Revisar com a direção em (dias)']];
+function pesCfgHTML() {
+  const topo = `<div class="tabs-top">${cfgAbas()}</div>`, g = pesCfg();
+  if (!PESSOAS_OK) return topo + `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura da Gestão de Pessoas. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261229100000_pessoas.sql</b>.</span></div>`;
+  const ed = PES_PIL_OK === true, bs = pesBlocos(), todos = pesTodos().sort(pesOrd);
+  const pdis = list('pesPdi').filter(p => pesGere(p.corretorId) && corretor(p.corretorId)).sort((a, b) => (a.status !== 'ativo') - (b.status !== 'ativo') || b.inicio.localeCompare(a.inicio));
+  return topo + (PES_PIL_OK === false ? `<div class="banner">${ic('info')}<span>Para editar os pilares, rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261230100000_pessoas_pilares.sql</b> e recarregue a página.</span></div>` : '') + `
+    ${pesCard('Blocos', 'Agrupam os pilares no mapa da equipe', `<div class="grid-3">${bs.map((b, i) => `<div class="field"><label for="pes-bl-${i}">Bloco ${i + 1}</label><input class="input" id="pes-bl-${i}" value="${esc(b)}" maxlength="60" ${ed ? '' : 'disabled'}></div>`).join('')}</div>${ed ? `<div class="row" style="margin-top:12px">${pesBt('pes-cfg-blocos', 'Salvar blocos', '', 'sm primary')}${pesBt('pes-cfg-bloco-novo', 'Novo bloco', '', 'sm', 'plus')}</div>` : ''}`)}
+    ${pesCard('Pilares', `${pesPil().length} ativos${todos.length > pesPil().length ? `, ${todos.length - pesPil().length} desativado(s)` : ''}`, `<p class="small muted" style="margin:0 0 10px">Edite critérios, evidência e o modelo de PDI de cada pilar. Mudanças de texto valem na hora. Criar ou desativar um pilar vale para as próximas avaliações; as já abertas não mudam.</p>` +
+      bs.map((b, i) => { const ps = todos.filter(p => p.bloco === i); return ps.length ? `<h3 class="pes-bloco">${esc(b)}</h3>` + ps.map(p => `<div class="pes-item row ${p.ativo === false ? 'pes-off' : ''}"><span class="grow"><b>${esc(pesPN(p.n))}</b>${p.ativo === false ? ' <span class="pill neutral">Desativado</span>' : ''}<br><span class="small muted">${p.crit.length} critérios, ${p.acoes.length} ações sugeridas</span></span>${ed ? pesBt('pes-cfg-pilar', 'Editar', p.n) + pesBt('pes-cfg-ativo', p.ativo === false ? 'Ativar' : 'Desativar', p.n) : pesBt('pes-pilar', 'Ver', p.n)}</div>`).join('') : ''; }).join(''),
+      ed ? pesBt('pes-cfg-pilar', 'Novo pilar', '', 'sm primary', 'plus') : '')}
+    ${pesCard('Regras do PDI e das avaliações', '', `<div class="grid-3">${PES_REGRAS_DEF.map(([k, l]) => `<div class="field"><label for="pes-r-${k}">${l}</label><input class="input" id="pes-r-${k}" type="number" min="1" max="365" value="${g[k]}"></div>`).join('')}<div class="field"><label for="pes-r-maxPdi">Máximo de pilares por PDI</label><select class="input" id="pes-r-maxPdi">${(ed ? [1, 2, 3, 4, 5] : [1, 2, 3]).map(n => `<option ${n === +g.maxPdi ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div><div style="margin-top:12px">${pesBt('pes-cfg-regras', 'Salvar regras', '', 'sm primary')}</div>`)}
+    ${pesCard('PDIs dos corretores', `${pdis.filter(p => p.status === 'ativo').length} em andamento`, pdis.length ? pdis.map(p => `<div class="pes-item row pes-quebra"><span class="grow"><b>${esc(corretor(p.corretorId).nome)}</b> <span class="pill ${p.status === 'ativo' ? pesFase(p).c : 'neutral'}">${p.status === 'ativo' ? pesFase(p).t : 'Concluído'}</span><br><span class="small muted">${p.itens.map(i => esc(pesP(i.pilar).nome)).join(', ')}. Início ${brD(p.inicio)}</span></span><span class="row">${pesBt('pes-pdi-editar', 'Editar', p.id)}${p.status === 'ativo' ? pesBt('pes-pdi-concluir', 'Concluir', p.id) : pesBt('pes-pdi-reabrir', 'Reabrir', p.id)}${pesBt('pes-del', 'Excluir', 'pesPdi/' + p.id, 'sm danger')}</span></div>`).join('') : pesVazio('Nenhum PDI criado', 'Crie em Gestão de Pessoas, na ficha do corretor.'))}`;
+}
+async function pesCfgMount() {
+  if (PES_PIL_OK !== null || !PESSOAS_OK) return;
+  const {error} = await sb.rpc('pessoas_pilares_ativos'); PES_PIL_OK = !error;
+  if (state.view === 'configuracoes' && state.cfgTab === 'pessoas') render();
+}
+// Grava a lista inteira (só existe em config depois da primeira edição)
+const pesPilSalvar = (pilares, blocos = pesBlocos()) => save('config', 'pessoas_pilares', {blocos, pilares: [...pilares].sort((a, b) => a.n - b.n)});
+const pesLerBlocos = () => pesBlocos().map((b, i) => { const el = $('#pes-bl-' + i); return el ? el.value.trim() : b; });
+const pesIr = v => { if (state.view === v) return render(); if (location.hash !== '#' + v) { state.view = v; location.hash = v; } go(v); };
+function pesAbrePilar(n) {
+  const p = n ? pesP(n) : {bloco: 0, crit: [], acoes: []};
+  state.pes.form = {tipo: 'pilar', id: n || null, volta: 'configuracoes', mexeu: false, v: {nome: p.nome || '', bloco: p.bloco, obj: p.obj || '', crit: p.crit.join('\n'), at: p.at || '', ev: p.ev || '', comp: p.comp || '', acoes: p.acoes.join('\n'), meta: p.meta || ''}};
+  pesIr('pessoas'); window.scrollTo(0, 0);
+}
+async function pesPilarGravar(f) {
+  const v = f.v, ls = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean), nome = String(v.nome || '').trim(), todos = pesTodos();
+  if (!nome) { $('#pes-f-nome')?.focus(); toast('Dê um nome ao pilar.', 'warn'); return false; }
+  if (todos.some(p => p.n !== f.id && p.nome.toLowerCase() === nome.toLowerCase())) { toast('Já existe um pilar com esse nome.', 'warn'); return false; }
+  if (!ls(v.crit).length) { $('#pes-f-crit')?.focus(); toast('Escreva ao menos um critério.', 'warn'); return false; }
+  const n = f.id || Math.max(0, ...todos.map(p => p.n)) + 1; if (n > 99) { toast('Limite de 99 pilares atingido. Reaproveite um desativado.', 'warn'); return false; }
+  const ant = todos.find(p => p.n === n), novo = {...(ant || {ativo: true}), n, nome, bloco: +v.bloco || 0, obj: String(v.obj || '').trim(), crit: ls(v.crit), at: String(v.at || '').trim(), ev: String(v.ev || '').trim(), comp: String(v.comp || '').trim(), acoes: ls(v.acoes), meta: String(v.meta || '').trim()};
+  return pesPilSalvar([...todos.filter(p => p.n !== n), novo]);
 }
 VIEWS.pessoas = {
-  actions: () => PESSOAS_OK && !state.pes.form && isMaster() ? `<button class="btn" data-act="pes-regras">${ic('gear')}Regras</button>` : '',
+  actions: () => PESSOAS_OK && !state.pes.form && isMaster() ? `<button class="btn" data-act="pes-regras">${ic('gear')}Pilares e regras</button>` : '',
   html() {
     if (!PESSOAS_OK) return `<div class="banner">${ic('info')}<span>O banco ainda não tem a estrutura da Gestão de Pessoas. Rode no Supabase (SQL Editor) o arquivo <b>supabase/migrations/20261229100000_pessoas.sql</b>.</span></div>`;
     if (!pesPil().length) return `<div class="banner">${ic('info')}<span>O arquivo <b>pilares.js</b> não carregou. Recarregue a página.</span></div>`;
     const s = state.pes; if (s.form) return pesFormHTML();
-    const abas = pesGestor() ? [['painel', 'Painel'], ['pdi', 'PDI'], ['reunioes', '1:1'], ['pilares', '17 pilares'], ...(participa(ME) ? [['meu', 'Meu desenvolvimento']] : [])] : [['meu', 'Meu desenvolvimento'], ['pilares', '17 pilares']];
+    const abas = pesGestor() ? [['painel', 'Painel'], ['pdi', 'PDI'], ['reunioes', '1:1'], ['pilares', 'Pilares'], ...(participa(ME) ? [['meu', 'Meu desenvolvimento']] : [])] : [['meu', 'Meu desenvolvimento'], ['pilares', 'Pilares']];
     if (!abas.some(a => a[0] === s.aba)) s.aba = abas[0][0];
     if (s.cor && !pesGere(s.cor)) s.cor = null;
     if (s.cor) return pesFichaHTML(s.cor);
@@ -7298,13 +7347,23 @@ const PES_ACTIONS = {
   'pes-ficha': el => { state.pes.cor = el.dataset.id; render(); window.scrollTo(0, 0); },
   'pes-voltar': () => { state.pes.cor = null; render(); window.scrollTo(0, 0); },
   'pes-pilar': el => pesPilarModal(+el.dataset.id),
-  'pes-regras': () => { if (!isMaster()) return denied(); pesRegrasModal(); },
-  'pes-pedir': async el => { const cid = el.dataset.id; el.disabled = true; if (await pesSalvar('pesAval', uid(), {corretorId: cid, data: today()})) toast(`${firstName(corretor(cid)?.nome)} recebeu o pedido de autoavaliação.`); render(); },
+  'pes-regras': () => { if (!isMaster()) return denied(); state.cfgTab = 'pessoas'; pesIr('configuracoes'); },
+  'pes-cfg-pilar': el => { if (!isMaster()) return denied(); pesAbrePilar(+el.dataset.id || 0); },
+  'pes-cfg-ativo': el => { if (!isMaster()) return denied(); const p = pesP(+el.dataset.id), on = p.ativo === false;
+    if (!on && pesPil().length <= 1) return toast('Deixe ao menos um pilar ativo.', 'warn');
+    const grava = async () => { if (await pesPilSalvar(pesTodos().map(x => x.n === p.n ? {...x, ativo: on} : x))) { render(); toast(on ? 'Pilar ativado.' : 'Pilar desativado.'); } };
+    if (on) grava(); else confirmBox(`Desativar <b>${esc(p.nome)}</b>? Ele sai das próximas avaliações e das sugestões de PDI. O histórico continua.`, 'Desativar', grava); },
+  'pes-cfg-blocos': async () => { if (!isMaster()) return denied(); const b = pesLerBlocos(); if (b.some(x => !x)) return toast('Dê um nome para cada bloco.', 'warn'); if (await pesPilSalvar(pesTodos(), b)) { render(); toast('Blocos salvos.'); } },
+  'pes-cfg-bloco-novo': async () => { if (!isMaster()) return denied(); const b = pesLerBlocos(); if (b.some(x => !x)) return toast('Dê um nome para cada bloco.', 'warn'); if (b.length >= 12) return toast('O limite é de 12 blocos.', 'warn'); if (await pesPilSalvar(pesTodos(), [...b, 'Novo bloco'])) { render(); const i = $('#pes-bl-' + b.length); i?.focus(); i?.select(); } },
+  'pes-cfg-regras': async () => { if (!isMaster()) return denied(); const r = Object.fromEntries(PES_REGRAS_DEF.map(([k]) => [k, Math.min(365, Math.max(1, Math.round(+val('pes-r-' + k)) || PES_REGRAS[k]))])); r.maxPdi = Math.min(5, Math.max(1, +val('pes-r-maxPdi') || 3));
+    if (!(r.e1 < r.e2 && r.e2 < r.e3)) return toast('Os prazos do PDI devem ser crescentes.', 'warn'); if (await save('config', 'pessoas', r)) { render(); toast('Regras salvas.'); } },
+  'pes-f-original': () => { const f = state.pes.form, o = (window.PES_PILARES || []).find(p => p.n === f?.id); if (!o) return; Object.assign(f.v, {nome: o.nome, bloco: o.bloco < pesBlocos().length ? o.bloco : 0, obj: o.obj, crit: o.crit.join('\n'), at: o.at, ev: o.ev, comp: o.comp, acoes: o.acoes.join('\n'), meta: o.meta}); f.mexeu = true; state.dirty = false; render(); toast('Texto original recuperado. Salve para valer.'); },
+  'pes-pedir': async el => { const cid = el.dataset.id; el.disabled = true; if (await pesSalvar('pesAval', uid(), {corretorId: cid, data: today(), pilares: pesPil().map(p => p.n)})) toast(`${firstName(corretor(cid)?.nome)} recebeu o pedido de autoavaliação.`); render(); },
   'pes-auto-nova': () => pesAbre('auto', ME.id, uid(), {}),
   'pes-auto': el => { const a = S.pesAval.get(el.dataset.id); if (!a || a.enviada) return; pesAbre('auto', ME.id, a.id, {...Object.fromEntries(Object.entries(a.auto || {}).map(([k, v]) => ['n' + k, v])), comentario: a.comentario || ''}); },
   'pes-notas': el => { const a = S.pesAval.get(el.dataset.id), n = S.pesNotas.get(el.dataset.id); if (!a) return; pesAbre('notas', a.corretorId, a.id, {...Object.fromEntries(Object.entries(n?.notas || {}).map(([k, v]) => ['n' + k, v])), ...Object.fromEntries(Object.entries(n?.evid || {}).map(([k, v]) => ['e' + k, v])), parecer: n?.parecer || ''}); },
   'pes-reabrir': async el => { const a = S.pesAval.get(el.dataset.id); if (a && await pesSalvar('pesAval', a.id, {...a, enviada: false})) { render(); toast('Autoavaliação reaberta para o corretor.'); } },
-  'pes-liberar': el => { const a = S.pesAval.get(el.dataset.id); if (!a) return; confirmBox(`Liberar as notas de <b>${esc(corretor(a.corretorId)?.nome)}</b>? Ele(a) passa a ver as suas 17 notas, as evidências, o parecer e o PDI.`, 'Liberar', async () => { if (await pesLiberar(a.id)) { render(); toast('Notas liberadas.'); } }); },
+  'pes-liberar': el => { const a = S.pesAval.get(el.dataset.id); if (!a) return; confirmBox(`Liberar as notas de <b>${esc(corretor(a.corretorId)?.nome)}</b>? Ele(a) passa a ver as suas notas, as evidências, o parecer e o PDI.`, 'Liberar', async () => { if (await pesLiberar(a.id)) { render(); toast('Notas liberadas.'); } }); },
   'pes-pdi': el => { if (pesPdiAtivo(el.dataset.id)) return toast('Este corretor já tem um PDI em andamento.', 'warn'); pesAbrePdi(el.dataset.id); },
   'pes-pdi-editar': el => { const p = S.pesPdi.get(el.dataset.id); if (p) pesAbrePdi(p.corretorId, p); },
   'pes-pdi-concluir': async el => { const p = S.pesPdi.get(el.dataset.id); if (p && await pesSalvar('pesPdi', p.id, {...p, status: 'concluido'})) { render(); toast('PDI concluído.'); } },

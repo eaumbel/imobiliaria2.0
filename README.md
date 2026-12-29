@@ -278,18 +278,19 @@ Menu **Imóveis** (grupo CRM, depois de Clientes): estoque em cards com capa, pr
 
 Menu **Gestão de Pessoas** (grupo Gestão): avaliação dos 17 pilares, PDI, reuniões 1:1, feedbacks e escalonamento em 30, 60 e 90 dias.
 
-- **Fluxo:** a gestão pede a avaliação → o corretor faz a autoavaliação com o próprio login → o gestor dá as 17 notas → registra a 1:1 → **libera as notas**.
-- **Regra da liberação:** o corretor só vê as notas do gestor, as evidências, o parecer e o PDI depois de liberados. As notas ficam na tabela `pessoas_notas`, separada, e o banco (RLS) não as entrega antes. A função `pessoas_liberar` exige os 17 pilares com nota e uma 1:1 registrada entre a data da avaliação e hoje.
+- **Fluxo:** a gestão pede a avaliação → o corretor faz a autoavaliação com o próprio login → o gestor dá as notas → registra a 1:1 → **libera as notas**.
+- **Regra da liberação:** o corretor só vê as notas do gestor, as evidências, o parecer e o PDI depois de liberados. As notas ficam na tabela `pessoas_notas`, separada, e o banco (RLS) não as entrega antes. A função `pessoas_liberar` exige nota em todos os pilares da avaliação e uma 1:1 registrada entre a data da avaliação e hoje.
 - **Quem vê:** cada corretor vê só o próprio. Quem tem **Avaliar e desenvolver a equipe** (`pessoasGestao`: Master, Diretor e Coordenador por padrão) vê a equipe, menos a si mesmo.
 - **Sem digitar de novo:** meta, VGV, vendas, visitas e angariações do mês vêm dos registros do sistema.
-- **Regras** (botão do Master): dias entre 1:1, entre avaliações e prazos do PDI. Ficam em `config/pessoas`.
-- **Textos dos pilares** e ações sugeridas: `gestao/pilares.js`. O arquivo é público no site: não coloque nele nada confidencial.
+- **Configurações → Pilares e PDI** (só o Master): editar, criar e desativar pilares e blocos, o modelo de PDI de cada pilar, as regras e prazos, e os PDIs dos corretores.
+  - Os textos editados ficam no banco (`config/pessoas_pilares`), visíveis só para quem tem login. `gestao/pilares.js` guarda só o texto original e é público no site.
+  - Cada avaliação guarda os pilares que valiam quando foi aberta. Criar ou desativar um pilar não muda as antigas. Para não perder histórico, um pilar é desativado, não apagado.
 
-**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261229100000_pessoas.sql` (depois da de imóveis) **antes** do merge.
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261229100000_pessoas.sql` (depois da de imóveis) e, em seguida, `supabase/migrations/20261230100000_pessoas_pilares.sql`.
 
 ## Testes automáticos (CI)
 
-A pasta `testes/` tem **38 suítes e cerca de 1.030 verificações**, em quatro áreas:
+A pasta `testes/` tem **38 suítes e cerca de 1.060 verificações**, em quatro áreas:
 - **Código:** a tela e as funções do servidor compilam sem avisos; nenhuma chave de API no repositório; migrações com números de versão únicos.
 - **Banco de dados:** todas as migrações rodam duas vezes seguidas num Postgres de teste (PGlite) e as regras são conferidas como cada tipo de usuário. Isso inclui permissões, segurança (RLS), Kanban, anexos, angariações, e-mail, SMS e Diretor.
 - **Funções do servidor:** `diario-ia` (com IA simulada), `enviar-email` (contra um servidor de e-mail de verdade, local), `enviar-sms` (Twilio simulado) e `admin-usuarios`.

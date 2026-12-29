@@ -68,12 +68,12 @@ ok(await pode(A, 'imoveis') && await pode(A, 'clientes') && await pode(CO, 'comu
 await ins(M, 'pessoas_avaliacoes', 'av1', {corretorId: A, data: hoje.d, auto: notas(4), enviada: true});
 let d = await dado('pessoas_avaliacoes', 'av1');
 ok(JSON.stringify(d.auto) === '{}' && d.enviada === false, 'gestão abre a avaliação, mas não preenche a autoavaliação');
-ok((await avisos(A)).includes('Faça sua autoavaliação dos 17 pilares'), 'corretor é avisado para fazer a autoavaliação');
+ok((await avisos(A)).includes('Faça sua autoavaliação dos pilares'), 'corretor é avisado para fazer a autoavaliação');
 ok(await ve(A, 'pessoas_avaliacoes') === 'av1' && await ve(B, 'pessoas_avaliacoes') === '', 'cada corretor vê só a própria avaliação');
 ok(/42501/.test(await erroDe(() => ins(A, 'pessoas_avaliacoes', 'avx', {corretorId: B, data: hoje.d}))), 'corretor não cria avaliação de colega');
-ok(/17 pilares/.test(await erroDe(() => upd(A, 'pessoas_avaliacoes', 'av1', {auto: notas(3, 10), enviada: true}))), 'não envia com pilar sem nota');
+ok(/todos os pilares/.test(await erroDe(() => upd(A, 'pessoas_avaliacoes', 'av1', {auto: notas(3, 10), pilares: [1], enviada: true}))), 'não envia com pilar sem nota');
 ok(/Notas inválidas/.test(await erroDe(() => upd(A, 'pessoas_avaliacoes', 'av1', {auto: {1: 5}}))), 'nota fora de 1 a 4 é recusada');
-ok(/Notas inválidas/.test(await erroDe(() => upd(A, 'pessoas_avaliacoes', 'av1', {auto: {18: 3}}))), 'pilar inexistente é recusado');
+ok(/Notas inválidas/.test(await erroDe(() => upd(A, 'pessoas_avaliacoes', 'av1', {auto: {0: 3}}))), 'número de pilar inválido é recusado');
 await upd(A, 'pessoas_avaliacoes', 'av1', {auto: notas(4), enviada: true, corretorId: B, data: '2020-01-01'}).catch(() => {});
 await upd(A, 'pessoas_avaliacoes', 'av1', {auto: notas(4), enviada: true, data: '2020-01-01'}).catch(() => {});
 d = await dado('pessoas_avaliacoes', 'av1');
@@ -97,7 +97,7 @@ ok(await ve(A, 'pessoas_pdi') === '', 'PDI com notas também fica escondido até
 ok(!(await avisos(A)).includes('Seu PDI está disponível'), 'e não gera aviso antes da hora');
 ok(/avaliação vieram as notas/.test(await erroDe(() => ins(CO, 'pessoas_pdi', 'p9', {corretorId: B, inicio: hoje.d, itens: [{pilar: 1, nota: 2, acoes: []}]}))), 'PDI com nota exige a avaliação de origem');
 const lib = (uid, id = 'av1') => como(uid, () => q(`select public.pessoas_liberar($1) v`, [id]));
-ok(/17 pilares/.test(await erroDe(() => lib(CO))), 'liberar exige os 17 pilares com nota');
+ok(/todos os pilares/.test(await erroDe(() => lib(CO))), 'liberar exige os 17 pilares com nota');
 await upd(CO, 'pessoas_notas', 'av1', {notas: notas(2)});
 ok(/reunião 1:1 antes/.test(await erroDe(() => lib(CO))), 'liberar exige a 1:1 registrada');
 await ins(CO, 'pessoas_reunioes', 'r0', {corretorId: A, data: hoje.a, compromissos: []});
@@ -111,11 +111,11 @@ await lib(CO);
 ok(await ve(A, 'pessoas_notas') === 'av1' && await ve(B, 'pessoas_notas') === '', 'depois de liberar, só o próprio corretor passa a ler');
 ok(await ve(A, 'pessoas_pdi') === 'p1', 'e o PDI aparece junto');
 ok((await dado('pessoas_notas', 'av1')).reuniaoId === 'r1', 'guarda qual 1:1 liberou');
-ok((await avisos(A)).includes('Suas notas dos 17 pilares foram liberadas'), 'corretor é avisado da liberação');
+ok((await avisos(A)).includes('Suas notas dos pilares foram liberadas'), 'corretor é avisado da liberação');
 
 // PDI
 ok(/PDI em andamento/.test(await erroDe(() => ins(CO, 'pessoas_pdi', 'p2', {corretorId: A, inicio: hoje.d, itens: [{pilar: 1, acoes: []}]}))), 'só um PDI em andamento por corretor');
-ok(/1 a 3 pilares/.test(await erroDe(() => ins(CO, 'pessoas_pdi', 'p3', {corretorId: B, inicio: hoje.d, itens: [1, 2, 3, 4].map(p => ({pilar: p, acoes: []}))}))), 'no máximo 3 pilares por PDI');
+ok(/1 a 5 pilares/.test(await erroDe(() => ins(CO, 'pessoas_pdi', 'p3', {corretorId: B, inicio: hoje.d, itens: [1, 2, 3, 4, 5, 6].map(p => ({pilar: p, acoes: []}))}))), 'no máximo 5 pilares por PDI');
 const marcar = (uid, o, id, i, a, v = true) => como(uid, () => q(`select public.pessoas_marcar($1, $2, $3, $4, $5)`, [o, id, i, a, v]));
 await marcar(A, 'pdi', 'p1', 0, 0);
 ok((await dado('pessoas_pdi', 'p1')).itens[0].acoes[0].ok === true, 'corretor marca a ação do próprio PDI');
@@ -136,6 +136,29 @@ await ins(M, 'pessoas_avaliacoes', 'av2', {corretorId: CO, data: hoje.d});
 await ins(M, 'pessoas_notas', 'av2', {corretorId: CO, notas: notas(2)});
 ok(await ve(CO, 'pessoas_notas') === 'av1', 'Coordenador avaliado não vê as próprias notas antes da liberação');
 ok(/42501/.test(await erroDe(() => lib(CO, 'av2'))), 'nem consegue liberá-las');
+
+// pilares editáveis (Configurações)
+const cfgPil = (uid, ps) => como(uid, () => q(`insert into public.config (id, data) values ('pessoas_pilares', $1) on conflict (id) do update set data = excluded.data`, [{blocos: ['Geral'], pilares: ps}]));
+const ps18 = Array.from({length: 18}, (_, i) => ({n: i + 1, nome: 'P' + (i + 1), bloco: 0, ativo: i !== 1}));
+ok(/42501/.test(await erroDe(() => cfgPil(CO, ps18))) && /42501/.test(await erroDe(() => cfgPil(A, ps18))), 'só o Master altera os pilares');
+await ins(M, 'pessoas_avaliacoes', 'antiga', {corretorId: B, data: hoje.d});
+await cfgPil(M, ps18);
+await ins(M, 'pessoas_avaliacoes', 'nova', {corretorId: B, data: hoje.d, pilares: [1]});
+d = await dado('pessoas_avaliacoes', 'nova');
+ok(d.pilares.length === 17 && d.pilares.includes(18) && !d.pilares.includes(2), 'avaliação nova usa os pilares ativos (o servidor define a lista)');
+ok((await dado('pessoas_avaliacoes', 'antiga')).pilares.length === 17 && !(await dado('pessoas_avaliacoes', 'antiga')).pilares.includes(18), 'avaliação já aberta mantém os pilares de quando foi criada');
+ok(/todos os pilares/.test(await erroDe(() => upd(B, 'pessoas_avaliacoes', 'nova', {auto: notas(3), enviada: true}))), 'falta o pilar novo: não envia');
+const semDois = {...notas(3, 18)}; delete semDois[2];
+await upd(B, 'pessoas_avaliacoes', 'nova', {auto: semDois, enviada: true});
+await upd(B, 'pessoas_avaliacoes', 'antiga', {auto: notas(3), enviada: true});
+ok((await dado('pessoas_avaliacoes', 'nova')).enviada && (await dado('pessoas_avaliacoes', 'antiga')).enviada, 'cada avaliação é conferida pela própria lista');
+await ins(M, 'pessoas_notas', 'nova', {corretorId: B, notas: notas(3)}); await ins(M, 'pessoas_reunioes', 'rb', {corretorId: B, data: hoje.d, compromissos: []});
+ok(/todos os pilares/.test(await erroDe(() => lib(M, 'nova'))), 'liberar também exige o pilar novo');
+await upd(M, 'pessoas_notas', 'nova', {notas: semDois}); await lib(M, 'nova');
+ok(await ve(B, 'pessoas_notas') === 'nova', 'com todos, libera');
+await q(`update public.config set data = '{"pilares": "quebrado"}' where id = 'pessoas_pilares'`);
+ok((await q(`select jsonb_array_length(public.pessoas_pilares_ativos()) n`))[0].n === 17, 'configuração inválida: volta aos 17 originais');
+await q(`delete from public.config where id = 'pessoas_pilares'`);
 
 // anônimo, usuário inativo e exclusão
 ok(/42501/.test(await erroDe(() => como('', () => q(`select * from public.pessoas_notas`), 'anon'))), 'sem login não lê nada');
