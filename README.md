@@ -274,9 +274,22 @@ Menu **Imóveis** (grupo CRM, depois de Clientes): estoque em cards com capa, pr
 
 **Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261221100000_imoveis.sql` (depois da de clientes).
 
+## Gestão de Pessoas (DRD · 17 pilares)
+
+Menu **Gestão de Pessoas** (grupo Gestão): avaliação dos 17 pilares, PDI, reuniões 1:1, feedbacks e escalonamento em 30, 60 e 90 dias.
+
+- **Fluxo:** a gestão pede a avaliação → o corretor faz a autoavaliação com o próprio login → o gestor dá as 17 notas → registra a 1:1 → **libera as notas**.
+- **Regra da liberação:** o corretor só vê as notas do gestor, as evidências, o parecer e o PDI depois de liberados. As notas ficam na tabela `pessoas_notas`, separada, e o banco (RLS) não as entrega antes. A função `pessoas_liberar` exige os 17 pilares com nota e uma 1:1 registrada entre a data da avaliação e hoje.
+- **Quem vê:** cada corretor vê só o próprio. Quem tem **Avaliar e desenvolver a equipe** (`pessoasGestao`: Master, Diretor e Coordenador por padrão) vê a equipe, menos a si mesmo.
+- **Sem digitar de novo:** meta, VGV, vendas, visitas e angariações do mês vêm dos registros do sistema.
+- **Regras** (botão do Master): dias entre 1:1, entre avaliações e prazos do PDI. Ficam em `config/pessoas`.
+- **Textos dos pilares** e ações sugeridas: `gestao/pilares.js`. O arquivo é público no site: não coloque nele nada confidencial.
+
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261229100000_pessoas.sql` (depois da de imóveis) **antes** do merge.
+
 ## Testes automáticos (CI)
 
-A pasta `testes/` tem **32 suítes e cerca de 730 verificações**, em quatro áreas:
+A pasta `testes/` tem **38 suítes e cerca de 1.030 verificações**, em quatro áreas:
 - **Código:** a tela e as funções do servidor compilam sem avisos; nenhuma chave de API no repositório; migrações com números de versão únicos.
 - **Banco de dados:** todas as migrações rodam duas vezes seguidas num Postgres de teste (PGlite) e as regras são conferidas como cada tipo de usuário. Isso inclui permissões, segurança (RLS), Kanban, anexos, angariações, e-mail, SMS e Diretor.
 - **Funções do servidor:** `diario-ia` (com IA simulada), `enviar-email` (contra um servidor de e-mail de verdade, local), `enviar-sms` (Twilio simulado) e `admin-usuarios`.
