@@ -1,0 +1,12 @@
+import {abrir, ir} from './capturar.mjs';
+const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) process.exitCode = 1; };
+const {browser, page, erros} = await abrir({escala: 1});
+await page.evaluate(() => { const ids = [...S.corretores.keys()]; const id = ids.find(i => S.corretores.get(i).nome === 'Diego Ferraz'); S.corretores.set(id, {...S.corretores.get(id), perfil: 'diretor', participa: false}); });
+await ir(page, 'vendas'); await page.click('[data-act="vd-new"]'); await page.waitForTimeout(300);
+const vend = await page.$$eval('#vd-vend option', o => o.map(x => x.textContent)), ang = await page.$$eval('#vd-ang option', o => o.map(x => x.textContent));
+ok(vend.some(t => /· Gestor/.test(t)) && vend.some(t => /· Diretor/.test(t)) && vend.some(t => /· Coordenador/.test(t)), 'vendedor: Gestor, Diretor e Coordenador aparecem → ' + vend.join(' | '));
+ok(ang.some(t => /· Gestor/.test(t)) && ang.some(t => /· Diretor/.test(t)) && ang.some(t => /· Coordenador/.test(t)), 'angariador: Gestor, Diretor e Coordenador aparecem');
+ok(vend.filter(t => !/Selecione/.test(t)).length === ang.filter(t => !/Sem angariador/.test(t)).length, 'as duas listas têm os mesmos usuários ativos');
+ok(!erros.length, 'sem erros ' + JSON.stringify(erros));
+await browser.close();
+console.log(process.exitCode ? 'HÁ FALHAS' : 'TUDO OK');

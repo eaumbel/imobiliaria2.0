@@ -192,7 +192,7 @@ Em **Configurações → E-mail** (só o Master):
 **Segurança:** a senha fica só no banco e só a função `enviar-email` a lê. Nem a tela do Master recebe a senha de volta.
 
 **Publicar:**
-1. Supabase → SQL Editor: rodar `supabase/migrations/20261121100000_email.sql`.
+1. Supabase → SQL Editor: rodar `supabase/migrations/20261121110000_email.sql`.
 2. Supabase → Edge Functions → **Deploy a new function** → nome `enviar-email` → colar `supabase/functions/enviar-email/index.ts` → Deploy, com **Verify JWT desligado** (a função confere quem chama).
 
 **Rotinas automáticas:** chamam `POST /functions/v1/enviar-email` com `Authorization: Bearer <service_role>` e o corpo `{"acao": "enviar", "para": "...", "template": "chave", "dados": {...}}`.
@@ -245,3 +245,52 @@ No card do Kanban (novo ou existente) há a seção **Anexos**:
 - Os arquivos ficam no armazenamento privado `kanban` do Supabase; só quem pode ver o card consegue abri-los. Excluir o card apaga os arquivos.
 
 **Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261124100000_kanban_anexos.sql`.
+
+## Clientes (CRM)
+
+Menu **Clientes** (grupo CRM, logo depois do Painel): lista com pesquisa por nome, CPF/CNPJ, telefone, e-mail, bairro ou cidade; filtros por tipo (PF/PJ) e corretor responsável; e o botão **+ Novo cliente**.
+
+- **Pessoa física:** dados pessoais (nome, CPF, RG, nascimento, nacionalidade, profissão), estado civil e regime de bens. O bloco **Cônjuge** aparece quando o estado civil é casado(a) ou união estável. Também tem contato, endereço (o CEP preenche a rua pela ViaCEP), **situação financeira** (renda, FGTS, restrição, crédito, entrada, forma de pagamento) e observações.
+- **Pessoa jurídica:** campos do **cartão CNPJ** (o botão *Consultar* preenche pela BrasilAPI com os dados públicos da Receita), contato, endereço da sede, **representante legal** e situação financeira.
+- **Certidões e documentos:** cada arquivo leva um tipo (RG/CNH, comprovante de renda, certidão de casamento, certidões negativas, cartão CNPJ, contrato social…). Os arquivos ficam no armazenamento privado `clientes`, com Visualizar e Baixar. A tela mostra o que ainda falta anexar.
+- O banco confere CPF/CNPJ (dígitos), recusa documento repetido (o aviso diz quando e quem cadastrou) e guarda quem criou.
+- Cada corretor vê a própria carteira. Quem tem "Ver números de toda a equipe" ou "Lançar e editar registros de todos" vê todos, e o segundo também escolhe o corretor responsável. A permissão **Clientes** liga ou desliga o menu por perfil ou usuário.
+
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261220100000_clientes.sql`.
+
+## Imóveis (CRM)
+
+Menu **Imóveis** (grupo CRM, depois de Clientes): estoque em cards com capa, preço, situação e selo de exclusividade. A pesquisa aceita código, título, rua, bairro, cidade ou proprietário, e há filtros por negócio, tipo, situação e corretor.
+
+- **Obrigatórios:** finalidade (venda, aluguel, venda e aluguel ou lançamento), tipo, endereço completo (CEP com preenchimento automático, rua, número ou S/N, bairro, cidade e UF), valor (venda, aluguel ou "a partir de" conforme a finalidade), condomínio (ou "não tem condomínio"), título e representação com ou sem exclusividade. Com exclusividade, também o prazo em dias; a tela mostra o vencimento.
+- **Campos de portal (padrão Chaves na Mão):** áreas, quartos, suítes, banheiros, vagas, IPTU, mobília, aceita financiamento/FGTS/permuta, o que inclui no imóvel e no condomínio, diferenciais, vídeo e tour 360°.
+- **Fotos:** até 15 por imóvel, otimizadas no navegador (JPG até 1920 px). A primeira é a capa; dá para reordenar e trocar a capa.
+- **Andar e apartamento:** o título e a descrição não podem citar o número do andar nem do apartamento. A tela avisa enquanto se digita e, ao salvar, mostra um alerta com os trechos encontrados. O banco faz a mesma conferência.
+- **SEO, Meta Ads e Google Analytics:**
+  - gera o título otimizado (tipo + negócio + destaque + bairro + cidade, até 60 caracteres), a descrição base, a meta descrição, a URL amigável e as palavras-chave;
+  - dá a nota do anúncio com a lista de melhorias e mostra como ele aparece no Google e ao compartilhar nas redes;
+  - sugere textos para o Meta Ads e monta os links com UTM por canal para o GA4.
+- **Informações internas** (tabela `imoveis_interno`, separada do anúncio): proprietários (clientes; um cliente pode ter vários imóveis), nº do apartamento, andar, bloco, representação/exclusividade, comissão, valor mínimo, matrícula, chaves e instruções de visita. Só o corretor responsável e a gestão veem. A ficha do cliente lista os imóveis dele e tem o botão "Cadastrar imóvel deste cliente".
+
+**Publicar:** Supabase → SQL Editor: rodar `supabase/migrations/20261221100000_imoveis.sql` (depois da de clientes).
+
+## Testes automáticos (CI)
+
+A pasta `testes/` tem **32 suítes e cerca de 730 verificações**, em quatro áreas:
+- **Código:** a tela e as funções do servidor compilam sem avisos; nenhuma chave de API no repositório; migrações com números de versão únicos.
+- **Banco de dados:** todas as migrações rodam duas vezes seguidas num Postgres de teste (PGlite) e as regras são conferidas como cada tipo de usuário. Isso inclui permissões, segurança (RLS), Kanban, anexos, angariações, e-mail, SMS e Diretor.
+- **Funções do servidor:** `diario-ia` (com IA simulada), `enviar-email` (contra um servidor de e-mail de verdade, local), `enviar-sms` (Twilio simulado) e `admin-usuarios`.
+- **Telas:** o sistema abre num navegador (Chromium) com dados fictícios e um Supabase simulado. Os testes clicam e conferem cada rotina, inclusive o fluxo completo da Proposta de Compra e o celular.
+
+**No GitHub:** o fluxo `.github/workflows/testes.yml` roda tudo a cada envio e em cada pull request. O resultado aparece na aba **Actions**; o relatório completo e as capturas de tela ficam em *Artifacts → relatorio-testes*.
+
+**Na sua máquina:**
+```
+cd testes
+npm ci
+npx playwright install chromium
+npm test
+```
+O relatório sai em `testes/saida/relatorio.md`. Para rodar só uma área: `node rodar.mjs banco` (ou `estatico`, `funcoes`, `tela`).
+
+Os testes não acessam serviços reais (Supabase, Gmail, Twilio, OpenAI ou Gemini): tudo é simulado ou local.

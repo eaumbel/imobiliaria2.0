@@ -1,0 +1,48 @@
+# Testes automáticos do Gestão 2.0 (CI): rodam a cada envio e em cada pull request.
+# Resultado: resumo na própria execução (aba Actions) e o relatório completo em "Artifacts".
+name: Testes
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: testes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testes/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o navegador (Chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Rodar os testes
+        run: node rodar.mjs
+        env:
+          TZ: America/Sao_Paulo
+
+      - name: Guardar relatório e capturas de tela
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: testes/saida/
+          retention-days: 14

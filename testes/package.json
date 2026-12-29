@@ -1,0 +1,22 @@
+{
+  "name": "gestao-testes",
+  "private": true,
+  "description": "Testes automáticos do Gestão 2.0 (banco, funções do servidor e telas). Rodar: npm test",
+  "type": "module",
+  "scripts": {
+    "test": "node rodar.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.2.17",
+    "@fontsource/manrope": "5.3.0",
+    "@fontsource/sora": "5.3.0",
+    "esbuild": "0.24.0",
+    "mailparser": "3.7.1",
+    "nodemailer": "6.9.16",
+    "selfsigned": "2.4.1",
+    "smtp-server": "3.13.6"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

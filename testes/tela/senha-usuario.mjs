@@ -1,0 +1,24 @@
+// Campo senha no cadastro do usuário: Ver senha, Gerar senha e Copiar
+import {abrir, ir} from './capturar.mjs';
+const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) process.exitCode = 1; };
+const {browser, page, erros} = await abrir({escala: 1});
+await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin: 'https://app.test'});
+await ir(page, 'usuarios'); await page.waitForTimeout(300);
+await page.click('[data-act="us-edit"]'); await page.waitForTimeout(300);
+const help = await page.$eval('#us-senha', e => e.closest('.field').innerText);
+ok(/Nova senha/.test(help) && /A senha atual não pode ser exibida/.test(help), 'editar: explica que a senha atual não pode ser exibida');
+await page.fill('#us-senha', 'segredo123');
+ok(await page.$eval('#us-senha', e => e.type) === 'password', 'senha começa escondida');
+await page.click('#us-ver-senha');
+ok(await page.$eval('#us-senha', e => e.type) === 'text' && await page.$eval('#us-ver-senha', e => e.textContent) === 'Ocultar', 'Ver senha mostra o que foi digitado');
+await page.click('#us-ver-senha');
+ok(await page.$eval('#us-senha', e => e.type) === 'password', 'Ocultar esconde de novo');
+await page.click('#us-gerar');
+const g = await page.$eval('#us-senha', e => e.value);
+ok(/^[a-zA-Z2-9]{10}$/.test(g) && await page.$eval('#us-senha', e => e.type) === 'text' && !(await page.$eval('#us-copiar', e => e.hidden)), 'Gerar senha: 10 caracteres, visível, com botão Copiar → ' + g);
+await page.click('#us-copiar'); await page.waitForTimeout(200);
+ok(await page.evaluate(() => navigator.clipboard.readText()) === g, 'Copiar põe a senha na área de transferência');
+await page.screenshot({path: (process.argv[2] || '.') + '/usuario-senha.png'});
+ok(!erros.length, 'sem erros ' + JSON.stringify(erros));
+await browser.close();
+console.log(process.exitCode ? 'HÁ FALHAS' : 'TUDO OK');
